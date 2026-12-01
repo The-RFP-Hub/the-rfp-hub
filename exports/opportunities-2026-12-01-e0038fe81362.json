@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-11-30T13:57:02.389Z",
+  "generatedAt": "2026-12-01T21:28:56.283Z",
   "count": 192,
   "opportunities": [
     {
@@ -388,7 +388,7 @@
         "submittedAt": "2026-10-01T12:40:54.399Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-10-31T01:06:19.127Z"
+        "verifiedAt": "2026-12-01T01:05:56.652Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -939,8 +939,8 @@
         "publisher": "colosseum",
         "submittedAt": "2026-10-01T12:40:55.181Z",
         "ingestedVia": "publisher_api",
-        "verifiedAgainstSource": true,
-        "verifiedAt": "2026-10-31T01:06:20.315Z"
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-01T01:05:57.955Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -5781,7 +5781,7 @@
       "source": {
         "ingestedVia": "import",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-10-31T01:06:27.959Z"
+        "verifiedAt": "2026-12-01T01:06:06.189Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -11327,7 +11327,7 @@
       "fundingType": "grant",
       "title": "Decentraland Creator Success",
       "description": "Creator Success is a guided, paid path into game development in Decentraland for individual developers and small indie studios. It is not a buildathon: funding comes in stages as the game is built and tested with real players.\n\nFunding stages: V0, a small vertical slice, pays $1,000. If V0 succeeds, a four-week V1 scope pays $3,100 and produces the first complete playable version, released in Decentraland. Games with strong player retention can get V2 at $2,800, and later V3. Progression is not automatic, and each stage is awarded separately. The program does not publish a total cap per game.\n\nThe program looks for high-retention social games: a clear game loop, meaningful social play and a reason to return. The first round of V0 applications is open until November 30, 2026, with weekly review. Applicants can reapply while applications are open. V0 is paid once the agreed V0 scope is completed and playable.\n\nThe organizer gives the date only, with no time or time zone. This listing uses the end of that day in UTC (23:59:59 UTC). Check the official page for the exact cut-off.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Decentraland Foundation",
@@ -19527,7 +19527,7 @@
         "submittedAt": "2026-10-01T12:40:56.519Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-10-31T01:06:20.745Z"
+        "verifiedAt": "2026-12-01T01:05:58.421Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -19624,7 +19624,7 @@
         "submittedAt": "2026-10-01T12:40:57.242Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-10-31T01:06:21.442Z"
+        "verifiedAt": "2026-12-01T01:05:59.191Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -19874,7 +19874,7 @@
         "submittedAt": "2026-10-01T12:40:57.885Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-10-31T01:06:23.345Z"
+        "verifiedAt": "2026-12-01T01:06:01.098Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -19948,7 +19948,7 @@
         "submittedAt": "2026-10-01T12:40:58.596Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-10-31T01:06:24.653Z"
+        "verifiedAt": "2026-12-01T01:06:02.448Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -20100,7 +20100,7 @@
         "submittedAt": "2026-10-01T12:40:59.250Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-10-31T01:06:25.825Z"
+        "verifiedAt": "2026-12-01T01:06:03.870Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -20177,7 +20177,7 @@
         "submittedAt": "2026-10-06T19:12:41.095Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-10-31T01:06:28.024Z"
+        "verifiedAt": "2026-12-01T01:06:06.391Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -20271,7 +20271,7 @@
         "submittedAt": "2026-10-01T12:40:59.895Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-10-31T01:06:26.872Z"
+        "verifiedAt": "2026-12-01T01:06:05.027Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
