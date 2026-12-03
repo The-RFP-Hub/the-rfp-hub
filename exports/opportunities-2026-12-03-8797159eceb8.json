@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-01T21:28:56.283Z",
+  "generatedAt": "2026-12-03T02:36:27.857Z",
   "count": 192,
   "opportunities": [
     {
@@ -623,7 +623,7 @@
       "fundingType": "bounty",
       "title": "Base Everest Audit Competition",
       "description": "Immunefi runs a time-boxed audit competition for Base's Everest upgrade codebase, about 135,275 lines of Rust and Solidity. Recent upgrades in scope include Everest (Base Transactions, EIP-8430), Denim (200 ms blocks), Cobalt (validity transactions) and Beryl (B20, Reth-v2, faster withdrawals).\n\nThe reward pool is set by the most severe valid finding: $250,000 if a Critical is found, $125,000 for a High, $70,000 for a Medium, $30,000 for a Low, and $20,000 if none of these apply. The pool includes a $175,000 primary pool, a $50,000 All Stars pool and a $25,000 podium pool. Rewards are paid in USDC on Base and shared among researchers under Immunefi's standardized competition terms.\n\nThe competition runs from November 19, 2026 17:00 UTC to December 1, 2026 12:00 UTC. Results are planned for December 24 and payment by December 25, 2026.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Base",
