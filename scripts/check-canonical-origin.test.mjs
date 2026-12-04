@@ -1,19 +1,17 @@
 /**
- * The guard exists because the failure it catches is SILENT: with Vercel's system variables not
- * exposed and no explicit `NEXT_PUBLIC_SITE_ORIGIN`, a production deploy is green and the site is
- * `noindex`. So two kinds of case below. The first is the truth table — every way an environment
- * can and cannot name a canonical origin. The second pins `packages/frontend/src/lib/site-origin.ts`
- * against it: a guard that has drifted from the rule it guards is worse than no guard, because the
- * green check now means nothing.
+ * The guard exists because the failure it catches is SILENT: without `NEXT_PUBLIC_SITE_ORIGIN`
+ * (or Vercel system variables on external Vercel copies), a production deploy is green and the site
+ * is `noindex`. Two kinds of case below: the truth table across Cloudflare/direct-env and Vercel
+ * fallback inputs, plus pinning `packages/frontend/src/lib/site-origin.ts` so the guard cannot
+ * drift from the frontend rule.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { EXPOSE_SETTING, resolveCanonicalOrigin } from "./check-canonical-origin.mjs";
+import { EXPOSE_SETTING, presentNames, resolveCanonicalOrigin } from "./check-canonical-origin.mjs";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const script = join(repoRoot, "scripts", "check-canonical-origin.mjs");
@@ -23,12 +21,26 @@ const VERCEL_PRODUCTION = {
   VERCEL_PROJECT_PRODUCTION_URL: "rfpsear.ch",
 };
 
-function runGuard(envFileText, args = []) {
+function runGuardFromEnv(envOverrides, args = []) {
+  try {
+    const stdout = execFileSync(process.execPath, [script, ...args], {
+      env: { PATH: process.env.PATH ?? "", ...envOverrides },
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    return { code: 0, stdout, stderr: "" };
+  } catch (error) {
+    return { code: error.status, stdout: error.stdout ?? "", stderr: error.stderr ?? "" };
+  }
+}
+
+function runGuardFromFile(envFileText, args = []) {
   const dir = mkdtempSync(join(tmpdir(), "rfphub-canonical-origin-"));
   const path = join(dir, ".env.local");
   writeFileSync(path, envFileText);
   try {
     const stdout = execFileSync(process.execPath, [script, path, ...args], {
+      env: { PATH: process.env.PATH ?? "" },
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -39,26 +51,47 @@ function runGuard(envFileText, args = []) {
 }
 
 describe("resolveCanonicalOrigin", () => {
-  it("derives the origin from Vercel's production environment", () => {
+  it("resolves NEXT_PUBLIC_SITE_ORIGIN directly for Cloudflare Workers builds", () => {
+    expect(
+      resolveCanonicalOrigin({
+        NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch",
+        NEXT_PUBLIC_SITE_ORIGIN: "https://rfpsear.ch/",
+      }),
+    ).toEqual({ origin: "https://rfpsear.ch", source: "NEXT_PUBLIC_SITE_ORIGIN" });
+  });
+
+  it("names no origin when NEXT_PUBLIC_SITE_ORIGIN is unset or empty", () => {
+    expect(
+      resolveCanonicalOrigin({
+        NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch",
+        NEXT_PUBLIC_SITE_ORIGIN: "",
+      }),
+    ).toEqual({
+      origin: null,
+      reason: "NEXT_PUBLIC_SITE_ORIGIN is unset.",
+    });
+  });
+
+  it("rejects a malformed NEXT_PUBLIC_SITE_ORIGIN", () => {
+    const result = resolveCanonicalOrigin({ NEXT_PUBLIC_SITE_ORIGIN: "rfpsear.ch" });
+    expect(result.origin).toBeNull();
+    expect(result.reason).toContain("not a URL");
+  });
+
+  it("derives the origin from Vercel's production environment as fallback", () => {
     expect(resolveCanonicalOrigin(VERCEL_PRODUCTION)).toEqual({
       origin: "https://rfpsear.ch",
       source: "VERCEL_PROJECT_PRODUCTION_URL",
     });
   });
 
-  it("names no origin on a preview, which is what keeps every preview out of the index", () => {
+  it("names no origin on a Vercel preview", () => {
     const result = resolveCanonicalOrigin({ ...VERCEL_PRODUCTION, VERCEL_ENV: "preview" });
     expect(result.origin).toBeNull();
     expect(result.reason).toContain('not "production"');
   });
 
-  it("names the exposure setting when VERCEL_ENV is absent entirely — the silent failure", () => {
-    const result = resolveCanonicalOrigin({});
-    expect(result.origin).toBeNull();
-    expect(result.reason).toContain(EXPOSE_SETTING);
-  });
-
-  it("names the exposure setting when production exposes no production URL", () => {
+  it("names the exposure setting when Vercel production exposes no production URL", () => {
     const result = resolveCanonicalOrigin({ VERCEL_ENV: "production" });
     expect(result.origin).toBeNull();
     expect(result.reason).toContain(EXPOSE_SETTING);
@@ -81,17 +114,83 @@ describe("resolveCanonicalOrigin", () => {
     expect(result.origin).toBeNull();
     expect(result.reason).toContain("wins over Vercel's own variables");
   });
+});
 
-  it("names no origin off Vercel with nothing declared", () => {
+describe("presentNames", () => {
+  it("excludes empty string env vars passed by GitHub Actions for unset environment vars", () => {
     expect(
-      resolveCanonicalOrigin({ NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch" }).origin,
-    ).toBeNull();
+      presentNames({
+        NEXT_PUBLIC_API_URL: "https://api-staging.rfpsear.ch",
+        NEXT_PUBLIC_GA_ID: "",
+        NEXT_PUBLIC_SITE_ORIGIN: "",
+      }),
+    ).toBe("NEXT_PUBLIC_API_URL");
   });
 });
 
-describe("the guard as the workflow runs it", () => {
-  it("passes and prints the resolved origin for a production environment", () => {
-    const { code, stdout } = runGuard(
+describe("the guard in process-env mode (Cloudflare CI workflows)", () => {
+  it("passes production check when NEXT_PUBLIC_SITE_ORIGIN is set", () => {
+    const { code, stdout } = runGuardFromEnv({
+      NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch",
+      NEXT_PUBLIC_SITE_ORIGIN: "https://rfpsear.ch",
+    });
+    expect(code).toBe(0);
+    expect(stdout).toContain("canonical origin: https://rfpsear.ch (from NEXT_PUBLIC_SITE_ORIGIN)");
+  });
+
+  it("fails production check when NEXT_PUBLIC_SITE_ORIGIN is unset or empty, withholding values", () => {
+    const { code, stderr } = runGuardFromEnv({
+      NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch",
+      NEXT_PUBLIC_GA_ID: "G-SECRET",
+      NEXT_PUBLIC_SITE_ORIGIN: "",
+    });
+    expect(code).toBe(1);
+    expect(stderr).toContain("::error::");
+    expect(stderr).toContain("NEXT_PUBLIC_SITE_ORIGIN is unset");
+    expect(stderr).toContain(
+      "Present variable names: NEXT_PUBLIC_API_URL, NEXT_PUBLIC_GA_ID (values withheld)",
+    );
+    expect(stderr).not.toContain("G-SECRET");
+    expect(stderr).not.toContain("api.rfpsear.ch");
+  });
+
+  it("fails production check when NEXT_PUBLIC_SITE_ORIGIN is malformed", () => {
+    const { code, stderr } = runGuardFromEnv({
+      NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch",
+      NEXT_PUBLIC_SITE_ORIGIN: "rfpsear.ch",
+    });
+    expect(code).toBe(1);
+    expect(stderr).toContain("not a URL");
+  });
+
+  it("passes --expect none for staging when NEXT_PUBLIC_SITE_ORIGIN is empty", () => {
+    const { code, stdout } = runGuardFromEnv(
+      {
+        NEXT_PUBLIC_API_URL: "https://api-staging.rfpsear.ch",
+        NEXT_PUBLIC_SITE_ORIGIN: "",
+      },
+      ["--expect", "none"],
+    );
+    expect(code).toBe(0);
+    expect(stdout).toContain("canonical origin: none");
+  });
+
+  it("fails --expect none when staging accidentally sets NEXT_PUBLIC_SITE_ORIGIN", () => {
+    const { code, stderr } = runGuardFromEnv(
+      {
+        NEXT_PUBLIC_API_URL: "https://api-staging.rfpsear.ch",
+        NEXT_PUBLIC_SITE_ORIGIN: "https://staging.rfpsear.ch",
+      },
+      ["--expect", "none"],
+    );
+    expect(code).toBe(1);
+    expect(stderr).toContain("would index itself and compete with production");
+  });
+});
+
+describe("the guard in env-file mode", () => {
+  it("passes and prints the resolved origin from an env file", () => {
+    const { code, stdout } = runGuardFromFile(
       'VERCEL_ENV="production"\nVERCEL_PROJECT_PRODUCTION_URL="rfpsear.ch"\n',
     );
     expect(code).toBe(0);
@@ -100,43 +199,20 @@ describe("the guard as the workflow runs it", () => {
     );
   });
 
-  it("says which variables the pull carried, and never their values, when production names no URL", () => {
-    const { code, stderr } = runGuard(
+  it("says which variables were present, and never their values, when production names no URL", () => {
+    const { code, stderr } = runGuardFromFile(
       'VERCEL="1"\nVERCEL_ENV="production"\nVERCEL_TARGET_ENV="production"\nNEXT_PUBLIC_API_URL="https://api.rfpsear.ch"\nNEXT_PUBLIC_GA_ID="G-SECRET"\n',
     );
     expect(code).toBe(1);
     expect(stderr).toContain("VERCEL_PROJECT_PRODUCTION_URL is absent");
     expect(stderr).toContain(
-      "The pulled file names: NEXT_PUBLIC_API_URL, NEXT_PUBLIC_GA_ID, VERCEL, VERCEL_ENV, VERCEL_TARGET_ENV (values withheld)",
+      "Present variable names: NEXT_PUBLIC_API_URL, NEXT_PUBLIC_GA_ID, VERCEL, VERCEL_ENV, VERCEL_TARGET_ENV (values withheld)",
     );
     expect(stderr).not.toContain("G-SECRET");
     expect(stderr).not.toContain("api.rfpsear.ch");
   });
 
-  it("fails the production build when the system variables were never exposed", () => {
-    const { code, stderr } = runGuard('NEXT_PUBLIC_API_URL="https://api.rfpsear.ch"\n');
-    expect(code).toBe(1);
-    expect(stderr).toContain("::error::");
-    expect(stderr).toContain("asks search engines not to index it");
-    expect(stderr).toContain(EXPOSE_SETTING);
-  });
-
-  it("passes --expect none for a preview environment that claims nothing", () => {
-    const { code, stdout } = runGuard('VERCEL_ENV="preview"\n', ["--expect", "none"]);
-    expect(code).toBe(0);
-    expect(stdout).toContain("canonical origin: none");
-  });
-
-  it("fails --expect none when a preview was given an origin of its own", () => {
-    const { code, stderr } = runGuard('NEXT_PUBLIC_SITE_ORIGIN="https://rfpsear.ch"\n', [
-      "--expect",
-      "none",
-    ]);
-    expect(code).toBe(1);
-    expect(stderr).toContain("would index itself and compete with production");
-  });
-
-  it("exits 2, distinctly from a failed assertion, when `vercel pull` left no file", () => {
+  it("exits 2, distinctly from a failed assertion, when an explicit env-file is unreadable", () => {
     let code;
     let stderr = "";
     try {

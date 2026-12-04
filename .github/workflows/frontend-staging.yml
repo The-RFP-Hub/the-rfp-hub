@@ -1,36 +1,31 @@
-# Deploys the frontend to its STAGING address on every push to main that could change it.
+# Deploys the frontend to Cloudflare Workers (staging) on every push to main that could change it.
 #
-# WHY THE CLI AND NOT THE GIT INTEGRATION. Vercel's Git integration deploys branches, not tags,
-# and this repository's release convention is "main is only ever staging; production moves on a
-# tag" (see production.yml / frontend-production.yml). Driving both environments from the CLI in
-# Actions keeps the two deploy paths identical in shape, auditable in one place, and able to bake
-# the right NEXT_PUBLIC_* values per environment — those are inlined at build time, so WHICH
-# environment's variables `vercel pull` fetches decides which API the shipped bundle talks to.
-# The project's own git.deploymentEnabled turns the integration off for main (packages/frontend/
-# vercel.json) so a push cannot double-deploy; feature-branch previews are untouched.
+# Credentials and build configuration live in the `staging` GitHub Environment:
+#   - secret: CLOUDFLARE_API_TOKEN
+#   - var or secret: CLOUDFLARE_ACCOUNT_ID
+#   - vars: NEXT_PUBLIC_API_URL (required), NEXT_PUBLIC_GA_ID (optional),
+#           NEXT_PUBLIC_SITE_ORIGIN (must remain UNSET on staging)
 #
-# Vercel's "preview" environment IS this project's staging — the alias below gives it the stable
-# address. Secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID (project-scoped; Settings →
-# General). Environment variables live in Vercel (Settings → Environment Variables), never here.
-#
-# `NEXT_PUBLIC_SITE_ORIGIN` MUST NOT BE SET on this (Preview) environment, and the step before the
-# build fails the deploy if it is. Unset, this alias and every other preview resolve `noindex` /
-# `Disallow: /` — Vercel reports `VERCEL_ENV=preview`, which claims no canonical origin — instead of
-# competing with production in search results. See frontend-production.yml and the frontend README.
+# Because NEXT_PUBLIC_* variables are inlined at build time, changing any of them requires a new
+# build and deploy. `NEXT_PUBLIC_SITE_ORIGIN` must NOT be set on staging so `robots.ts`,
+# `sitemap.ts` and `layout.tsx` remain fail-closed (`noindex`, `Disallow: /`) on both
+# `staging.rfpsear.ch` and `*.workers.dev`.
 name: Staging frontend
 
 on:
   push:
     branches: [main]
     # The frontend's build inputs only: its own package plus the workspace packages it bundles
-    # (the validator and the schemas it precompiles) and the lockfile that pins them. The nightly
-    # `exports/` commits and API-only changes deploy nothing here.
+    # (the validator and the schemas it precompiles), the Cloudflare build assertions and the
+    # lockfile that pins them. Nightly `exports/` commits and API-only changes deploy nothing here.
     paths:
       - "packages/frontend/**"
       - "packages/validate/**"
       - "packages/standard/**"
       - "tsconfig.base.json"
       - "pnpm-lock.yaml"
+      - "scripts/check-canonical-origin.mjs"
+      - "scripts/check-opennext-canonical-rewrites.mjs"
       - ".github/workflows/frontend-staging.yml"
   workflow_dispatch:
 
@@ -43,12 +38,12 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  WRANGLER_SEND_METRICS: "false"
 
 jobs:
   deploy:
     name: Deploy to staging
+    environment: staging
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -57,76 +52,69 @@ jobs:
         with:
           persist-credentials: false
 
-      # `vercel build` runs the build ON THIS RUNNER and shells out to pnpm (detected from the
-      # lockfile and the packageManager field) — on Vercel's own infrastructure pnpm is provided,
-      # here it has to be installed or the build dies with `spawn pnpm ENOENT`.
+      - name: Validate Cloudflare credentials and build configuration
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: |
+          set -euo pipefail
+          missing=0
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN secret is not set in the staging GitHub Environment."
+            missing=1
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID (var or secret) is not set in the staging GitHub Environment."
+            missing=1
+          fi
+          if [ -z "$NEXT_PUBLIC_API_URL" ]; then
+            echo "::error::NEXT_PUBLIC_API_URL var is not set in the staging GitHub Environment."
+            missing=1
+          fi
+          exit "$missing"
+
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
+          cache: pnpm
 
-      # Pinned, not @latest: this CLI both builds and promotes the deployment, so "which tool ran"
-      # must be a fact of the commit rather than whatever npm served that morning. Upgrading is a
-      # deliberate edit to this file, in both frontend workflows together.
-      - name: Install Vercel CLI
-        run: npm install -g vercel@59.3.0
-
-      # Fetches the PREVIEW environment's variables — this project's staging configuration —
-      # into .vercel/ on the runner. Nothing is written into any container build context
-      # (scripts/check-deploy.mjs's concern); the Vercel build consumes it in place.
-      - name: Pull Vercel environment (preview = staging)
+      # Fail before installing dependencies if staging accidentally defines NEXT_PUBLIC_SITE_ORIGIN.
+      - name: Assert the build environment names no canonical origin
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_SITE_ORIGIN: ${{ vars.NEXT_PUBLIC_SITE_ORIGIN }}
+        run: node scripts/check-canonical-origin.mjs --expect none
 
-      # The mirror of the production workflow's guard, and the reason it is worth a step here too:
-      # an origin set on this environment by mistake would put a second indexable copy of the same
-      # directory in search results, competing with the real one.
-      - name: Assert the pulled environment names no canonical origin
-        run: node scripts/check-canonical-origin.mjs .vercel/.env.preview.local --expect none
+      - name: Install
+        run: pnpm install --frozen-lockfile
 
-      - name: Build
+      - name: Build workspace dependencies
+        run: pnpm --filter @the-rfp-hub/frontend^... build
+
+      - name: Build Cloudflare Worker
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: vercel build --token="$VERCEL_TOKEN"
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_SITE_ORIGIN: ${{ vars.NEXT_PUBLIC_SITE_ORIGIN }}
+        run: pnpm --filter @the-rfp-hub/frontend cf:build
 
-      # The four canonical namespace prefixes must be proxied by the built output, or the apex
-      # 404s every published identifier of the Standard the moment this deploy goes live. Their
-      # presence in the artifact IS the fact "NEXT_PUBLIC_API_URL was present and valid at build
-      # time": the rewrites are derived from it and vanish silently when it is missing, so this
-      # asserts on the artifact rather than trusting the environment — and it runs BEFORE the
-      # deploy, because a green deploy of a broken apex is the failure mode it exists to prevent.
+      # Verify that the four canonical namespace rewrites (/schemas, /meta, /registries, /ns)
+      # survived the OpenNext build and point at NEXT_PUBLIC_API_URL, and that no local .env leaked
+      # into the Worker bundle.
       - name: Assert the canonical-namespace proxy survived the build
-        run: |
-          node -e '
-            const { readFileSync } = require("node:fs");
-            const config = JSON.parse(readFileSync(".vercel/output/config.json", "utf8"));
-            const haystack = JSON.stringify([config.routes ?? [], config.rewrites ?? []]);
-            const missing = ["/schemas", "/meta", "/registries", "/ns"].filter(
-              (prefix) => !haystack.includes(prefix),
-            );
-            if (missing.length > 0) {
-              console.error(
-                "canonical proxy missing from the built output for: " + missing.join(", ") +
-                " — NEXT_PUBLIC_API_URL was absent or invalid at build time; refusing to ship a frontend that would 404 the published identifiers.",
-              );
-              process.exit(1);
-            }
-            console.log("canonical namespace proxy present: /schemas /meta /registries /ns");
-          '
-
-      - name: Deploy
-        id: deploy
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          url=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN")
-          echo "deployment_url=$url" >> "$GITHUB_OUTPUT"
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: node scripts/check-opennext-canonical-rewrites.mjs packages/frontend/.open-next
 
-      - name: Alias the staging domain
+      - name: Check Worker bundle size
+        run: pnpm --filter @the-rfp-hub/frontend cf:size -- --env staging
+
+      - name: Deploy to Cloudflare Workers (staging)
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_SCOPE: ${{ secrets.VERCEL_ORG_ID }}
-          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment_url }}
-        run: vercel alias "$DEPLOYMENT_URL" staging.rfpsear.ch --token="$VERCEL_TOKEN" --scope="$VERCEL_SCOPE"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @the-rfp-hub/frontend exec wrangler deploy --env staging --message "$GITHUB_SHA"
