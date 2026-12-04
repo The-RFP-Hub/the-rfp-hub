@@ -1,0 +1,36 @@
+// Cloudflare Workers configuration for @the-rfp-hub/frontend (@opennextjs/cloudflare).
+// No account_id is committed here: wrangler reads CLOUDFLARE_ACCOUNT_ID from the environment.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rfpsearch-frontend",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "minify": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rfpsearch-frontend" }],
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "rfpsearch-frontend-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rfpsearch-frontend-staging" }]
+    },
+    "production": {
+      "name": "rfpsearch-frontend-production",
+      "workers_dev": true,
+      "preview_urls": false,
+      "services": [
+        { "binding": "WORKER_SELF_REFERENCE", "service": "rfpsearch-frontend-production" }
+      ]
+    }
+  }
+}

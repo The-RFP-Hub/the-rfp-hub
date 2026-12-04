@@ -9,6 +9,9 @@
     "dev": "next dev --webpack --port 3005",
     "build": "next build --webpack",
     "start": "next start --port 3005",
+    "cf:build": "opennextjs-cloudflare build && node scripts/cf-postbuild.mjs",
+    "cf:preview": "wrangler dev",
+    "cf:size": "node scripts/cf-check-size.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -22,6 +25,7 @@
     "rfphub-validate": "workspace:*"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.20",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.1.9",
@@ -30,7 +34,8 @@
     "jsdom": "^25.0.1",
     "typescript": "^5.9.3",
     "vite": "7.3.7",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "wrangler": "4.148.0"
   },
   "engines": {
     "node": ">=20.9.0"

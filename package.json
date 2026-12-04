@@ -25,7 +25,7 @@
     "check:skill": "node scripts/check-skill.mjs"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"],
+    "onlyBuiltDependencies": ["esbuild", "workerd"],
     "overrides": {
       "@esbuild-kit/core-utils>esbuild": ">=0.28.1",
       "vite>esbuild": ">=0.28.1"
