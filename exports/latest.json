@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-05T12:13:05.665Z",
+  "generatedAt": "2026-12-06T12:10:21.814Z",
   "count": 192,
   "opportunities": [
     {
@@ -6902,7 +6902,7 @@
         "submittedBy": "optimism",
         "ingestedVia": "import",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-11-05T01:06:17.206Z"
+        "verifiedAt": "2026-12-06T01:05:55.803Z"
       },
       "fundingDetails": {
         "fundingType": "bounty",
