@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-06T12:10:21.814Z",
+  "generatedAt": "2026-12-07T13:47:01.867Z",
   "count": 192,
   "opportunities": [
     {
@@ -3995,7 +3995,7 @@
         "submittedBy": "ethereum-foundation",
         "ingestedVia": "import",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-07T01:05:35.350Z"
+        "verifiedAt": "2026-12-07T01:06:08.037Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -7685,7 +7685,7 @@
         "submittedBy": "ethereum-foundation",
         "ingestedVia": "import",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-07T01:05:34.025Z"
+        "verifiedAt": "2026-12-07T01:06:06.287Z"
       },
       "fundingDetails": {
         "fundingType": "rfp",
@@ -7803,7 +7803,7 @@
         "submittedBy": "ethereum-foundation",
         "ingestedVia": "import",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-07T01:05:34.350Z"
+        "verifiedAt": "2026-12-07T01:06:07.692Z"
       },
       "fundingDetails": {
         "fundingType": "rfp",
@@ -11515,7 +11515,7 @@
       "fundingType": "hackathon",
       "title": "ETHGlobal Agentic Markets",
       "description": "Agentic Markets is an online async hackathon run by ETHGlobal from December 3 to 10, 2026. Builders can start from scratch, extend an open-source project or ship a feature to an existing one.\n\nSponsor prize pools published so far: Uniswap Foundation $5,000, ENS $5,000 and Hedera $15,000. Hedera is a separate network, not an Ethereum chain, so its track does not involve Ethereum. The top 10 teams become Agentic Markets Finalists. Finalist prizes depend on team size: a solo hacker gets 250 USDC, a team of 2 gets 250 USDC per person plus 250 USDC travel per person, and a team of 3-5 gets 1,000 USDC per person plus 500 USDC travel per person. ETHGlobal does not publish a total prize figure on its official pages.\n\nThe official event schedule lists the deadline to apply on December 2, 2026 at 17:00 UTC, hacking from December 3 at 17:00 UTC, project submissions due December 6 at 17:00 UTC, and closing ceremonies on December 10 at 17:00 UTC.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "ETHGlobal",
