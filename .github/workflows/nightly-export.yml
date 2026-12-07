@@ -53,8 +53,21 @@ on:
   # Enabled after one manual dispatch (run 31742168996, 2026-08-13) published and verified a
   # snapshot end to end. Scheduled workflows are read from the DEFAULT BRANCH, so the cron only
   # fires once this file is on main.
+  #
+  # Two slots because GitHub schedules are best-effort: under load they start hours late and
+  # sometimes never fire at all. Each run's own freshness check measures the dataset's age at the
+  # moment it runs, so a missed slot never fails a run — the gap only shows between runs. A second
+  # slot 12 hours later bounds the worst-case gap to one missed slot instead of a whole day.
+  #
+  # The cost: every run produces a new commit even if no record changed, because the export
+  # carries generatedAt (and the manifest a random runId), so the byte-identical no-op in the
+  # publish job never triggers. Two slots mean up to two data commits a day, about 1.2 MB of
+  # JSON each before git compression.
+  #
+  # The `concurrency` group below serializes the two slots if a late 03:17 run overlaps 15:17.
   schedule:
     - cron: "17 3 * * *"
+    - cron: "17 15 * * *"
 
 # The floor for every job in this file. `publish` raises its own to `contents: write` — it is the
 # one job that writes a commit to the default branch, and the only one that can.
