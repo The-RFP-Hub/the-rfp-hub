@@ -60,6 +60,25 @@ describe("resolveCanonicalOrigin", () => {
     ).toEqual({ origin: "https://rfpsear.ch", source: "NEXT_PUBLIC_SITE_ORIGIN" });
   });
 
+  it("trims surrounding whitespace on NEXT_PUBLIC_SITE_ORIGIN and VERCEL_PROJECT_PRODUCTION_URL", () => {
+    expect(
+      resolveCanonicalOrigin({
+        NEXT_PUBLIC_SITE_ORIGIN: "  https://rfpsear.ch/  ",
+      }),
+    ).toEqual({ origin: "https://rfpsear.ch", source: "NEXT_PUBLIC_SITE_ORIGIN" });
+    expect(
+      resolveCanonicalOrigin({
+        NEXT_PUBLIC_SITE_ORIGIN: "   ",
+      }),
+    ).toEqual({ origin: null, reason: "NEXT_PUBLIC_SITE_ORIGIN is unset." });
+    expect(
+      resolveCanonicalOrigin({
+        VERCEL_ENV: "production",
+        VERCEL_PROJECT_PRODUCTION_URL: "  rfpsear.ch  ",
+      }),
+    ).toEqual({ origin: "https://rfpsear.ch", source: "VERCEL_PROJECT_PRODUCTION_URL" });
+  });
+
   it("names no origin when NEXT_PUBLIC_SITE_ORIGIN is unset or empty", () => {
     expect(
       resolveCanonicalOrigin({
@@ -121,7 +140,7 @@ describe("presentNames", () => {
     expect(
       presentNames({
         NEXT_PUBLIC_API_URL: "https://api-staging.rfpsear.ch",
-        NEXT_PUBLIC_GA_ID: "",
+        NEXT_PUBLIC_GA_ID: "   ",
         NEXT_PUBLIC_SITE_ORIGIN: "",
       }),
     ).toBe("NEXT_PUBLIC_API_URL");
@@ -129,6 +148,13 @@ describe("presentNames", () => {
 });
 
 describe("the guard in process-env mode (Cloudflare CI workflows)", () => {
+  it("exits with code 2 on an unknown CLI flag", () => {
+    const { code, stderr } = runGuardFromEnv({ NEXT_PUBLIC_SITE_ORIGIN: "https://rfpsear.ch" }, [
+      "--unknown",
+    ]);
+    expect(code).toBe(2);
+    expect(stderr).toContain("Usage:");
+  });
   it("passes production check when NEXT_PUBLIC_SITE_ORIGIN is set", () => {
     const { code, stdout } = runGuardFromEnv({
       NEXT_PUBLIC_API_URL: "https://api.rfpsear.ch",

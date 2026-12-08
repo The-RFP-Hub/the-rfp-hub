@@ -26,7 +26,7 @@
     },
     "production": {
       "name": "rfpsearch-frontend-production",
-      "workers_dev": true,
+      "workers_dev": false,
       "preview_urls": false,
       "services": [
         { "binding": "WORKER_SELF_REFERENCE", "service": "rfpsearch-frontend-production" }

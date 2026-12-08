@@ -7,6 +7,10 @@ import {
   resetCardFontsCacheForTests,
 } from "@/lib/card-fonts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  ASSET_HEADERS,
+  CARD_FONTS_ASSET_PREFIX as POSTBUILD_CARD_FONTS_ASSET_PREFIX,
+} from "../scripts/cf-postbuild.mjs";
 
 const CLOUDFLARE_CONTEXT_SYMBOL = Symbol.for("__cloudflare-context__");
 
@@ -81,5 +85,18 @@ describe("loadCardFonts", () => {
     const recovered = await loadCardFonts();
     expect(recovered.display.byteLength).toBe(4);
     expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("keeps CARD_FONTS_ASSET_PREFIX and static asset security headers aligned with cf-postbuild.mjs", () => {
+    expect(POSTBUILD_CARD_FONTS_ASSET_PREFIX).toBe(CARD_FONTS_ASSET_PREFIX);
+    expect(ASSET_HEADERS).toContain("/*\n");
+    expect(ASSET_HEADERS).toContain("Referrer-Policy: strict-origin-when-cross-origin");
+    expect(ASSET_HEADERS).toContain("X-Content-Type-Options: nosniff");
+    expect(ASSET_HEADERS).toContain("X-Frame-Options: DENY");
+    expect(ASSET_HEADERS).toContain(
+      "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    );
+    expect(ASSET_HEADERS).toContain("/_next/static/*");
+    expect(ASSET_HEADERS).toContain("Cache-Control: public, max-age=31536000, immutable");
   });
 });

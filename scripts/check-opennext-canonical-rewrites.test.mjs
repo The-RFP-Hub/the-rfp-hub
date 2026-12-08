@@ -70,6 +70,43 @@ describe("verifyRoutesManifest", () => {
     expect(errors[0]).toContain("redirect rule");
     expect(errors[0]).toContain("/schemas/");
   });
+
+  it("fails when a beforeFiles rewrite uses a non-http(s) protocol", () => {
+    const manifest = makeValidManifest();
+    manifest.rewrites.beforeFiles[0].destination = "ftp://api.example.com/schemas/:path*";
+    const errors = verifyRoutesManifest(manifest, "https://api.example.com");
+    expect(errors.some((e) => e.includes("must proxy over http(s)"))).toBe(true);
+  });
+
+  it("fails when a beforeFiles rewrite points to an unexpected path", () => {
+    const manifest = makeValidManifest();
+    manifest.rewrites.beforeFiles[0].destination = "https://api.example.com/v1/schemas/:path*";
+    const errors = verifyRoutesManifest(manifest, "https://api.example.com");
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("unexpected path");
+  });
+
+  it("fails when bare /schemas (without trailing segment) is not proxied", () => {
+    const manifest = makeValidManifest();
+    manifest.rewrites.beforeFiles[0].regex = "^/schemas/.+$";
+    const errors = verifyRoutesManifest(manifest, "https://api.example.com");
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("/schemas/");
+  });
+
+  it("fails when NEXT_PUBLIC_API_URL is not a valid URL", () => {
+    const errors = verifyRoutesManifest(makeValidManifest(), "not-a-url");
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("not a valid URL");
+  });
+
+  it("fails when rewrites is an array instead of a structured bucket object", () => {
+    const manifest = makeValidManifest();
+    manifest.rewrites = manifest.rewrites.beforeFiles;
+    const errors = verifyRoutesManifest(manifest, "https://api.example.com");
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain("no structured rewrites.beforeFiles bucket");
+  });
 });
 
 describe("verifyOpenNextBuild", () => {
@@ -121,6 +158,30 @@ describe("verifyOpenNextBuild", () => {
       const errors = await verifyOpenNextBuild(dir, "https://api.example.com");
       expect(errors).toHaveLength(1);
       expect(errors[0]).toContain("no routes-manifest.json found");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("checks every routes-manifest.json when multiple server functions exist", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "rfphub-opennext-multi-"));
+    try {
+      const firstDir = join(dir, "server-functions", "alpha", ".next");
+      const secondDir = join(dir, "server-functions", "beta", ".next");
+      mkdirSync(firstDir, { recursive: true });
+      mkdirSync(secondDir, { recursive: true });
+      writeFileSync(join(firstDir, "routes-manifest.json"), JSON.stringify(makeValidManifest()));
+
+      const broken = makeValidManifest();
+      broken.rewrites.beforeFiles = broken.rewrites.beforeFiles.filter(
+        (r) => !r.source.includes("/meta/"),
+      );
+      writeFileSync(join(secondDir, "routes-manifest.json"), JSON.stringify(broken));
+
+      const errors = await verifyOpenNextBuild(dir, "https://api.example.com");
+      expect(errors).toHaveLength(1);
+      expect(errors[0]).toContain("beta");
+      expect(errors[0]).toContain("/meta/");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
