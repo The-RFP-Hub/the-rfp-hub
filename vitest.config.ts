@@ -26,6 +26,8 @@ export default defineConfig({
     exclude: [
       ...configDefaults.exclude,
       "**/.next/**",
+      "**/.open-next/**",
+      "**/.wrangler/**",
       "**/.claude/**",
       "packages/frontend/**",
       "packages/e2e/**",

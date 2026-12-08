@@ -451,6 +451,7 @@ jobs:
           if git diff --quiet "$BASE_SHA" "$GITHUB_SHA" -- \
                packages/frontend packages/validate packages/standard \
                package.json pnpm-lock.yaml scripts/frontend-clean-room.mjs \
+               scripts/check-canonical-origin.mjs scripts/check-opennext-canonical-rewrites.mjs \
                .github/workflows/ci.yml; then
             echo "clean-room=false" >> "$GITHUB_OUTPUT"
           else
@@ -536,12 +537,59 @@ jobs:
           fi
           node scripts/frontend-clean-room.mjs --browser "${specs[@]}"
 
+  # Verifies the Cloudflare Workers bundle (OpenNext build, canonical rewrite guard, and size
+  # budget) on pull requests so OpenNext regressions fail before merge rather than on staging deploy.
+  cloudflare-worker:
+    name: Cloudflare Worker build + guards
+    needs: [changes]
+    if: needs.changes.outputs.clean-room == 'true'
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace dependencies
+        run: pnpm --filter @the-rfp-hub/frontend^... build
+
+      - name: Check canonical origin guard
+        env:
+          NEXT_PUBLIC_API_URL: https://api.rfpsear.ch
+          NEXT_PUBLIC_SITE_ORIGIN: https://rfpsear.ch
+        run: node scripts/check-canonical-origin.mjs --expect origin
+
+      - name: Build Cloudflare Worker
+        env:
+          NEXT_PUBLIC_API_URL: https://api.rfpsear.ch
+          NEXT_PUBLIC_SITE_ORIGIN: https://rfpsear.ch
+        run: pnpm --filter @the-rfp-hub/frontend cf:build
+
+      - name: Check canonical namespace rewrites
+        env:
+          NEXT_PUBLIC_API_URL: https://api.rfpsear.ch
+        run: node scripts/check-opennext-canonical-rewrites.mjs packages/frontend/.open-next
+
+      - name: Check Worker bundle size
+        run: pnpm --filter @the-rfp-hub/frontend cf:size -- --env production
+
   # THE REQUIRED STATUS CHECK. It keeps the name `build` because that is the one status the branch
   # ruleset requires; what changed is that it aggregates rather than doing the work. A required
   # check that IS one job leaves every sibling advisory — red while the merge button stays green.
   build:
     name: build
-    needs: [test, changes, clean-room, docs-links]
+    needs: [test, changes, clean-room, cloudflare-worker, docs-links]
     if: always()
     runs-on: ubuntu-latest
     steps:

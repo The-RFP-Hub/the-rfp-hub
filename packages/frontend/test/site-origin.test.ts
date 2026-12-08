@@ -199,4 +199,14 @@ describe("isCanonicalRequest", () => {
 
     await expect(isCanonicalRequest()).resolves.toBe(false);
   });
+
+  it("is false on *.workers.dev hosts whether NEXT_PUBLIC_SITE_ORIGIN is unset or set to production", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_ORIGIN", "");
+    await mockHost("rfpsearch-frontend-staging.example.workers.dev");
+    await expect(isCanonicalRequest()).resolves.toBe(false);
+
+    vi.stubEnv("NEXT_PUBLIC_SITE_ORIGIN", "https://rfpsear.ch");
+    await mockHost("rfpsearch-frontend-production.example.workers.dev");
+    await expect(isCanonicalRequest()).resolves.toBe(false);
+  });
 });

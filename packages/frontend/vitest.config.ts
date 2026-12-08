@@ -29,6 +29,6 @@ export default defineConfig({
     setupFiles: ["./test/setup.ts"],
     // Build output contains copies of the source, whose test blocks would otherwise be collected
     // and run a second time against compiled code nobody edited.
-    exclude: ["**/node_modules/**", "**/.next/**"],
+    exclude: ["**/node_modules/**", "**/.next/**", "**/.open-next/**", "**/.wrangler/**"],
   },
 });

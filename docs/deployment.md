@@ -21,7 +21,7 @@ Shell blocks are marked `no-run`, `safe-read` or `staging-write` — see
 |---|---|---|
 | **The API** (`packages/api`) | ECS on **EC2** with `bridge` networking, behind an Application Load Balancer | `.github/workflows/staging.yml` on every push to `main`; `.github/workflows/production.yml` on a `prod-*` tag |
 | **Postgres** | a managed instance, with the `vector` extension available | provisioned by hand; migrations are a deliberate operator step |
-| **The frontend** (`packages/frontend`) | Vercel, at the **apex** — it is the specification's site and it proxies `/schemas/`, `/meta/`, `/registries/` and `/ns/` back to the API | `.github/workflows/frontend-staging.yml` on a frontend-affecting push to `main`; `frontend-production.yml` on a `prod-*` or `frontend-prod-*` tag |
+| **The frontend** (`packages/frontend`) | **Cloudflare Workers** (`@opennextjs/cloudflare`), at the **apex** — it is the specification's site and it proxies `/schemas/`, `/meta/`, `/registries/` and `/ns/` back to the API | `.github/workflows/frontend-staging.yml` on a frontend-affecting push to `main`; `frontend-production.yml` on a `prod-*` or `frontend-prod-*` tag |
 | **The open-data export** | a scheduled GitHub Actions job that reads the **live API** and commits the snapshot to `exports/` on the default branch | `.github/workflows/nightly-export.yml`, cron `17 3 * * *` |
 | **Maintenance jobs** | one-off ECS tasks on the API service's **own** task definition | dispatched by a scheduler **outside this repository**; this repo holds no maintenance workflow |
 | **npm packages** | the public registry | published **by hand** — see [§7](#7-npm-release-runbook-manual) |
@@ -49,7 +49,7 @@ change in the code. Do **not** route the apex to the API wholesale: that would p
 ## 2. Prerequisites — say it out loud: there is no infrastructure-as-code
 
 **This repository contains no Terraform, no CDK, no CloudFormation and no Pulumi.** Nothing here
-creates a cluster, a load balancer, a database or a Vercel project. Everything in the table below
+creates a cluster, a load balancer, a database or a Cloudflare Worker. Everything in the table below
 is created by hand, once per environment, before the first deploy — and if you are reading this
 because you inherited the deployment, the account is the only record of what exists.
 
@@ -73,24 +73,32 @@ hold the topology.
 | **SES out of the sandbox** in the target region, or a verified Mailgun domain | Email is on the critical path of **every** login. In the sandbox SES silently refuses every unverified address, which presents as "the code never arrived" |
 | **DNS + certificates** for the API host, the apex and the staging labels | Staging is a single label — `staging.` and `api-staging.`, not `api.staging.` — by the certificate rule |
 
-### Vercel resources
+### Cloudflare Workers resources
 
 | Resource | Notes |
 |---|---|
-| **A Vercel project** for `packages/frontend` | Its org and project ids become repository secrets |
-| **Environment variables in Vercel**, per environment | `NEXT_PUBLIC_API_URL` is the only one the app requires, and it is **inlined at build time**, so which environment's variables `vercel pull` fetches decides which API the shipped bundle talks to. Nothing has to be set for indexing: production is detected automatically from the platform-provided `VERCEL_ENV`/`VERCEL_PROJECT_PRODUCTION_URL`, and previews stay `noindex` on their own |
-| **Domains**: the apex (production) and the staging alias | The workflows alias the deployment after building |
+| **A Cloudflare account** with Workers enabled | Account id goes into `CLOUDFLARE_ACCOUNT_ID` (GitHub Environment var or secret) and is never committed in `packages/frontend/wrangler.jsonc`. `wrangler deploy --env staging` and `--env production` create/update `rfpsearch-frontend-staging` and `rfpsearch-frontend-production` |
+| **A Cloudflare API token** (`CLOUDFLARE_API_TOKEN`) | Created from the **Edit Cloudflare Workers** template, scoped to the account, stored in the `staging` and `production` GitHub Environments |
+| **GitHub Environments `staging` and `production`** | Hold `CLOUDFLARE_API_TOKEN` (secret), `CLOUDFLARE_ACCOUNT_ID` (var or secret), and the build-time public variables (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_SITE_ORIGIN`). `NEXT_PUBLIC_API_URL` is **inlined at build time**; `NEXT_PUBLIC_SITE_ORIGIN` MUST be set to `https://rfpsear.ch` in `production` and **left unset** in `staging` so staging and `*.workers.dev` stay `noindex` |
+| **Custom domains / Worker routes** | Route `rfpsear.ch/*` to `rfpsearch-frontend-production` (`workers_dev: false` once live so no unproxied `*.workers.dev` copy sits outside zone WAF/rate-limit rules) and `staging.rfpsear.ch/*` to `rfpsearch-frontend-staging` (`workers_dev: true`). Attach `ethrfps.app` so its canonical prefixes (`/schemas/`, `/meta/`, `/registries/`, `/ns/`) continue serving spec v1.0.0's frozen identifiers via the Worker's `beforeFiles` rewrites |
+| **Zone TLS / HTTPS settings (`rfpsear.ch`)** | Enable **Always Use HTTPS** (redirects `http://` → `https://` at the edge) and **HSTS** (`max-age=63072000`, `nosniff: true`, `includeSubDomains: false` so Mailgun click-tracking on `email.mg.rfpsear.ch` is unaffected) |
+| **Cloudflare Redirect Rules** (`www.rfpsear.ch`, `ethrfps.app`, `www.ethrfps.app` → `https://rfpsear.ch`) | Edge 308 redirects preserving path and query string (`concat("https://rfpsear.ch", http.request.uri.path)` with preserve query string). **`www.rfpsear.ch` and `www.ethrfps.app`**: redirect all requests. **`ethrfps.app` ([`adr/0013`](../adr/0013-move-spec-identity-to-rfpsear-ch.md))**: exclude the four canonical namespace prefixes (`/schemas`, `/meta`, `/registries`, `/ns` and everything below them) so frozen v1.0.0 `$id`s still resolve without a redirect; redirect all other paths on `ethrfps.app` to `https://rfpsear.ch` |
+| **Incremental cache (intentionally omitted)** | `packages/frontend/open-next.config.ts` declares no KV or R2 incremental cache: the frontend is a stateless browser client with no ISR pages, and `/sitemap.xml` queries the public API on demand (~3 paginated calls per crawl) and degrades to static routes on failure. Add an R2 incremental cache binding if crawler volume ever warrants it |
 
 ### Repository variables and secrets the workflows read
 
-`<ENV>` is `STAGING` or `PRODUCTION`. Settings → Secrets and variables → Actions.
+`<ENV>` is `STAGING` or `PRODUCTION`. Repository Settings → Secrets and variables → Actions (API), plus GitHub Environments `staging` and `production` (frontend).
 
 | Name | Kind | Read by | What it is |
 |---|---|---|---|
 | `<ENV>_ECS_CLUSTER` | variable | `staging.yml`, `production.yml`, and any maintenance caller | The cluster name. A hosting-account resource name, deliberately not a literal in a source-neutral tree |
 | `<ENV>_APP_BASE_URL` | variable | the same workflows | The canonical HTTPS frontend origin. Written **on top of** the secret's entries into the task definition, so the variable always wins; the notification dispatcher inherits it from that same definition |
 | `<ENV>_AWS_ACCESS_KEY_ID` / `<ENV>_AWS_SECRET_ACCESS_KEY` | secrets | the deploy jobs | The deploy identity |
-| `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | secrets | both frontend workflows | Project-scoped |
+| `CLOUDFLARE_API_TOKEN` | secret (GitHub Environment `staging` / `production`) | `frontend-staging.yml`, `frontend-production.yml` | Cloudflare Workers deploy token |
+| `CLOUDFLARE_ACCOUNT_ID` | variable or secret (GitHub Environment `staging` / `production`) | the same workflows | Cloudflare account id passed to `wrangler deploy` via env |
+| `NEXT_PUBLIC_API_URL` | variable (GitHub Environment `staging` / `production`) | the same workflows | Required API origin inlined into the frontend build and CSP `connect-src` |
+| `NEXT_PUBLIC_SITE_ORIGIN` | variable (GitHub Environment `production` only) | the same workflows | Canonical origin (`https://rfpsear.ch`) in `production`; MUST be unset in `staging` |
+| `NEXT_PUBLIC_GA_ID` | variable (optional, `production` only) | the same workflows | Optional Google Analytics 4 measurement id (`G-…`) |
 | `DISCORD_WEBHOOK` | secret | the deploy notifications | Optional in the sense that only the notification step uses it |
 | `NIGHTLY_EXPORT_DEPLOY_KEY` | secret, in the `nightly-export-publisher` environment | `nightly-export.yml` | The write deploy key that pushes the snapshot past the branch ruleset. Its environment admits only `main`, and it is held as an ssh key in `core.sshCommand`, never in `.git/config` |
 
@@ -195,52 +203,22 @@ the fault. The integrator's side of the same facts is [`api-integration.md` §4.
 
 ### The frontend's variables
 
-`NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_GA_ID` are `NEXT_PUBLIC_`, **inlined at build time**, and
-neither is a secret. `NEXT_PUBLIC_SITE_ORIGIN` is the same shape, but on Vercel there is nothing to
-set for it: production indexing is detected automatically from `VERCEL_ENV` and
-`VERCEL_PROJECT_PRODUCTION_URL`, which Vercel provides on every build and which are read
-server-side, not as `NEXT_PUBLIC_` values. Setting any of these variables on a running host changes
-nothing until the next build.
+`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_ORIGIN`, and `NEXT_PUBLIC_GA_ID` are `NEXT_PUBLIC_`, **inlined at build time**, and none of them is a secret. Setting any of these variables on a running host changes nothing until the next build.
 
 | Variable | Where it is set |
 |---|---|
 | `NEXT_PUBLIC_API_URL` | Every environment, and the only **required** one. The API's origin — where `/v1` lives, where sign-in lives, and what is written into the page's CSP `connect-src` |
-| `NEXT_PUBLIC_SITE_ORIGIN` | **Nothing to set on Vercel.** There, the canonical, indexable origin is derived automatically: when `VERCEL_ENV === "production"` it is `https://` plus `VERCEL_PROJECT_PRODUCTION_URL`; any other `VERCEL_ENV` (preview) — or no Vercel environment at all, with the variable unset — stays `noindex`. Set this variable explicitly only on a copy deployed **off** Vercel that should opt into indexing; an explicit value always wins over the auto-detected one |
+| `NEXT_PUBLIC_SITE_ORIGIN` | **Production only** (`https://rfpsear.ch` in the `production` GitHub Environment). Leave **unset** on staging (`staging.rfpsear.ch`), local dev, and preview copies — unset means `noindex` and `Disallow: /`, the fail-closed direction so a missing value costs a copy its search presence rather than costing staging or `*.workers.dev` its privacy. Setting it on a second deployment makes that copy index itself and compete with the real site in search results. (`src/lib/site-origin.ts` also retains a `VERCEL_ENV` + `VERCEL_PROJECT_PRODUCTION_URL` fallback for external Vercel copies; an explicit `NEXT_PUBLIC_SITE_ORIGIN` always wins over it) |
 | `NEXT_PUBLIC_GA_ID` | **Optional**, and a production-only decision. A Google Analytics 4 measurement id (`G-…`). Unset — the default, and what every fork inherits — no analytics loads and the CSP names no Google origin at all. Set, the layout loads `gtag.js` and the policy opens exactly the Google origins GA4 needs, and nothing else. Turning it on has a privacy-page consequence: `src/app/privacy/page.tsx` has to keep describing what that deployment actually does. Details in [`packages/frontend/README.md`](../packages/frontend/README.md#environment) |
-
-Leave `NEXT_PUBLIC_SITE_ORIGIN` unset on Vercel — production, staging and every preview alike — and
-the platform-provided detection handles indexing with no configuration step. Set it only on a
-self-hosted copy, or a copy deployed on a platform other than Vercel, that should be the indexable
-one; unset there means `noindex` and `Disallow: /`, the fail-closed direction: forgetting it costs
-that copy its search presence rather than costing a preview its privacy. Setting it on a second
-copy makes that copy index itself and compete with the real site in search results.
 
 ### Indexing: how the canonical origin is decided
 
-On Vercel this is not an operator step. Whichever canonical origin resolves — the auto-detected one
-on Vercel, or an explicit `NEXT_PUBLIC_SITE_ORIGIN` on a copy deployed elsewhere — is compared
-against the incoming **request's** origin by the layout, `sitemap.ts` and `robots.ts`, and only a
-match indexes, sitemaps and allows crawling. Getting either side wrong does not fail a build, a
-deploy or a health check: the site serves perfectly and is quietly `noindex`, with `robots.txt`
-answering `Disallow: /`. The only symptom is that production never appears in search, weeks later.
+`src/app/layout.tsx`, `sitemap.ts` and `robots.ts` compare the configured canonical origin (`NEXT_PUBLIC_SITE_ORIGIN`, or Vercel's platform variables for external Vercel copies) against the incoming **request's** origin, and only an exact match indexes, publishes a sitemap and allows crawling. Getting either side wrong does not fail a build, a deploy or a health check: the site serves perfectly and is quietly `noindex`, with `robots.txt` answering `Disallow: /`. The only symptom is that production never appears in search, weeks later. `scripts/check-canonical-origin.mjs` guards both workflows before the build starts: `frontend-production.yml` fails unless `NEXT_PUBLIC_SITE_ORIGIN` parses as an origin, and `frontend-staging.yml` fails if it is set.
 
-Two things worth knowing if that happens:
+Two things worth knowing if indexing behaves unexpectedly:
 
-* **`VERCEL_PROJECT_PRODUCTION_URL` is the host Vercel considers this project's production
-  domain** — not necessarily a custom or aliased domain a visitor typed, if the project has more
-  than one attached. If the apex is aliased or a custom domain was added after the project was
-  created, confirm what Vercel reports as the production URL before assuming the detection is
-  broken.
-* **An explicit `NEXT_PUBLIC_SITE_ORIGIN`, on a copy deployed off Vercel, is compared character for
-  character** against the request origin — scheme plus host, with the default port dropped
-  (`https://example.org`, never `https://example.org:443`, never a trailing slash or a path),
-  normalized through `URL().origin`. The request origin is derived from `X-Forwarded-Host` when a
-  proxy sets it, otherwise `Host`, with the scheme from `X-Forwarded-Proto` (defaulting to
-  `https`). Behind a CDN or a load balancer, set the variable to the public hostname.
-* **An alias is not a second deployment.** `www.example.org` and any other alias must **redirect**
-  to the apex at the edge. Pointing a second deployment at the alias and giving it its own canonical
-  origin too produces two indexable copies of the same directory competing for the same listings;
-  leaving that copy without one produces an alias that is reachable and invisible.
+* **`NEXT_PUBLIC_SITE_ORIGIN` is compared character for character** against the request origin — scheme plus host, with the default port dropped (`https://rfpsear.ch`, never `https://rfpsear.ch:443`, never a trailing slash or a path), normalized through `URL().origin`. The request origin is derived from `X-Forwarded-Host` when a proxy sets it, otherwise `Host`, with the scheme from `X-Forwarded-Proto` (defaulting to `https`). Because `*.workers.dev` requests arrive with a `*.workers.dev` host, they never match `https://rfpsear.ch` and stay `noindex` / `Disallow: /` automatically.
+* **An alias is not a second deployment.** `www.rfpsear.ch`, `ethrfps.app`, and `www.ethrfps.app` must **redirect** to `https://rfpsear.ch` via Cloudflare Redirect Rules at the edge (excluding `/schemas`, `/meta`, `/registries`, and `/ns` on `ethrfps.app` per [`adr/0013`](../adr/0013-move-spec-identity-to-rfpsear-ch.md)). Pointing a second deployment at an alias and giving it its own canonical origin produces two indexable copies of the same directory competing for the same listings; leaving an alias unredirected without one produces a host that is reachable and invisible.
 
 Verify it from outside, on the real hostname, right after the first production deploy:
 
@@ -349,8 +327,14 @@ is idempotent: an account that is already an admin is a reported no-op.
 
 ### 5.6 Deploy the frontend
 
-Push (staging) or tag (production). The build inlines `NEXT_PUBLIC_API_URL`, so **redeploy on every
-configuration change** — setting the variable on a running host changes nothing.
+Push to `main` (staging → `rfpsearch-frontend-staging`) or tag (`prod-*` or `frontend-prod-*` →
+`rfpsearch-frontend-production`). Each workflow runs `scripts/check-canonical-origin.mjs` against
+the GitHub Environment's variables before building, runs `cf:build` (`opennextjs-cloudflare build`),
+verifies that all four canonical-namespace `beforeFiles` rewrites survived into `.open-next/` via
+`scripts/check-opennext-canonical-rewrites.mjs`, checks the Worker bundle size (`cf:size`), and
+deploys with `wrangler deploy --env staging|production`. The build inlines `NEXT_PUBLIC_API_URL`,
+`NEXT_PUBLIC_SITE_ORIGIN` and `NEXT_PUBLIC_GA_ID`, so **redeploy on every configuration change** —
+changing a runtime variable on a Worker does not change what was baked into the bundle.
 
 ### 5.7 Verify
 
@@ -851,8 +835,10 @@ subdirectory) into your own Vercel account with the root directory set to `packa
 which is what keeps `pnpm-lock.yaml` and the two workspace dependencies visible to the build —
 Vercel enables "Include source files outside of the Root Directory" by default. It carries the pnpm
 install and filtered build commands, so nothing has to be typed into the project settings. Set
-`NEXT_PUBLIC_API_URL` when prompted, and leave `NEXT_PUBLIC_SITE_ORIGIN` unset — Vercel needs
-nothing set for indexing, see [§4](#the-frontends-variables).
+`NEXT_PUBLIC_API_URL` when prompted; leave `NEXT_PUBLIC_SITE_ORIGIN` unset unless you want your
+fork indexed at a custom domain (`https://…`) — Vercel copies retain the `VERCEL_ENV` fallback, and
+Cloudflare Workers / Node / Docker copies require `NEXT_PUBLIC_SITE_ORIGIN` explicitly to opt into
+indexing (see [§4](#the-frontends-variables)).
 
 ### Path B — copy only the package, install from npm
 

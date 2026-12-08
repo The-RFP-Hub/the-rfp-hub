@@ -155,4 +155,16 @@ describe("robots.txt", () => {
     const file = await robots();
     expect(file.sitemap).toBe("https://mirror.example.org/sitemap.xml");
   });
+
+  it("disallows everything on *.workers.dev hosts even if NEXT_PUBLIC_SITE_ORIGIN is set to production", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_ORIGIN", "");
+    await mockHost("rfpsearch-frontend-staging.example.workers.dev");
+    expect(await robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });
+
+    vi.stubEnv("NEXT_PUBLIC_SITE_ORIGIN", "https://rfpsear.ch");
+    await mockHost("rfpsearch-frontend-production.example.workers.dev");
+    const prodWorkersDev = await robots();
+    expect(prodWorkersDev.rules).toEqual({ userAgent: "*", disallow: "/" });
+    expect(prodWorkersDev.sitemap).toBeUndefined();
+  });
 });

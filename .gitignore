@@ -44,8 +44,10 @@ accept-report*.json
 # image. It is a copy of one developer's local data — not a repo artifact, and potentially large.
 packages/api/.local-backup-*.sql
 
-# Next.js build output (the frontend, M3). Machine-written, and big.
+# Next.js and Cloudflare OpenNext/Wrangler build output (the frontend). Machine-written, and big.
 packages/frontend/.next/
+packages/frontend/.open-next/
+packages/frontend/.wrangler/
 
 # offline converter working files (raw upstream snapshot + draft corpus) — see
 # packages/api/tools/converter/README.md. The CURATED dataset it feeds is

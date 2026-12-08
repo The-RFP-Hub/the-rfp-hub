@@ -1,18 +1,17 @@
-// Assert, BEFORE `vercel build` runs, that the pulled environment names a canonical origin — or,
-// for a preview, that it names none.
+// Assert, BEFORE the frontend build runs, that the build environment names a canonical origin —
+// or, for staging/preview, that it names none.
 //
-// `packages/frontend/src/lib/site-origin.ts` decides indexing from two facts: an explicit
-// `NEXT_PUBLIC_SITE_ORIGIN`, or Vercel's own `VERCEL_ENV` + `VERCEL_PROJECT_PRODUCTION_URL`. Those
-// two reach the build only while the project's "Automatically expose System Environment Variables"
-// setting is on. It is on by default, but it is a setting, and turning it off costs production its
-// search presence with no error anywhere: `robots.ts` and `sitemap.ts` are fail-closed by design,
-// so the deploy is green and the site is `noindex`. This makes that failure loud instead.
+// `packages/frontend/src/lib/site-origin.ts` decides indexing from `NEXT_PUBLIC_SITE_ORIGIN`
+// (required for Cloudflare Workers production, unset for staging) and retains a fallback to
+// Vercel's `VERCEL_ENV` + `VERCEL_PROJECT_PRODUCTION_URL` for external Vercel copies.
+// `robots.ts`, `sitemap.ts` and `root-metadata.ts` are fail-closed by design, so an omitted or
+// malformed production origin deploys green with `noindex` and `Disallow: /`. This makes that
+// failure loud before the build instead.
 //
-// The file read is the one `vercel pull` wrote and `vercel build` feeds the build with, so this
-// asserts on the actual build input rather than on the runner's own environment.
-//
-// Usage: node scripts/check-canonical-origin.mjs <env-file> [--expect origin|none]
-// Exit: 0 the expectation held; 1 it did not; 2 the file is unreadable.
+// Usage:
+//   node scripts/check-canonical-origin.mjs [env-file] [--expect origin|none]
+// Reads `process.env` when `<env-file>` is omitted; parses `<env-file>` when provided.
+// Exit: 0 the expectation held; 1 it did not; 2 usage error or unreadable env file.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,30 +21,35 @@ export const EXPOSE_SETTING =
   'Vercel → Project → Settings → Environment Variables → "Automatically expose System Environment Variables"';
 
 /**
- * The same decision `canonicalSiteOrigin()` makes, kept deliberately separate: this runs on a
- * runner with no bundler and no workspace install. The test file pins the frontend's own source
- * against it, so a rule that changes there fails here rather than drifting.
+ * The same decision `canonicalSiteOrigin()` makes, kept deliberately separate: this runs in CI
+ * without a bundler or workspace build. `scripts/check-canonical-origin.test.mjs` pins the
+ * frontend's own source against it so the two cannot drift.
  */
 export function resolveCanonicalOrigin(env) {
-  const explicit = env.NEXT_PUBLIC_SITE_ORIGIN;
+  const explicit = env.NEXT_PUBLIC_SITE_ORIGIN?.trim();
   if (explicit) {
     const origin = toOrigin(explicit);
-    return origin
-      ? { origin, source: "NEXT_PUBLIC_SITE_ORIGIN" }
-      : {
-          origin: null,
-          reason: `NEXT_PUBLIC_SITE_ORIGIN is set to ${JSON.stringify(explicit)}, which is not a URL. It wins over Vercel's own variables, so nothing else is consulted.`,
-        };
+    if (origin) return { origin, source: "NEXT_PUBLIC_SITE_ORIGIN" };
+    return {
+      origin: null,
+      reason: env.VERCEL_ENV
+        ? `NEXT_PUBLIC_SITE_ORIGIN is set to ${JSON.stringify(explicit)}, which is not a URL. It wins over Vercel's own variables, so nothing else is consulted.`
+        : `NEXT_PUBLIC_SITE_ORIGIN is set to ${JSON.stringify(explicit)}, which is not a URL.`,
+    };
+  }
+  if (!env.VERCEL_ENV) {
+    return {
+      origin: null,
+      reason: "NEXT_PUBLIC_SITE_ORIGIN is unset.",
+    };
   }
   if (env.VERCEL_ENV !== "production") {
     return {
       origin: null,
-      reason: env.VERCEL_ENV
-        ? `VERCEL_ENV is ${JSON.stringify(env.VERCEL_ENV)}, not "production".`
-        : `VERCEL_ENV is absent. Either ${EXPOSE_SETTING} is off, or this environment is not production.`,
+      reason: `VERCEL_ENV is ${JSON.stringify(env.VERCEL_ENV)}, not "production".`,
     };
   }
-  const host = env.VERCEL_PROJECT_PRODUCTION_URL;
+  const host = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (!host) {
     return {
       origin: null,
@@ -61,14 +65,16 @@ export function resolveCanonicalOrigin(env) {
       };
 }
 
-/** Which variables the pull carried, so the log says whether Vercel sent the one that is missing. */
-export function pulledNames(env) {
+/** Which non-empty build variables were present, so the log names what arrived without leaking values. */
+export function presentNames(env) {
   const names = Object.keys(env)
     .filter(
-      (name) => name === "VERCEL" || name.startsWith("VERCEL_") || name.startsWith("NEXT_PUBLIC_"),
+      (name) =>
+        Boolean(env[name]?.trim()) &&
+        (name === "VERCEL" || name.startsWith("VERCEL_") || name.startsWith("NEXT_PUBLIC_")),
     )
     .sort();
-  return names.length > 0 ? names.join(", ") : "(none of VERCEL*, NEXT_PUBLIC_*)";
+  return names.length > 0 ? names.join(", ") : "(none of NEXT_PUBLIC_*, VERCEL*)";
 }
 
 function toOrigin(value) {
@@ -84,26 +90,35 @@ function main(argv) {
   let expect = "origin";
   const positionals = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--expect") expect = argv[++i];
-    else positionals.push(argv[i]);
+    if (argv[i] === "--expect") {
+      expect = argv[++i];
+    } else if (argv[i].startsWith("-")) {
+      expect = undefined;
+      break;
+    } else {
+      positionals.push(argv[i]);
+    }
   }
-  const path = positionals[0];
-  if (!path || (expect !== "origin" && expect !== "none")) {
+  if (positionals.length > 1 || (expect !== "origin" && expect !== "none")) {
     console.error(
-      "Usage: node scripts/check-canonical-origin.mjs <env-file> [--expect origin|none]",
+      "Usage: node scripts/check-canonical-origin.mjs [env-file] [--expect origin|none]",
     );
     process.exit(2);
   }
 
-  let text;
-  try {
-    text = readFileSync(path, "utf8");
-  } catch (error) {
-    console.error(`::error::cannot read ${path} — did \`vercel pull\` run? (${error.message})`);
-    process.exit(2);
+  const path = positionals[0];
+  let env = process.env;
+  if (path) {
+    let text;
+    try {
+      text = readFileSync(path, "utf8");
+    } catch (error) {
+      console.error(`::error::cannot read ${path} (${error.message})`);
+      process.exit(2);
+    }
+    env = parseEnv(text);
   }
 
-  const env = parseEnv(text);
   const result = resolveCanonicalOrigin(env);
 
   if (expect === "none") {
@@ -119,7 +134,7 @@ function main(argv) {
 
   if (!result.origin) {
     console.error(
-      `::error::this build would ship a production frontend that asks search engines not to index it. ${result.reason} Fix it by turning on ${EXPOSE_SETTING}, or by setting NEXT_PUBLIC_SITE_ORIGIN on the Production environment to this deployment's own public origin. The pulled file names: ${pulledNames(env)} (values withheld).`,
+      `::error::this build would ship a production frontend that asks search engines not to index it. ${result.reason} Fix it by setting NEXT_PUBLIC_SITE_ORIGIN on the production GitHub Environment to this deployment's canonical public origin (for example https://rfpsear.ch). Present variable names: ${presentNames(env)} (values withheld).`,
     );
     process.exit(1);
   }

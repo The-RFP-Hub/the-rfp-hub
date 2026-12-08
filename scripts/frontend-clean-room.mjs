@@ -416,7 +416,7 @@ async function main() {
     cpSync(frontendSrc, appDir, {
       recursive: true,
       filter: (src) =>
-        !/[\\/](node_modules|\.next)(?:[\\/]|$)/.test(src) &&
+        !/[\\/](node_modules|\.next|\.open-next|\.wrangler)(?:[\\/]|$)/.test(src) &&
         !/[\\/]\.env(\..*)?\.local$/.test(src),
     });
 
