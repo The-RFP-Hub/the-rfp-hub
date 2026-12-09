@@ -542,13 +542,19 @@ into the graph under `better-auth`'s node — a real `dependencies` entry of bot
 |---|---|---|---|---|
 | `@esbuild-kit/core-utils>esbuild` | `>=0.28.1` | GHSA-67mh-4wv8-2f99, GHSA-g7r4-m6w7-qqqr | `better-auth` (prod) → peer `drizzle-kit` → legacy `@esbuild-kit` loader → its own `esbuild` | `drizzle-kit` drops `@esbuild-kit` (its changelog has promised to). Verify by deletion: remove the line, `pnpm install`, `pnpm audit --prod` — clean means gone for good |
 | `vite>esbuild` | `>=0.28.1` | same pair | `better-auth` (prod) → peer `vitest` → `vite` → its bundled `esbuild` | `vite` ships `esbuild >=0.28.1` in its own range. Same verify-by-deletion |
-| `@node-minify/terser>terser` | `^5.51.4` | GHSA-6jpm-p5cq-9q44 | `@opennextjs/aws` → `@node-minify/terser` brings `terser` into the frontend build graph, and that copy also satisfies `vite`'s optional peer under `better-auth` (prod) → peer `vitest` → `vite` | `@node-minify/terser` ships a 10.x release whose own `terser` dependency is `>=5.51.3`, or `@opennextjs/aws` moves to a release line that does. Same verify-by-deletion |
+| `@node-minify/terser>terser` | `^5.51.4` | GHSA-6jpm-p5cq-9q44 | `@opennextjs/cloudflare 1.20.20` pins `@opennextjs/aws 4.2.2` → `@node-minify/terser`, which brings `terser` into the frontend build graph; that copy also satisfies `vite`'s optional peer under `better-auth` (prod) → peer `vitest` → `vite` | `@node-minify/terser` ships a release whose own `terser` dependency is `>=5.51.3` — today that means `>=11.0.1` (`11.0.0` still pins `5.51.2`, and the 11.x line needs Node `>=22`) — or `@opennextjs/aws` moves to a release line that does. Verify by deletion from a fresh resolution: remove the line, `rm pnpm-lock.yaml && pnpm install --lockfile-only`, then `pnpm audit --prod`, or confirm `pnpm -r why --prod terser` shows no copy below `5.51.3`. A plain `pnpm install` keeps `vite`'s peer on the stale fixed copy and can report a false clean |
 
-Both pin `>=0.28.1`, not the advisory's stated `>=0.25.0` floor: `>=0.25.0` re-resolved to
-`0.27.x`, which a second, lower-severity esbuild advisory also covers; `>=0.28.1` clears both.
-Those are two entries because they are two unrelated dependency paths that share a package name.
-The `terser` entry is scoped to `@node-minify/terser` because that exact dependency pin is the vulnerable
-edge; the fixed copy it resolves is also the optional peer instance `vite` uses.
+The two esbuild entries both pin `>=0.28.1`, not the advisory's stated `>=0.25.0` floor:
+`>=0.25.0` re-resolved to `0.27.x`, which a second, lower-severity esbuild advisory also covers;
+`>=0.28.1` clears both. Those are two entries because they are two unrelated dependency paths that
+share a package name. The `terser` entry is scoped to `@node-minify/terser` because that exact
+dependency pin is the vulnerable edge; the fixed copy it resolves is also the optional peer instance
+`vite` uses.
+
+The `terser` exposure is audit-only today: `@opennextjs/cloudflare`'s build disables minification
+(`options.minify = false` in its `dist/cli/build/build.js`), and OpenNext's `minifyJS` does not pass
+`sourceMap.content`, the input shape GHSA-6jpm-p5cq-9q44 requires. The override therefore exists to
+keep the production audit clean; `cf:build` does not execute the fixed `terser` copy.
 
 **Retired entries, and why** (recorded so a red weekly audit has its history in one place): the
 empirical remove-all-and-re-resolve check showed upstream caught up on `brace-expansion`,
@@ -560,7 +566,8 @@ same version — the devDependency is what gives `@vitejs/plugin-react`'s peer s
 anchor on, which is the part an override alone was proven not to reach.
 
 **Recheck on every `better-auth` bump**: its peer ranges are what make the whole chain reachable.
-`pnpm -r why --prod esbuild`, then the audit, before assuming anything still applies.
+`pnpm -r why --prod esbuild` and `pnpm -r why --prod terser`, then the audit, before assuming
+anything still applies.
 
 Five other, older overrides (`@coinbase/cdp-sdk>axios`, `viem>ws`, `@metamask/utils>uuid`,
 `@metamask/sdk>uuid`, `@metamask/sdk-communication-layer>uuid`) were removed in the same change:
