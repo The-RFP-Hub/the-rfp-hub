@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-08T14:39:16.617Z",
-  "count": 209,
+  "generatedAt": "2026-12-09T01:19:43.897Z",
+  "count": 220,
   "opportunities": [
     {
       "specVersion": "1.0.1",
@@ -214,6 +214,63 @@
       ],
       "createdAt": "2026-12-07T15:30:23.215Z",
       "updatedAt": "2026-12-07T21:06:33.649Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "arbitrum-foundation:dune-credit-program",
+      "fundingType": "grant",
+      "title": "Arbitrum Dune Credit Program",
+      "description": "Checked on 8 Dec 2026. The Arbitrum Foundation's grants catalog lists the Arbitrum Dune Credit Program as Active. Learn more points at https://x.com/arbitrum/status/2107833638696206541, posted 2026-10-07T14:01:15Z, which says the Arbitrum Foundation is backing analysts with 2,500 Dune credits a month to create and maintain public dashboards across the ecosystem. Apply now on that post is https://tally.so/r/D4gXlp.\n\nThe form at https://tally.so/r/D4gXlp?program=adcp is titled Arbitrum Dune Analyst Credits, on page 1 of 2, with a Submit interest control. It says selected analysts receive a capped monthly allocation of Dune credits. It requires a full name, an email address and an X profile. Links to Dune dashboards and the additional note are optional. It does not print the 2,500 figure and it states no closing date. The 2,500 figure is taken from the official post, not from the form. The award is Dune credits, not cash, and no monetary amount is published.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Arbitrum Foundation",
+          "slug": "arbitrum-foundation",
+          "orgType": "foundation",
+          "website": "https://arbitrum.foundation",
+          "ecosystems": [
+            "Ethereum",
+            "Arbitrum"
+          ],
+          "socialLinks": [
+            {
+              "url": "https://x.com/arbitrum",
+              "platform": "twitter"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "arbitrum-foundation",
+        "submittedAt": "2026-12-08T17:51:41.004Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-08T17:51:41.248Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "programModel": "infra",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Analysts who keep public Dune dashboards on Arbitrum can apply for a capped monthly allocation of Dune credits. The 7 Oct 2026 post says 2,500 credits a month. The award is credits, not cash.",
+      "ecosystems": [
+        "Ethereum",
+        "Arbitrum"
+      ],
+      "categories": [
+        "Infrastructure",
+        "Grant"
+      ],
+      "eligibility": "The form and the grants page say the program is for analysts creating or maintaining public Dune dashboards covering the Arbitrum ecosystem.",
+      "prerequisites": "Submit the Tally form. It requires a full name, an email address and an X profile. Links to Dune dashboards are optional.",
+      "additionalReferences": "Official post, 2,500 credits/month, 2026-10-07T14:01:15Z: https://x.com/arbitrum/status/2107833638696206541",
+      "applicationUrl": "https://tally.so/r/D4gXlp?program=adcp",
+      "website": "https://arbitrum.foundation/grants",
+      "postedAt": "2026-10-07T14:01:15.000Z",
+      "createdAt": "2026-12-08T17:51:41.002Z",
+      "updatedAt": "2026-12-08T17:51:41.004Z"
     },
     {
       "specVersion": "1.0.1",
@@ -634,6 +691,69 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "arbitrum-foundation:security-program",
+      "fundingType": "grant",
+      "title": "Arbitrum Security Program",
+      "description": "Checked on 8 Dec 2026. https://arbitrum.foundation/grants lists the Arbitrum Security Program as Active and links Apply now to https://tally.so/r/3xzEzv?program=asp. That Tally form opened the same day, titled Arbitrum Security Program, on page 1 of 5, with a Next control. The form says the ArbitrumDAO approved a one-year program covering the security lifecycle for projects building on Arbitrum, including third-party smart contract audit subsidies.\n\nThe Foundation blog post published 2026-09-28T16:30:15Z (https://blog.arbitrum.foundation/introducing-the-arbitrum-security-program-apply-to-secure-your-smart-contracts/) says this 12-month program evolves the Arbitrum Audit Program, which launched in August 2025 with a one-year mandate. It commits about US$ 7.8 million at that day's prices, made up of 1.76 million USDC and 25 million ARB. About US$ 1.2 million covers existing Audit Program commitments and about US$ 6.6 million is for new work. The Foundation subsidizes a portion of selected audits under the commercial agreement reached with each project. This record stores no single budget, because the commitment is two assets, and no per-project maximum, because none is published.\n\nWho can apply, from that post: projects yet to launch, migrating from another chain, in the growth stage, launching new features or products, or launching their own Arbitrum Chain. Applications are reviewed on technical maturity, team, likelihood of success, and alignment with the Arbitrum ecosystem. Before an auditor is sourced, an approved project must confirm the codebase is audit-ready, agree the applicable subsidy, and sign a Commitment Agreement. The program covers the agreed initial audit only. Projects should plan for about one month between approval and the expected start of the audit.\n\nThe forum post of 29 Sep 2026 (https://forum.arbitrum.foundation/t/arbitrum-security-program-is-live-applications-now-open/31522) repeats the same size and process. Its form link uses program=aap on the same Tally path. Arbitrum Developers wrote on 30 Nov 2026 that applications were still open (https://x.com/ArbitrumDevs/status/2127349440617099766). No closing date is printed on the blog, the forum post, the grants page, or the form.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Arbitrum Foundation",
+          "slug": "arbitrum-foundation",
+          "orgType": "foundation",
+          "website": "https://arbitrum.foundation",
+          "ecosystems": [
+            "Ethereum",
+            "Arbitrum"
+          ],
+          "socialLinks": [
+            {
+              "url": "https://x.com/arbitrum",
+              "platform": "twitter"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "arbitrum-foundation",
+        "submittedAt": "2026-12-08T17:38:02.061Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-08T17:38:02.434Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "programModel": "program",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "The Arbitrum Foundation subsidizes part of an initial smart-contract audit for projects building on Arbitrum. The grants page listed it active on 8 Dec 2026. No closing date and no per-project cap are published.",
+      "ecosystems": [
+        "Ethereum",
+        "Arbitrum"
+      ],
+      "categories": [
+        "Security",
+        "Grant"
+      ],
+      "eligibility": "The 28 Sep 2026 blog post says projects yet to launch, migrating from another chain, in the growth stage, launching new features or products, or launching their own Arbitrum Chain can apply.",
+      "prerequisites": "Apply on the Tally form. After approval, and before an auditor is sourced, confirm the codebase is audit-ready, agree the subsidy, and sign a Commitment Agreement with the Arbitrum Foundation.",
+      "additionalReferences": "Grants catalog, Active on 8 Dec 2026: https://arbitrum.foundation/grants · Forum announcement 29 Sep 2026: https://forum.arbitrum.foundation/t/arbitrum-security-program-is-live-applications-now-open/31522 · Snapshot: https://snapshot.org/#/s:arbitrumfoundation.eth/proposal/0x666a31ac239818a8b90f9d5784adad5974009fe6254da9c3be7f39aed57391bc · Still-open note, 30 Nov 2026: https://x.com/ArbitrumDevs/status/2127349440617099766",
+      "applicationUrl": "https://tally.so/r/3xzEzv?program=asp",
+      "website": "https://blog.arbitrum.foundation/introducing-the-arbitrum-security-program-apply-to-secure-your-smart-contracts/",
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "postedAt": "2026-09-28T16:30:15.000Z",
+      "createdAt": "2026-12-08T17:38:02.059Z",
+      "updatedAt": "2026-12-08T17:38:02.061Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "arbitrum-foundation:stablecoin-growth-program",
       "fundingType": "grant",
       "title": "Arbitrum Stablecoin Growth Program",
@@ -989,6 +1109,105 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "beanstalk:bug-bounty",
+      "fundingType": "bounty",
+      "title": "Beanstalk bug bounty",
+      "description": "The Sherlock page checked on 8 Dec 2026 says the Beanstalk bug bounty is live. It went live on 22 November 2026. The program covers Beanstalk, a permissionless fiat stablecoin protocol; Basin, an EVM-native decentralized exchange; and Pipeline, which lets an EOA execute multiple EVM actions in one transaction. Chains in scope are Ethereum and Arbitrum. Rewards are denominated in USD and paid in BEAN on Arbitrum One. Smart-contract rewards are Critical USD 5,000-USD 50,000, High USD 1,000-USD 10,000 and Medium USD 500-USD 2,500. Critical smart-contract rewards are calculated as 10% of funds at risk, with a USD 5,000 floor and a USD 50,000 cap. Websites-and-applications Critical rewards are USD 500-USD 5,000. No KYC is required for payout. Sherlock lists a 250 USDC deposit for Critical, High and Medium submissions. A valid proof of concept is required for maximum consideration outside the Critical tier, and valid Critical reports also need evidence sufficient for BCM determination. No closing date is published.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Beanstalk",
+          "slug": "beanstalk",
+          "orgType": "protocol",
+          "website": "https://bean.money/",
+          "ecosystems": [
+            "Ethereum",
+            "Arbitrum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "beanstalk",
+        "submittedAt": "2026-12-08T18:19:06.069Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-08T18:19:06.456Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Sherlock",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "cap": 50000,
+              "basis": "value_at_risk",
+              "floor": 5000,
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 10000,
+              "min": 1000,
+              "model": "range"
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 2500,
+              "min": 500,
+              "model": "range"
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 5000,
+              "min": 500,
+              "model": "range"
+            },
+            "severity": "critical",
+            "assetType": "websites_and_applications"
+          }
+        ],
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Beanstalk's Sherlock bug bounty covers Beanstalk, Basin and Pipeline on Ethereum and Arbitrum. Critical smart-contract findings can pay up to USD 50,000. It went live on 22 November 2026 and publishes no closing date.",
+      "ecosystems": [
+        "Ethereum",
+        "Arbitrum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to security researchers who can use Sherlock. No KYC is required for payout.",
+      "prerequisites": "Submit through the Sherlock bounty page. Sherlock lists a 250 USDC deposit for Critical, High and Medium submissions. Valid Critical reports can receive the full reward without a coded proof of concept; in the lower tiers, a valid proof of concept is required to compete for the maximum reward. Test only in local forks, because Sherlock prohibits testing on public deployments, and keep tests within in-scope assets on Ethereum and Arbitrum.",
+      "applicationUrl": "https://app.sherlock.xyz/bug-bounties/8",
+      "website": "https://bean.money/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 50000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-08T18:19:06.067Z",
+      "updatedAt": "2026-12-08T18:19:06.069Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "beldex:grants-program",
       "fundingType": "grant",
       "title": "Beldex Grants Program",
@@ -1124,7 +1343,7 @@
       "fundingType": "rfp",
       "title": "Canton Foundation security audit RFQ (five areas)",
       "description": "The Canton Foundation news post dated November 24, 2026 invites experienced security audit firms to quote five audits: ISS / BFT Orderer (Milestone 1), Logical Synchronizer Migration (Milestone 2), Crypto API (Milestone 3), Sequencer Public API (Milestone 4), and Ledger and JSON API (Milestone 6). These sit under Dev Fund Proposal #410. Firms request scope documents through the Audit Scope Request Form, then email a quote to security-audit-rfq@canton.foundation with estimated effort, team CVs, availability, timeline, retesting costs, a sample report, conflicts of interest, and optional pricing for a wider audit. The post says: \"Deadline: 14 calendar days from this announcement.\" It does not publish a clock. Fourteen calendar days after November 24, 2026 is December 8, 2026. This record uses 2026-11-24T00:00:00.000Z as the open and 2026-12-08T23:59:59.000Z as the close by convention, not as times the page printed. Selection is by the Technology & Operations Security Subcommittee. \"Submission of a quote does not guarantee selection.\" No budget or per-firm cap is published. This is a Canton Network audit procurement, not an Ethereum program and not a public vulnerability bounty. Checked 2026-12-07.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Canton Foundation",
@@ -1417,7 +1636,7 @@
       "fundingType": "grant",
       "title": "CoW Grants Program",
       "description": "The CoW Grants Program funds work that supports the CoW Protocol ecosystem. The docs page checked on 27 Nov 2026 says the program operates under CIP-82. Approximately 6,550,314 COW were allocated in total, including 4,990,000 COW reserved for volume incentives. The mandate runs through 31 January 2027. The how-to-apply page says to post in the CoW Grants Program forum using the grant application template, then go to Snapshot. That page does not state a closing date. It also says the grants treasury moved to Ethereum mainnet under CIP-82. This record does not store the amount in the funding fields. Checked: https://docs.cow.fi/governance/grants and https://docs.cow.fi/governance/grants/how-to-apply and https://forum.cow.fi/c/cow-grants-program/10, all HTTP 200.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "CoW DAO",
@@ -1441,7 +1660,7 @@
         "submittedAt": "2026-12-07T15:30:26.886Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-12-07T15:30:27.383Z"
+        "verifiedAt": "2026-12-08T17:14:01.269Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -1481,7 +1700,7 @@
         }
       ],
       "createdAt": "2026-12-07T15:30:26.884Z",
-      "updatedAt": "2026-12-07T15:30:26.886Z"
+      "updatedAt": "2026-12-08T17:14:00.757Z"
     },
     {
       "specVersion": "1.0.1",
@@ -4357,7 +4576,7 @@
       "fundingType": "grant",
       "title": "Ecosystem Support Program (ESP)",
       "description": "The Ecosystem Support Program (ESP) is an ecosystem-development cluster inside the Ethereum Foundation made up of two teams: Grant Management (allocating resources to the projects most critical to Ethereum's resilience and usability) and Funding Coordination (making it simpler and faster for impactful projects to secure funding, including co-funding work with Octant, Gitcoin and ENS DAO).\n\nESP supports free, open-source, non-commercial work directed at builders rather than end users: Ethereum infrastructure, builder tooling, cryptographic research, education and community development.\n\n**Application process (six steps, rolling, no deadline):**\n1. **Browse** the Wishlist or the RFP list and find an item matching your expertise. Wishlist items name gaps and invite you to propose an approach; RFP items are more prescriptive and time-bound around a defined deliverable.\n2. **Apply** with a proposal covering methodology, timeline and deliverables. You receive a confirmation email.\n3. **Review** by the Grant Management (GM) team together with the EF team that owns the item. May include an interview, project rescoping or budget negotiation.\n4. **Decision** by email. Most applications are reviewed within **3-6 weeks**. Selected projects agree a grant structure with **milestone-based payments**, then complete onboarding including identity verification and a formal grant letter.\n5. **Execute** with a Grant Evaluator assigned for regular check-ins and milestone reviews.\n6. **Complete** by publishing the results publicly in a report or post.\n\n**Funding size:** ESP publishes no fixed award range. Per the ESP FAQ, \"Grant funding is determined based on the scope and complexity of the proposal, unless otherwise specified in the posted Wishlist or RFP item. Where applicable, RFPs may include budget guidance estimates. The GM team will work with applicants to determine final grant amounts.\"\n\n**Payment:** \"Ethereum Foundation grants are paid on-chain in ETH by default\", and recipients must be able to securely receive and manage ETH. Exceptions are considered only in limited cases where legal or operational constraints prevent receiving ETH.\n\nESP's own published allocation history: 136 projects / $26.9M (2021), 397 projects / $30.0M (2022), 498 projects / $61.1M (2023), 677 projects / $44.4M (2024).\n\nYou may apply to multiple Wishlist or RFP items, but each needs a separate application.\n\nESP was introduced on the Ethereum Foundation blog on 19 November 2019 — \"Introducing the Ecosystem Support Program\", published together with a call for applications directing applicants to esp.ethereum.foundation. That is the earliest ESP post on the blog and the date this record carries as `postedAt`.\n\n**On the figures this record does not carry.** The allocation history above is historic disbursement, not a budget: ESP publishes no annual envelope, no round envelope — \"There are no active grant rounds at this time\" — and no per-grant range, and the FAQ quoted above declines to give one. The only ceiling ESP ever published belonged to the Small Grants track, \"Small grants, capped at $30,000\", and that track no longer exists: the page returns 404 and it is absent from the current sitemap, so it is not a current ceiling for anything. Budget guidance, where it exists at all, lives inside individual Wishlist or RFP items rather than at program level, which is why this record carries no `fundingInfo`.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Ethereum Foundation",
@@ -4387,9 +4606,10 @@
       "source": {
         "publisher": "ethereum-foundation",
         "submittedBy": "ethereum-foundation",
-        "ingestedVia": "import",
+        "submittedAt": "2026-12-08T14:39:30.669Z",
+        "ingestedVia": "submission",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-07T01:06:08.037Z"
+        "verifiedAt": "2026-12-08T14:39:31.105Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -4439,7 +4659,7 @@
       ],
       "postedAt": "2019-11-19T00:00:00.000Z",
       "createdAt": "2026-08-11T00:00:00.000Z",
-      "updatedAt": "2026-10-06T14:04:00.645Z"
+      "updatedAt": "2026-12-08T14:39:30.669Z"
     },
     {
       "specVersion": "1.0.1",
@@ -11905,6 +12125,66 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "ethereum-foundation:security-subsidy-program",
+      "fundingType": "grant",
+      "title": "Ethereum Security Subsidy Program",
+      "description": "The Areta Ethereum marketplace page checked on 8 Dec 2026 describes the Ethereum Security Subsidy Program as a USD 1,000,000 initiative to lower barriers for Ethereum mainnet projects seeking security audits from high-quality pre-vetted auditors. An expert committee with representatives from the Ethereum Foundation, Chainlink Labs, Nethermind Security and Areta reviews applications and allocates subsidies. Approved projects can receive up to 30% off security audits from more than 20 participating firms. Areta says eligible projects can request funding anytime. Applications are received continuously, and each cohort closes on the 14th at 23:59 UTC; the next published cutoff is 14 December 2026 at 23:59 UTC. The marketplace workflow asks teams to submit an audit scope, receive competing quotes and apply the subsidy to offers through the platform. Nethermind's current audit funding page likewise lists the program as open to all Ethereum mainnet builders, with CROPS-aligned teams prioritized and rolling application cohorts throughout the year. The benefit is an audit-cost subsidy, not an unrestricted cash grant.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Ethereum Foundation",
+          "slug": "ethereum-foundation",
+          "orgType": "foundation",
+          "website": "https://ethereum.foundation/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "ethereum-foundation",
+        "submittedAt": "2026-12-08T18:19:07.270Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-08T18:19:07.720Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "program",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "The Ethereum Security Subsidy Program subsidizes professional audits for Ethereum mainnet builders through Areta Market. Approved projects can receive up to 30% off audit offers from participating firms. Applications are received continuously, and each cohort closes on the 14th at 23:59 UTC.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Security"
+      ],
+      "eligibility": "Open to projects building on Ethereum mainnet. Nethermind says CROPS-aligned teams are prioritized.",
+      "prerequisites": "Submit an audit scope and application through the Areta Ethereum marketplace. Applicants need a defined audit scope and co-fund the portion not covered by the subsidy.",
+      "applicationUrl": "https://areta.fillout.com/t/bFJzDt3p1rus",
+      "website": "https://ethereum.areta.market/intro",
+      "fundingInfo": {
+        "currency": "USD",
+        "budget": 1000000
+      },
+      "deadlines": [
+        {
+          "date": "2026-12-14T23:59:00Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-08T18:19:07.268Z",
+      "updatedAt": "2026-12-08T18:19:07.270Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "ethglobal:agentic-markets-2026",
       "fundingType": "hackathon",
       "title": "ETHGlobal Agentic Markets",
@@ -12340,6 +12620,154 @@
       ],
       "createdAt": "2026-11-26T18:15:16.774Z",
       "updatedAt": "2026-11-26T18:15:16.776Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "exactly:bug-bounty",
+      "fundingType": "bounty",
+      "title": "Exactly bug bounty",
+      "description": "The Cantina page checked on 8 Dec 2026 says the Exactly Bug Bounty is live and self-triaged. It started on 12 November 2026. Exactly is a decentralized, non-custodial and open-source protocol for autonomous fixed- and variable-rate credit markets. The Exa App is a self-custodial wallet and card using Exactly Protocol as its lending layer. The page lists Critical up to USD 25,000 and High up to USD 10,000. Critical rewards are capped at 10% of the economic damage, primarily considering funds at risk and, at Exactly's discretion, PR and branding aspects. Critical impacts include governance voting manipulation, direct theft of user funds other than unclaimed yield, permanent freezing of funds, MEV, predictable or manipulable RNG abuse of principal, and protocol insolvency. High impacts include theft or permanent freezing of unclaimed yield or royalties, temporary freezing of funds for at least four hours, and substantial generation of bad debt. Only impacts listed on the page are accepted. KYC is required to join. A USD 50 deposit is required. The page publishes no closing date.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Exactly",
+          "slug": "exactly",
+          "orgType": "protocol",
+          "website": "https://exact.ly/",
+          "ecosystems": [
+            "OP Mainnet",
+            "Base"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "exactly",
+        "submittedAt": "2026-12-08T18:19:08.449Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-08T18:19:08.673Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Cantina",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "cap": 25000,
+              "basis": "economic_damage",
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 10000,
+              "model": "up_to"
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          }
+        ],
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Exactly's Cantina bug bounty covers its decentralized fixed- and variable-rate credit market and Exa App integrations. Critical findings pay up to USD 25,000 and high findings up to USD 10,000. It started on 12 November 2026 and publishes no closing date.",
+      "ecosystems": [
+        "OP Mainnet",
+        "Base"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to security researchers who can join Cantina. KYC is required.",
+      "prerequisites": "Sign in as a researcher on Cantina and submit through the bounty page. A USD 50 deposit is required. Cantina requires a runnable proof of concept for both critical and high findings. Submit only impacts listed as in scope.",
+      "applicationUrl": "https://cantina.xyz/bounties/276fd65d-f84d-4be3-8e2a-88f1dc1cd959",
+      "website": "https://exact.ly/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 25000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-08T18:19:08.447Z",
+      "updatedAt": "2026-12-08T18:19:08.449Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "exactly:sherlock-bug-bounty",
+      "fundingType": "bounty",
+      "title": "Exactly Sherlock bug bounty",
+      "description": "The Sherlock page checked on 8 Dec 2026 says the Exactly bug bounty is live. It went live on 14 November 2026 and was last updated the same day. This Sherlock program is separate from Exactly's Cantina bounty. The chain in scope is OP Mainnet. Critical findings have a maximum payout of 100,000 USDC, and the payout may not exceed 10% of funds at risk at submission time. Critical means definite and significant loss of funds, or definite and significant freezing of funds for more than one year, without limitations of external conditions. Sherlock lists Critical and High severities, each with a 250 USDC deposit. A coded proof of concept with run instructions is required. If the protocol team can upgrade, pause or otherwise mitigate an exploit, potential damage is limited to a one-hour exploit period; only the first occurrence of a repeatable attack is eligible. No closing date is published.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Exactly",
+          "slug": "exactly",
+          "orgType": "protocol",
+          "website": "https://exact.ly/",
+          "ecosystems": [
+            "OP Mainnet"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "exactly",
+        "submittedAt": "2026-12-08T18:19:09.568Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-08T18:19:09.852Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Sherlock",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "cap": 100000,
+              "basis": "value_at_risk",
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          }
+        ],
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Exactly has a separate Sherlock bug bounty for its OP Mainnet deployment. Critical findings can pay up to 100,000 USDC, capped at 10% of funds at risk. It went live on 14 November 2026 and publishes no closing date.",
+      "ecosystems": [
+        "OP Mainnet"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to security researchers who can use Sherlock.",
+      "prerequisites": "Submit through the Sherlock bounty page with a coded proof of concept and run instructions. Sherlock lists a 250 USDC deposit for Critical and High submissions. Test only the OP Mainnet scope.",
+      "applicationUrl": "https://app.sherlock.xyz/bug-bounties/13",
+      "website": "https://docs.exact.ly/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 100000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-08T18:19:09.566Z",
+      "updatedAt": "2026-12-08T18:19:09.568Z"
     },
     {
       "specVersion": "1.0.1",
@@ -19529,7 +19957,7 @@
       "fundingType": "grant",
       "title": "Ink Spark builder program",
       "description": "The Ink Builder Program documentation checked on 27 Nov 2026 says Spark grants range from 500 to 20,000 USDC, for live projects that are already usable on Ink, with a lightweight application and rolling review. The Spark application form is a live four-page form for builders with working products, integrations, tools or infrastructure that grow activity on Ink. The form says Spark is especially interested in Tydro, Nado, RWA infrastructure, and AI or agent infrastructure, and asks for verifiable data rather than a pitch deck. Neither page states a closing date. The form URL returned HTTP 200.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Ink",
@@ -19547,7 +19975,7 @@
         "submittedAt": "2026-12-07T15:30:30.715Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-12-07T15:30:32.405Z"
+        "verifiedAt": "2026-12-08T17:14:00.332Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -19581,7 +20009,92 @@
         }
       ],
       "createdAt": "2026-12-07T15:30:30.713Z",
-      "updatedAt": "2026-12-07T15:30:30.715Z"
+      "updatedAt": "2026-12-08T17:13:59.679Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "intmax:v3-audit-competition",
+      "fundingType": "bounty",
+      "title": "INTMAX V3 audit competition",
+      "description": "The Immunefi page checked on 8 Dec 2026 says the competition is live. It started on 7 December 2026 at 10:00 UTC and ends on 20 December 2026 at 23:00 UTC. INTMAX V3 is a payment rollup on Ethereum. The reward pool is USD 21,000, paid in USDC on Ethereum: a primary pool of USD 14,700, an All Stars pool of USD 4,200 and a podium pool of USD 2,100. The page says critical, high and medium findings each take a portion of that pool and does not publish a dollar maximum for one report, so this file does not set a maximum award. The pool unlocks in full if at least one valid bug is found. If none is found, 15% of the pool (USD 3,150) unlocks under the Insight Rewards Formula. An Immunefi vault at 0x5b981D04C95dDDeFA85B84441769D934cb745876 showed about USD 20,995 available on this check. KYC is not required. A runnable proof of concept is required. The page says Immunefi may adjust the calendar dates. The dates of 30 December 2026, 31 December 2026, 4 January 2027, 13 January 2027 and 14 January 2027 on that page are resolution, dispute, results and payment dates, not the submission deadline.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "INTMAX",
+          "slug": "intmax",
+          "orgType": "protocol",
+          "website": "https://intmax.io/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "intmax",
+        "submittedAt": "2026-12-08T17:58:12.915Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-08T17:58:13.217Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Immunefi",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "label": "portion of the reward pool",
+            "payout": {
+              "model": "discretionary"
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "label": "portion of the reward pool",
+            "payout": {
+              "model": "discretionary"
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "label": "portion of the reward pool",
+            "payout": {
+              "model": "discretionary"
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          }
+        ],
+        "rewardPoolStatus": "funded"
+      },
+      "summary": "Immunefi's INTMAX V3 audit competition pays a shared pool of USD 21,000 in USDC on Ethereum for bugs in a payment rollup on Ethereum. Submissions close on 20 December 2026 at 23:00 UTC. The page does not publish a maximum per report.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "The Immunefi page is a public audit competition. KYC is not required.",
+      "prerequisites": "Submit the report through the Immunefi competition page, with a runnable proof of concept. Testing on the Sepolia deployment or on any public testnet or mainnet is prohibited.",
+      "applicationUrl": "https://immunefi.com/audit-competition/audit-comp-intmax-v3/information/",
+      "website": "https://intmax.io/",
+      "fundingInfo": {
+        "currency": "USD",
+        "budget": 21000
+      },
+      "opensAt": "2026-12-07T10:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2026-12-20T23:00:00.000Z",
+          "label": "submission",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-08T17:58:12.906Z",
+      "updatedAt": "2026-12-08T17:58:12.915Z"
     },
     {
       "specVersion": "1.0.1",
@@ -19665,6 +20178,133 @@
       ],
       "createdAt": "2026-11-26T00:54:43.164Z",
       "updatedAt": "2026-11-26T00:54:43.165Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "lido:lend-bug-bounty",
+      "fundingType": "bounty",
+      "title": "Lido Lend bug bounty",
+      "description": "The Immunefi page checked on 8 Dec 2026 says the program has been live since 27 November 2026 and was last updated the same day. It publishes no closing date. Lido Lend is a lending protocol on Ethereum, governed by the Lido DAO, built on a modified fork of Morpho Blue. Lenders supply assets to isolated markets. Borrowers borrow against collateral such as wstETH. The program covers smart contracts, websites and applications. Rewards are denominated in USD and paid in USDC on Ethereum by Lido contributors. KYC is not required. A proof of concept is required for every severity. The smart-contract table lists Critical from USD 20,000 to USD 2,000,000, High from USD 5,000 to USD 100,000, Medium from USD 500 to USD 50,000 and Low from USD 50 to USD 1,000. The critical range of USD 20,000 to USD 2,000,000 applies to loss of user funds: the reward is 10 percent of the funds directly affected, with that floor and that cap. Loss of protocol fees has its own rule of 10 percent of the funds directly affected, with a floor of USD 1,000 and a cap of USD 100,000. Websites and applications pay Critical from USD 10,000 to USD 100,000, High from USD 5,000 to USD 50,000, Medium from USD 500 to USD 5,000 and Low from USD 50 to USD 500. The page says this program is separate from the Lido bug bounty, which covers the other Lido products and the Lido DAO governance contracts. It also says a payout here and a payout under Lido's Safe Harbor program are mutually exclusive for the same exploit. Testing on mainnet or a public testnet is prohibited.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Lido DAO",
+          "slug": "lido",
+          "orgType": "dao",
+          "website": "https://lido.fi/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "lido",
+        "submittedAt": "2026-12-08T17:51:33.696Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-08T17:51:33.923Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Immunefi",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "max": 2000000,
+              "min": 20000,
+              "model": "range"
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 100000,
+              "min": 5000,
+              "model": "range"
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 50000,
+              "min": 500,
+              "model": "range"
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 1000,
+              "min": 50,
+              "model": "range"
+            },
+            "severity": "low",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 100000,
+              "min": 10000,
+              "model": "range"
+            },
+            "severity": "critical",
+            "assetType": "websites_and_applications"
+          },
+          {
+            "payout": {
+              "max": 50000,
+              "min": 5000,
+              "model": "range"
+            },
+            "severity": "high",
+            "assetType": "websites_and_applications"
+          },
+          {
+            "payout": {
+              "max": 5000,
+              "min": 500,
+              "model": "range"
+            },
+            "severity": "medium",
+            "assetType": "websites_and_applications"
+          },
+          {
+            "payout": {
+              "max": 500,
+              "min": 50,
+              "model": "range"
+            },
+            "severity": "low",
+            "assetType": "websites_and_applications"
+          }
+        ],
+        "severityScheme": "Immunefi Vulnerability Severity Classification System V2.3",
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Lido Lend's Immunefi bug bounty covers the protocol's smart contracts and its websites and applications on Ethereum. The critical smart-contract maximum is USD 2,000,000, paid in USDC. Live since 27 November 2026, with no published closing date.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "The Immunefi page is a public bug bounty for Lido Lend on Ethereum. KYC is not required. Vulnerabilities already disclosed in the published audits and still pending a fix are not eligible for a reward.",
+      "prerequisites": "Submit the report through the Immunefi program page, with a proof of concept. Testing on mainnet or a public testnet is prohibited.",
+      "additionalReferences": "Scope: https://immunefi.com/bug-bounty/lido-lend/scope/ · Rewards table: https://immunefi.com/bug-bounty/lido-lend/information/#rewards · The page says this program is separate from https://immunefi.com/bug-bounty/lido/",
+      "applicationUrl": "https://immunefi.com/bug-bounty/lido-lend/information/",
+      "website": "https://lend.lido.fi/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 2000000
+      },
+      "createdAt": "2026-12-08T17:51:33.694Z",
+      "updatedAt": "2026-12-08T17:51:33.696Z"
     },
     {
       "specVersion": "1.0.1",
@@ -20601,6 +21241,97 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "redstone-finance:settle-bug-bounty",
+      "fundingType": "bounty",
+      "title": "RedStone Settle bug bounty",
+      "description": "The HackenProof page checked on 8 Dec 2026 says the program is active now. It started on 27 November 2026 and was last updated on 7 December 2026. Settle is RedStone's instant-liquidity venue for tokenized real-world assets: a holder sells a supported token to a SNAP contract in one transaction and receives USDC at NAV minus a fixed discount, paid from capital held in a Morpho vault. The scope covers SnapMidas, SnapOpenEden and their shared RedeemingSnap/SettleNativeAtomicProvider code at the listed commit, plus https://settle.redstone.finance and https://api.settle.redstone.finance. The researcher question is whether, assuming privileged roles act in good faith, deployed and correctly configured code can take funds out of a SNAP contract or from users who approved it. Published reward ranges are Critical USD 10,000-USD 50,000, High USD 5,000-USD 10,000, Medium USD 500-USD 5,000 and Low USD 50-USD 500. Severity follows the impact definitions on the program page, with the target types listed separately from the impact-severity reward tiers. Proof of concept is required. The page lists a USD 5 submission fee and says 100 reputation points are required. No closing date is published.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "RedStone Finance",
+          "slug": "redstone-finance",
+          "orgType": "protocol",
+          "website": "https://www.redstone.finance/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "redstone-finance",
+        "submittedAt": "2026-12-08T18:19:10.717Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-08T18:19:10.989Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "HackenProof",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "max": 50000,
+              "min": 10000,
+              "model": "range"
+            },
+            "severity": "critical"
+          },
+          {
+            "payout": {
+              "max": 10000,
+              "min": 5000,
+              "model": "range"
+            },
+            "severity": "high"
+          },
+          {
+            "payout": {
+              "max": 5000,
+              "min": 500,
+              "model": "range"
+            },
+            "severity": "medium"
+          },
+          {
+            "payout": {
+              "max": 500,
+              "min": 50,
+              "model": "range"
+            },
+            "severity": "low"
+          }
+        ],
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "RedStone's HackenProof bounty covers Settle instant-liquidity SNAP smart contracts, API and webapp. Critical smart-contract findings can pay up to USD 50,000. The program went live on 27 November 2026 and publishes no closing date.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to security researchers who meet HackenProof eligibility criteria, except current or former RedStone employees and contractors. The page lists 100 reputation points as required.",
+      "prerequisites": "Submit through the HackenProof program page within 24 hours of discovery, using the email registered on the platform, with a proof of concept. The page lists a USD 5 submission fee. Test only the listed in-scope contracts, API and webapp.",
+      "applicationUrl": "https://hackenproof.com/programs/redstone-settle-smart-contracts-api-webapp",
+      "website": "https://docs.redstone.finance/docs/technical-reference/security/bug-bounty/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 50000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-08T18:19:10.715Z",
+      "updatedAt": "2026-12-08T18:19:10.717Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "robinhood:robinhood-chain-bug-bounty",
       "fundingType": "bounty",
       "title": "Robinhood Chain Bug Bounty",
@@ -20840,6 +21571,69 @@
       "postedAt": "2026-11-08T00:15:05.138Z",
       "createdAt": "2026-12-07T15:30:17.835Z",
       "updatedAt": "2026-12-07T15:30:17.838Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "rocket-pool-gmc:grants-round-44",
+      "fundingType": "grant",
+      "title": "Rocket Pool GMC Grants — Round 44",
+      "description": "This thread is the Rocket Pool GMC call for round 44 grant applications. The opening sentence says the period is December 7, 2026 - January 7, 2026. A later sentence says only grant applications posted in this thread and timestamped by January 7, 2027 at 23:59 (11:59 PM) UTC will be considered. Those two end dates do not match. This record uses the sentence that states the clock and the year 2027 as the deadline. The organizer gives December 7, 2026 as the opening date without a time. This record uses 00:00:00 UTC by convention. The thread itself was posted on December 8, 2026 at 14:55:20 UTC. Grants are for people who want to carry out the work themselves. The GMC's goals are to make it easier or more attractive to become a node operator, operate a node and mint rETH, hold or use rETH, or improve quality of life for the protocol and its community. That work is Ethereum staking through Rocket Pool (ETH and rETH). The post does not publish a program budget, a per-project cap, or a payout token. The template asks how much the applicant is requesting in USD, over what period, and who will directly receive the payment. The GMC says it can only send grants directly to a recipient address and cannot accept invoices. Applications after the deadline are carried over to the next award period. Scoring on January 26, finalization from January 27 to January 29, and the award announcement on January 31 are the committee's schedule, and those three dates are published without a year. Introducing a proposal in Discord is encouraged and not required. Applying is a reply in the thread: the post does not ask for a fee, a deposit, a seed phrase, or a wallet connection. Applicants who understand the Rocket Pool protocol must submit their own applications. AI assistance is allowed. Submissions by AI agents or automated systems are prohibited.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Rocket Pool Grants Management Committee (GMC)",
+          "slug": "rocket-pool-gmc",
+          "orgType": "program",
+          "website": "https://dao.rocketpool.net/c/grant-bounties/13",
+          "ecosystems": [
+            "Ethereum",
+            "Rocket Pool"
+          ],
+          "description": "The Grants and Bounties Management Committee runs this round's grants on the Rocket Pool DAO forum.",
+          "socialLinks": [
+            {
+              "url": "https://dao.rocketpool.net/",
+              "platform": "forum"
+            },
+            {
+              "url": "https://discord.gg/rocketpool",
+              "platform": "discord"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "rocket-pool-gmc",
+        "submittedAt": "2026-12-08T17:58:14.097Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-08T17:58:15.125Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "ecosystems": [
+        "Ethereum",
+        "Rocket Pool"
+      ],
+      "additionalReferences": "Community discussion for this round: https://dao.rocketpool.net/t/round-44-gmc-community-discussion-of-submitted-applications/4217",
+      "applicationUrl": "https://dao.rocketpool.net/t/round-44-gmc-call-for-grant-applications-deadline-is-january-7/4216",
+      "website": "https://dao.rocketpool.net/c/grant-bounties/13",
+      "opensAt": "2026-12-07T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-07T23:59:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-12-08T14:55:20.884Z",
+      "createdAt": "2026-12-08T17:58:14.095Z",
+      "updatedAt": "2026-12-08T17:58:14.097Z"
     },
     {
       "specVersion": "1.0.1",
@@ -21454,6 +22248,100 @@
       ],
       "createdAt": "2026-10-01T12:40:59.894Z",
       "updatedAt": "2026-10-30T04:33:14.127Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "zama:bug-bounty",
+      "fundingType": "bounty",
+      "title": "Zama Protocol bug bounty",
+      "description": "The Immunefi page checked on 8 Dec 2026 says the program has been live since 8 December 2026 and was last updated the same day. It covers the FHEVM host contracts on Ethereum, the confidential token wrappers registered in the ConfidentialTokenWrappersRegistry on the listed implementations, and the registry itself. Rewards are denominated in USD and paid in Confidential USDC (cUSDC) on Ethereum. KYC is required before payment. A runnable proof of concept is required. The threat-level table lists Critical from USD 25,000 to USD 250,000, High from USD 2,000 to USD 25,000, Medium a flat USD 2,000 and Low a flat USD 1,000. Loss-of-funds rewards follow Zama’s published rules, including severity ranges, adjusted caps when a precondition applies, and a separate payout rule for permanent freezes caused by host contracts. The same page's scenario table sets some rows inside those bounds, including USD 250,000 or USD 100,000 with a precondition for unauthorized decryption or a forged result, USD 50,000 or USD 25,000 with a precondition for permanently bricking the protocol, and USD 10,000 or USD 5,000 with a precondition for a protocol-wide denial of service or a freeze of 24 hours or more. The page states no closing date. It says Ethereum is the canonical host chain.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Zama",
+          "slug": "zama",
+          "orgType": "protocol",
+          "website": "https://www.zama.org/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "zama",
+        "submittedAt": "2026-12-08T17:58:15.319Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-08T17:58:15.560Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Immunefi",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "max": 250000,
+              "min": 25000,
+              "model": "range"
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 25000,
+              "min": 2000,
+              "model": "range"
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "model": "fixed",
+              "amount": 2000
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "model": "fixed",
+              "amount": 1000
+            },
+            "severity": "low",
+            "assetType": "smart_contract"
+          }
+        ],
+        "severityScheme": "Zama program-specific impact and severity rules (Immunefi)",
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Zama's Immunefi bug bounty covers the FHEVM host contracts on Ethereum, the confidential token wrappers and their registry. The critical maximum is USD 250,000, paid in cUSDC on Ethereum. No closing date is published.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to security researchers who meet Immunefi’s eligibility criteria. KYC is required before payout.",
+      "prerequisites": "Submit the report through the Immunefi program page, with a runnable proof of concept. Testing on mainnet or a public testnet is prohibited.",
+      "applicationUrl": "https://immunefi.com/bug-bounty/zama/information/",
+      "website": "https://www.zama.org/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 250000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-08T17:58:15.317Z",
+      "updatedAt": "2026-12-08T17:58:15.319Z"
     }
   ]
 }
