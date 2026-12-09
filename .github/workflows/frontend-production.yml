@@ -134,9 +134,14 @@ jobs:
       - name: Check Worker bundle size
         run: pnpm --filter @the-rfp-hub/frontend cf:size -- --env production
 
+      # `@opennextjs/cloudflare` forwards passthrough flags to `wrangler deploy` via
+      # `spawnSync(..., { shell: true })` without quoting them, so `--message` must remain a
+      # single whitespace-free token.
       - name: Deploy to Cloudflare Workers (production)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
           DEPLOY_REF: ${{ inputs.tag || github.ref_name }}
-        run: pnpm --filter @the-rfp-hub/frontend exec wrangler deploy --env production --message "${DEPLOY_REF} at ${GITHUB_SHA}"
+        run: |
+          DEPLOY_SHA="$(git rev-parse HEAD)"
+          pnpm --filter @the-rfp-hub/frontend exec wrangler deploy --env production --message "${DEPLOY_REF}@${DEPLOY_SHA}"
