@@ -28,7 +28,8 @@
     "onlyBuiltDependencies": ["esbuild", "workerd"],
     "overrides": {
       "@esbuild-kit/core-utils>esbuild": ">=0.28.1",
-      "vite>esbuild": ">=0.28.1"
+      "vite>esbuild": ">=0.28.1",
+      "terser": "^5.51.4"
     }
   },
   "devDependencies": {
