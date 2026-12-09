@@ -7,7 +7,7 @@ settings:
 overrides:
   '@esbuild-kit/core-utils>esbuild': '>=0.28.1'
   vite>esbuild: '>=0.28.1'
-  terser: ^5.51.4
+  '@node-minify/terser>terser': ^5.51.4
 
 importers:
 
@@ -4158,7 +4158,7 @@ packages:
       sass-embedded: ^1.70.0
       stylus: '>=0.54.8'
       sugarss: ^5.0.0
-      terser: ^5.51.4
+      terser: ^5.16.0
       tsx: ^4.8.1
       yaml: ^2.4.2
     peerDependenciesMeta:

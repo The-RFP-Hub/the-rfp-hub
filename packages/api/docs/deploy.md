@@ -542,13 +542,13 @@ into the graph under `better-auth`'s node — a real `dependencies` entry of bot
 |---|---|---|---|---|
 | `@esbuild-kit/core-utils>esbuild` | `>=0.28.1` | GHSA-67mh-4wv8-2f99, GHSA-g7r4-m6w7-qqqr | `better-auth` (prod) → peer `drizzle-kit` → legacy `@esbuild-kit` loader → its own `esbuild` | `drizzle-kit` drops `@esbuild-kit` (its changelog has promised to). Verify by deletion: remove the line, `pnpm install`, `pnpm audit --prod` — clean means gone for good |
 | `vite>esbuild` | `>=0.28.1` | same pair | `better-auth` (prod) → peer `vitest` → `vite` → its bundled `esbuild` | `vite` ships `esbuild >=0.28.1` in its own range. Same verify-by-deletion |
-| `terser` | `^5.51.4` | GHSA-6jpm-p5cq-9q44 | `@opennextjs/aws` → `@node-minify/terser` brings `terser` into the frontend build graph, and that copy also satisfies `vite`'s optional peer under `better-auth` (prod) → peer `vitest` → `vite` | `@node-minify/terser` ships a 10.x release whose own `terser` dependency is `>=5.51.3`, or `@opennextjs/aws` moves to a release line that does. Same verify-by-deletion |
+| `@node-minify/terser>terser` | `^5.51.4` | GHSA-6jpm-p5cq-9q44 | `@opennextjs/aws` → `@node-minify/terser` brings `terser` into the frontend build graph, and that copy also satisfies `vite`'s optional peer under `better-auth` (prod) → peer `vitest` → `vite` | `@node-minify/terser` ships a 10.x release whose own `terser` dependency is `>=5.51.3`, or `@opennextjs/aws` moves to a release line that does. Same verify-by-deletion |
 
 Both pin `>=0.28.1`, not the advisory's stated `>=0.25.0` floor: `>=0.25.0` re-resolved to
 `0.27.x`, which a second, lower-severity esbuild advisory also covers; `>=0.28.1` clears both.
 Those are two entries because they are two unrelated dependency paths that share a package name.
-`terser` is a single unscoped entry because the same package copy is the transitive dependency of
-`@node-minify/terser` and the optional peer instance `vite` resolves.
+The `terser` entry is scoped to `@node-minify/terser` because that exact dependency pin is the vulnerable
+edge; the fixed copy it resolves is also the optional peer instance `vite` uses.
 
 **Retired entries, and why** (recorded so a red weekly audit has its history in one place): the
 empirical remove-all-and-re-resolve check showed upstream caught up on `brace-expansion`,
