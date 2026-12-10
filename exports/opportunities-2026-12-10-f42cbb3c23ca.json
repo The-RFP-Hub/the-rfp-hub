@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-09T16:58:59.498Z",
+  "generatedAt": "2026-12-10T05:44:17.738Z",
   "count": 220,
   "opportunities": [
     {
@@ -21167,7 +21167,7 @@
       "fundingType": "bounty",
       "title": "RAAC Core Contracts Bounty Contest (Guardian Defender)",
       "description": "Guardian runs a 30-day public vulnerability bounty contest on Guardian Defender for RAAC's core contracts. RAAC is a lending protocol backed by real-world assets. Its Core V1 is deployed on Ethereum mainnet, according to the RAAC documentation.\n\nOnly Critical issues are rewarded. The $100,000 is the pot of Guardian's November - December 2026 season, shared across all contests in that season. It is not a prize reserved for RAAC. Duplicates are not rewarded. KYC is required to submit findings.\n\nThe contest runs from November 9, 2026 15:00 UTC to December 9, 2026 15:00 UTC, according to the contest data on Guardian Defender. The contest repository is public.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "RAAC",
