@@ -89,6 +89,13 @@ export const SUGGESTED_ECOSYSTEMS = [
 ] as const;
 
 /**
+ * Topic shortcuts run the free-text search, not the category filter: `categories[]` is free text,
+ * so a listing about the topic may carry no tag or a different spelling, while its title or
+ * description still names it.
+ */
+export const TOPIC_SHORTCUTS = [{ label: "Post-Quantum", q: "quantum" }] as const;
+
+/**
  * The orderings offered, as one control rather than two.
  *
  * `sort` and `order` are separate parameters on the API, but "next deadline, descending" is not a

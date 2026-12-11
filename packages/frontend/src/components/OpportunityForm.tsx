@@ -979,7 +979,7 @@ export function OpportunityForm({
             {...at("categories")}
             label="Categories"
             optional
-            hint="Comma-separated, free text."
+            hint="Comma-separated, free text. For example: DeFi, Post-Quantum."
             value={form.categories}
             onChange={(value) => set("categories", value)}
           />

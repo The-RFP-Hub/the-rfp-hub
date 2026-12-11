@@ -639,6 +639,35 @@ describe("the directory's filters", () => {
     expect(href).toContain("status=closed");
   });
 
+  it("runs a topic shortcut as a text search and toggles it back off", async () => {
+    navigation.params = new URLSearchParams("type=rfp");
+    const { client } = stub();
+    const { unmount } = mount(client, <DirectoryList />);
+    await screen.findByText("Acme Foundation");
+
+    const topic = screen.getByRole("button", { name: "Post-Quantum" });
+    expect(topic.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(topic);
+
+    const href = String(navigation.push.mock.calls[0]?.[0]);
+    const applied = new URLSearchParams(href.slice(href.indexOf("?")));
+    expect(applied.get("q")).toBe("quantum");
+    expect(applied.get("type")).toBe("rfp");
+    expect(applied.has("category")).toBe(false);
+
+    unmount();
+    navigation.push.mockClear();
+    navigation.params = new URLSearchParams("q=quantum&type=rfp");
+    mount(client, <DirectoryList />);
+    await screen.findByText("Acme Foundation");
+    const pressed = screen.getByRole("button", { name: "Post-Quantum" });
+    expect(pressed.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(pressed);
+    const cleared = String(navigation.push.mock.calls[0]?.[0]);
+    expect(cleared).not.toContain("q=");
+    expect(cleared).toContain("type=rfp");
+  });
+
   it("submits the search form without losing the selects", async () => {
     navigation.params = new URLSearchParams("type=bounty");
     const { client } = stub();
