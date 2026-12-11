@@ -188,7 +188,7 @@ fundingmap:990,grant,closed,Local Meetups LATAM | Round 02,Localism Fund,localis
 fundingmap:991,grant,closed,Polygon Prediction Markets Program,Polygon Labs,polygon-labs,Polygon,Prediction Markets|DeFi|Analytics|Integrations,,,,,,,,false,
 fundingmap:992,grant,closed,Filecoin ProPGF Batch 2,Filecoin,filecoin,Filecoin,,USD,,,4000000,,2025-11-12T03:00:00.000Z,,false,https://app.filpgf.io/programs/992/apply
 fundingmap:996,grant,closed,Polygon Audit Support Program,Polygon Labs,polygon-labs,Polygon,Security|Smart Contract Audits|Audit Marketplace,,,,,,,,false,https://polygon.areta.market/new-request
-gensyn:delphi-evidence-mining,hackathon,open,Agent Arena Competition: Evidence Mining,Gensyn,gensyn,Gensyn,,USD,,3000,7250,,2026-11-25T17:00:00.000Z,2026-12-11T17:00:00.000Z,false,https://dorahacks.io/hackathon/delphi-agent-competition2/detail
+gensyn:delphi-evidence-mining,hackathon,open,Agent Arena Competition: Evidence Mining,Gensyn,gensyn,Gensyn,,USD,,3000,7250,,2026-11-25T17:00:00.000Z,,false,https://dorahacks.io/hackathon/delphi-agent-competition2/detail
 hastra:bug-bounty,bounty,open,Hastra bug bounty,Hastra,hastra,Ethereum|Solana|Provenance,Funding Opportunity|Bug Bounty|Security,USDC,,100000,,,,,true,https://bugbounty.hastra.io
 ink:spark-builder-program,grant,closed,Ink Spark builder program,Ink,ink,Ethereum,Funding Opportunity|Grant,USDC,500,20000,,,,,true,https://forms.inkonchain.com/spark-builder-program
 intmax:v3-audit-competition,bounty,open,INTMAX V3 audit competition,INTMAX,intmax,Ethereum,Funding Opportunity|Bug Bounty|Security,USD,,,21000,,2026-12-07T10:00:00.000Z,2026-12-20T23:00:00.000Z,false,https://immunefi.com/audit-competition/audit-comp-intmax-v3/information/
