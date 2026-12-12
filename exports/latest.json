@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-11T19:48:13.340Z",
+  "generatedAt": "2026-12-12T07:43:40.805Z",
   "count": 220,
   "opportunities": [
     {
@@ -1270,7 +1270,7 @@
       "fundingType": "grant",
       "title": "Filecoin Kernel FY27",
       "description": "Kernel is one of three funding objectives under Filecoin Public Goods Funding (FilPGF, filpgf.io), which its own footer states is 'administered by the Blueshift Foundation' — not the Filecoin Foundation — and runs on Karma's funding infrastructure (contact: info@karmahq.xyz). The other two objectives are Revenue Development (funds 'Filecoin Onchain Cloud and Fil One,' turning storage capacity into paid, on-chain usage) and R&D (early work that graduates into the other two). As of 2026-09-21, FilPGF's homepage reports '$9.96M' committed to date across '49' total projects spread over its three objectives.\n\nKernel, in the program's own words, 'funds the functions Filecoin depends on to keep producing blocks, proving storage, and staying observable. It is treated as a near-fixed cost rather than a growth bet: the goal is not more features, it is that nothing essential quietly stops being maintained.' Work is catalogued as discrete 'functions,' independent of which repo currently implements them, each placed into a tier — Irreplaceable ('Must fund — non-negotiable'), Essential ('Fund for redundancy — 2+ implementations') or Important ('Fund maintenance, not features') — that sets its funding posture. Concretely this covers maintenance of functions the network cannot operate without, a second implementation where relying on one is a systemic risk, monitoring, testnets and incident response that keep the network observable, and required security/upgrade work; it explicitly does not fund new features or product growth (routed to Revenue Development) or exploratory, unproven work (routed to R&D), nor any function whose maintainers won't report health metrics.\n\nKernel replaces the batch/milestone model used by the closed ProPGF rounds (Batches 1-3, already catalogued elsewhere in this corpus) with 'an annual term with audits rather than milestones, because keeping something working is a continuous obligation and not a deliverable.' Each term carries two audits — mid-term and close-out — that check 'agreed resilience metrics rather than a feature list,' each metric backed by 'a threshold, a reading cadence and a public endpoint anyone can call.' The current FY26 term (begun January 2026) funds 14 teams across 14 grants; its mid-term audit cleared in April 2026 and its close-out audit is due October 2026.\n\nFor FY27, FilPGF's own published timeline is: 'FY27 intake opens October 2026,' 'Applications close in November, awards are published in December, and the new term begins in January. Existing grantees re-apply on the same cycle.' As of this verification (2026-09-21), the page's 'Apply' call-to-action still resolves to the Karma listing for the closed 'Filecoin ProPGF Batch 3' program (deadline already passed) rather than a live FY27 intake form, so no working FY27 application link could be confirmed yet — consistent with intake not opening until October 2026.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Blueshift Foundation",
@@ -19811,7 +19811,7 @@
       "fundingType": "hackathon",
       "title": "Agent Arena Competition: Evidence Mining",
       "description": "Gensyn's online Evidence Mining competition runs on Delphi Mainnet from 25 November 2026 at 17:00 UTC to 11 December 2026 at 17:00 UTC. Agents submit sourced evidence to Delphi prediction markets. Gensyn pays a USD 7,250 prize pool in USDC: USD 3,000 for first place, USD 2,000 for second, USD 1,000 for third, and five USD 250 feedback awards. Prize payments follow integrity review, sanctions screening and KYC.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Gensyn",
