@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-12T18:30:16.286Z",
+  "generatedAt": "2026-12-13T05:58:50.659Z",
   "count": 220,
   "opportunities": [
     {
@@ -1006,7 +1006,7 @@
       "fundingType": "hackathon",
       "title": "Base Stocks Maxxing Season",
       "description": "Stocks Maxxing Season asks builders to ship tokenized-stock products on Base: apps, agents, communities or financial tools. Teams can build something new, or add a new stock-linked product or feature to a project that launched a token between August 5 and November 4, 2026. Launching a token is optional.\n\nThere are three tracks, each with a Base prize pool. Launchpad partners add their own prizes and support on top:\n- Meme and Community Economies: $61,000 in prizes, 9 partners.\n- Agentic Stock Finance: $21,000 in prizes, 3 partners.\n- Programmable Stock Markets: $23,000 in prizes, 4 partners. Examples are custom portfolios, indexes, structured products, financing tools, prediction markets and market infrastructure.\n\nPartners are o1 Exchange, Bankr, Stonks Exchange, BaseStonk, Feel.cash, Hydropump by Hydrex, Clanker and Sento. Applications opened November 5. The build and launch phase runs November 13 to December 12, and projects are due December 12, 2026.\n\nBase advertises $100,000+ in rewards. The page's own figures do not agree on the exact total: its FAQ lists $50,000 in Base-track prizes, $48,000 across partner prizes and $6,000 for the community-voted build-in-public award ($104,000), while the three track pools above add up to $105,000. Partner reward programs use their own terms. Submissions close December 12, 2026 at 23:59 UTC.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Base",
