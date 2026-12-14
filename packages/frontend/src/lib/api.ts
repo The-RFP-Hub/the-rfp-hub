@@ -185,7 +185,7 @@ export interface OrganizationPatch {
 }
 
 export type DirectoryQuery = {
-  /** Free text over title, summary and description. */
+  /** Free text over title, summary, description and categories. */
   q?: string;
   fundingType?: string;
   status?: string;

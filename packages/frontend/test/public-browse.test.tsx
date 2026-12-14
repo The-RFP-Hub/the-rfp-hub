@@ -639,33 +639,21 @@ describe("the directory's filters", () => {
     expect(href).toContain("status=closed");
   });
 
-  it("runs a topic shortcut as a text search and toggles it back off", async () => {
-    navigation.params = new URLSearchParams("type=rfp");
+  it("drops the type pill counts once a search narrows the list below them", async () => {
     const { client } = stub();
-    const { unmount } = mount(client, <DirectoryList />);
+    const { container, unmount } = mount(client, <DirectoryList />);
     await screen.findByText("Acme Foundation");
-
-    const topic = screen.getByRole("button", { name: "Post-Quantum" });
-    expect(topic.getAttribute("aria-pressed")).toBe("false");
-    fireEvent.click(topic);
-
-    const href = String(navigation.push.mock.calls[0]?.[0]);
-    const applied = new URLSearchParams(href.slice(href.indexOf("?")));
-    expect(applied.get("q")).toBe("quantum");
-    expect(applied.get("type")).toBe("rfp");
-    expect(applied.has("category")).toBe(false);
-
+    expect(container.querySelectorAll(".type-pill-count").length).toBeGreaterThan(0);
     unmount();
-    navigation.push.mockClear();
-    navigation.params = new URLSearchParams("q=quantum&type=rfp");
-    mount(client, <DirectoryList />);
-    await screen.findByText("Acme Foundation");
-    const pressed = screen.getByRole("button", { name: "Post-Quantum" });
-    expect(pressed.getAttribute("aria-pressed")).toBe("true");
-    fireEvent.click(pressed);
-    const cleared = String(navigation.push.mock.calls[0]?.[0]);
-    expect(cleared).not.toContain("q=");
-    expect(cleared).toContain("type=rfp");
+
+    for (const params of ["q=quantum", "ecosystem=Optimism", "sort=postedAt:desc"]) {
+      navigation.params = new URLSearchParams(params);
+      const view = mount(client, <DirectoryList />);
+      await screen.findByText("Acme Foundation");
+      const shown = view.container.querySelectorAll(".type-pill-count").length;
+      expect([params, shown > 0]).toEqual([params, params.startsWith("sort=")]);
+      view.unmount();
+    }
   });
 
   it("submits the search form without losing the selects", async () => {

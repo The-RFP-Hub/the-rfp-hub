@@ -2,4 +2,4 @@
 "@the-rfp-hub/frontend": patch
 ---
 
-The directory gets a "Post-Quantum" topic shortcut that searches titles, summaries and descriptions for "quantum", so post-quantum listings show up whether or not their publisher tagged them. The submit form's Categories hint suggests the same spelling.
+The submit form's Categories hint suggests "Post-Quantum" as the spelling to tag with, and post-quantum listings are found through the directory search for "quantum". The directory's type pills drop their counts once a search or filter narrows the list, instead of showing totals for the whole index next to a shorter list.
