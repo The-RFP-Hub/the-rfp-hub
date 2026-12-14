@@ -668,6 +668,23 @@ describe("the directory's filters", () => {
     expect(cleared).toContain("type=rfp");
   });
 
+  it("drops the type pill counts once a search narrows the list below them", async () => {
+    const { client } = stub();
+    const { container, unmount } = mount(client, <DirectoryList />);
+    await screen.findByText("Acme Foundation");
+    expect(container.querySelectorAll(".type-pill-count").length).toBeGreaterThan(0);
+    unmount();
+
+    for (const params of ["q=quantum", "ecosystem=Optimism", "sort=postedAt:desc"]) {
+      navigation.params = new URLSearchParams(params);
+      const view = mount(client, <DirectoryList />);
+      await screen.findByText("Acme Foundation");
+      const shown = view.container.querySelectorAll(".type-pill-count").length;
+      expect([params, shown > 0]).toEqual([params, params.startsWith("sort=")]);
+      view.unmount();
+    }
+  });
+
   it("submits the search form without losing the selects", async () => {
     navigation.params = new URLSearchParams("type=bounty");
     const { client } = stub();

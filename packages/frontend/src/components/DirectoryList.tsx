@@ -1,6 +1,7 @@
 "use client";
 
 import { DecorativeIcon, IconLabel } from "@/components/IconLabel";
+import { TopicPills } from "@/components/TopicPills";
 import { FUNDING_TYPE_ICONS, TypePills } from "@/components/TypePills";
 /**
  * The public directory: every PUBLISHED opportunity, as a visitor with no account reads it.
@@ -41,7 +42,6 @@ import {
   type Ordering,
   STATUSES,
   SUGGESTED_ECOSYSTEMS,
-  TOPIC_SHORTCUTS,
   awardInputValue,
   dateInputValue,
   directoryQuery,
@@ -95,6 +95,11 @@ function advancedFilterCount(selection: DirectorySelection): number {
     selection.deadlineBefore,
     selection.ordering === DEFAULT_SELECTION.ordering ? "" : selection.ordering,
   ].filter((value) => value.trim() !== "").length;
+}
+
+function narrowsWithinType(selection: DirectorySelection): boolean {
+  const ordering = selection.ordering === DEFAULT_SELECTION.ordering ? 0 : 1;
+  return selection.q.trim() !== "" || advancedFilterCount(selection) - ordering > 0;
 }
 
 /** Whether "Clear filters" would make a meaningful change, excluding pagination alone. */
@@ -190,31 +195,16 @@ export function DirectoryList() {
            * THE TYPE PILLS ARE THE FIRST FILTER, because type is the first question. Each pill
            * carries its open count so the row doubles as the index's shape; the counts come from
            * the shared open set and are omitted, not faked, when the reader is looking at closed
-           * or upcoming listings too. The `<select>` behind them stays in the disclosure for a
+           * or upcoming listings too, or has narrowed the list by search or filter. The `<select>` behind them stays in the disclosure for a
            * reader who wants the other two types.
            */}
           <TypePills
             selected={applied.fundingType}
-            counts={applied.status === "open" ? counts : null}
+            counts={applied.status === "open" && !narrowsWithinType(applied) ? counts : null}
             onPick={(fundingType) => commit({ fundingType })}
           />
 
-          <fieldset className="type-pills">
-            <legend className="visually-hidden">Topic</legend>
-            {TOPIC_SHORTCUTS.map((topic) => {
-              const active = applied.q.trim().toLowerCase() === topic.q;
-              return (
-                <button
-                  key={topic.label}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => commit({ q: active ? "" : topic.q })}
-                >
-                  {topic.label}
-                </button>
-              );
-            })}
-          </fieldset>
+          <TopicPills query={applied.q} onPick={(q) => commit({ q })} />
 
           <details
             className="filters-more"
@@ -632,7 +622,7 @@ function EmptyResult({ applied, page }: { applied: DirectorySelection; page: num
         hints.length > 0
           ? hints.join(" ")
           : filtered
-            ? "Funding type and status match exactly; the search box matches words in the title, summary and description."
+            ? "Funding type and status match exactly; the search box matches words in the title, summary, description and categories."
             : "This directory lists opportunities a reviewer has approved and listed. There are none yet."
       }
       action={

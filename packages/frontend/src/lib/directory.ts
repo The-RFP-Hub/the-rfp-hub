@@ -90,8 +90,8 @@ export const SUGGESTED_ECOSYSTEMS = [
 
 /**
  * Topic shortcuts run the free-text search, not the category filter: `categories[]` is free text,
- * so a listing about the topic may carry no tag or a different spelling, while its title or
- * description still names it.
+ * so the search reaches a listing whether its tag, title, summary or description names the topic,
+ * in any spelling that contains the term.
  */
 export const TOPIC_SHORTCUTS = [{ label: "Post-Quantum", q: "quantum" }] as const;
 
