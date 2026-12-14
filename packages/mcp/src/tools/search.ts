@@ -52,7 +52,7 @@ export const inputSchema = z
       .string()
       .max(200)
       .optional()
-      .describe("Free-text search over title, summary and description."),
+      .describe("Free-text search over title, summary, description and categories."),
     fundingType: z
       .array(z.enum(asEnumValues(FUNDING_TYPES)))
       .optional()
