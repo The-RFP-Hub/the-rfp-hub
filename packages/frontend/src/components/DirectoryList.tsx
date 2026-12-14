@@ -41,7 +41,6 @@ import {
   type Ordering,
   STATUSES,
   SUGGESTED_ECOSYSTEMS,
-  TOPIC_SHORTCUTS,
   awardInputValue,
   dateInputValue,
   directoryQuery,
@@ -198,23 +197,6 @@ export function DirectoryList() {
             counts={applied.status === "open" ? counts : null}
             onPick={(fundingType) => commit({ fundingType })}
           />
-
-          <fieldset className="type-pills">
-            <legend className="visually-hidden">Topic</legend>
-            {TOPIC_SHORTCUTS.map((topic) => {
-              const active = applied.q.trim().toLowerCase() === topic.q;
-              return (
-                <button
-                  key={topic.label}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => commit({ q: active ? "" : topic.q })}
-                >
-                  {topic.label}
-                </button>
-              );
-            })}
-          </fieldset>
 
           <details
             className="filters-more"
