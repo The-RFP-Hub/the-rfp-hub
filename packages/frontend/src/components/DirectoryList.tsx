@@ -1,7 +1,6 @@
 "use client";
 
 import { DecorativeIcon, IconLabel } from "@/components/IconLabel";
-import { TopicPills } from "@/components/TopicPills";
 import { FUNDING_TYPE_ICONS, TypePills } from "@/components/TypePills";
 /**
  * The public directory: every PUBLISHED opportunity, as a visitor with no account reads it.
@@ -195,16 +194,14 @@ export function DirectoryList() {
            * THE TYPE PILLS ARE THE FIRST FILTER, because type is the first question. Each pill
            * carries its open count so the row doubles as the index's shape; the counts come from
            * the shared open set and are omitted, not faked, when the reader is looking at closed
-           * or upcoming listings too, or has narrowed the list by search or filter. The `<select>` behind them stays in the disclosure for a
-           * reader who wants the other two types.
+           * or upcoming listings too, or has narrowed the list by search or filter. The `<select>`
+           * behind them stays in the disclosure for a reader who wants the other two types.
            */}
           <TypePills
             selected={applied.fundingType}
             counts={applied.status === "open" && !narrowsWithinType(applied) ? counts : null}
             onPick={(fundingType) => commit({ fundingType })}
           />
-
-          <TopicPills query={applied.q} onPick={(q) => commit({ q })} />
 
           <details
             className="filters-more"

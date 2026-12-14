@@ -141,12 +141,6 @@ describe("the landing hero", () => {
     expect(navigation.push).toHaveBeenLastCalledWith("/directory?type=grant");
   });
 
-  it("opens the directory on a topic shortcut's search", () => {
-    mount();
-    fireEvent.click(screen.getByRole("button", { name: "Post-Quantum" }));
-    expect(navigation.push).toHaveBeenLastCalledWith("/directory?q=quantum");
-  });
-
   it("deals one grant, hackathon and bounty, each card opening its own listing", async () => {
     mount();
     const hand = await screen.findByRole("list", { name: "One open grant, hackathon and bounty" });

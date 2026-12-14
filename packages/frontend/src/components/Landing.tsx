@@ -1,7 +1,6 @@
 "use client";
 
 import { OpportunityCard } from "@/components/OpportunityCard";
-import { TopicPills } from "@/components/TopicPills";
 import { TypePills } from "@/components/TypePills";
 import { UntrustedText } from "@/components/UntrustedText";
 import { ResourceView } from "@/components/states";
@@ -136,10 +135,6 @@ function Hero({ summary, loading }: { summary: LandingSummary | null; loading: b
             onPick={(fundingType) =>
               router.push(selectionToHref({ ...DEFAULT_SELECTION, fundingType }))
             }
-          />
-          <TopicPills
-            query=""
-            onPick={(topic) => router.push(selectionToHref({ ...DEFAULT_SELECTION, q: topic }))}
           />
         </div>
 
