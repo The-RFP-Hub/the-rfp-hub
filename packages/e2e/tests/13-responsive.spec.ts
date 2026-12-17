@@ -466,7 +466,7 @@ test.describe("M4 responsive layout", () => {
         await page.goto(`${stack.urls.frontend}/directory?${ADVANCED_FILTER_QUERY}`);
         await expect(page.getByRole("heading", { name: "Directory" })).toBeVisible();
         await expect(page.locator(".filters-more")).toHaveAttribute("open", "");
-        await expect(page.locator(".filters-more-summary")).toHaveText("8 set");
+        await expect(page.locator(".filters-more-summary")).toHaveText("7 set");
         await expect(page.getByRole("link", { name: "Clear filters" })).toHaveAttribute(
           "href",
           "/directory",
