@@ -22,6 +22,7 @@
  */
 import { opportunitySchema } from "@the-rfp-hub/standard";
 import type { DirectoryQuery } from "./api";
+import { parseCategories } from "./categories";
 import type { FundingType, OpportunityStatus } from "./types";
 
 /** The `enum` a Standard property declares. Throws at load if that property ever loses it. */
@@ -115,7 +116,7 @@ export interface DirectorySelection {
   fundingType: string;
   status: string;
   ecosystem: string;
-  /** Free text, same shape as `ecosystem` — `categories[]` is not a closed vocabulary either. */
+  /** A comma list: a listing matches when it carries any of them. Each value is free text. */
   category: string;
   /** An organization SLUG. Matches any operating OR sponsoring organization — see the field's hint. */
   organization: string;
@@ -215,6 +216,20 @@ export const RETAINED_VALUE_DISPLAY_LIMIT = 200;
 /** A query parameter has no length limit of its own. Bounding it where the URL BECOMES the
  *  selection keeps control, address bar and request agreeing on one value. */
 export const FREE_TEXT_FILTER_LIMIT = 200;
+
+/** The category list holds several values, so it gets its own total. */
+export const CATEGORY_LIST_LIMIT = 1000;
+
+/** Drops whole values past the limit: half a category name would match nothing. */
+function boundedCategories(value: string): string {
+  let list = "";
+  for (const category of parseCategories(value)) {
+    const next = `${list}${list ? "," : ""}${category.slice(0, FREE_TEXT_FILTER_LIMIT)}`;
+    if (next.length > CATEGORY_LIST_LIMIT) break;
+    list = next;
+  }
+  return list;
+}
 
 /** Bounds a reader-supplied URL value on its way to the DOM. A display concern only: the full
  *  value is still what reaches the endpoint. */
@@ -346,7 +361,7 @@ export function selectionFromParams(params: URLSearchParams): DirectorySelection
     ecosystem: get("ecosystem"),
     // Free text on the API side too, so passed straight through: a rejected value becomes the 400
     // this page renders. `organization` is also the param a `/publishers` card links here with.
-    category: getBounded("category"),
+    category: boundedCategories(get("category")),
     organization: getBounded("organization"),
     minAward: get("minAward"),
     maxAward: get("maxAward"),

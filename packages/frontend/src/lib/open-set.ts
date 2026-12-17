@@ -13,22 +13,33 @@ import type { OpportunitySummary } from "./types";
 const PAGE_SIZE = 100;
 const MAX_PAGES = 5;
 
-const cache = new WeakMap<ApiClient, Promise<OpportunitySummary[]>>();
+const cache = new WeakMap<ApiClient, Map<string, Promise<OpportunitySummary[]>>>();
 
 export function loadOpenSet(api: ApiClient): Promise<OpportunitySummary[]> {
-  const cached = cache.get(api);
+  return loadListings(api, "open");
+}
+
+/** Every listing with one status, or with any status when it is empty. */
+export function loadListings(api: ApiClient, status: string): Promise<OpportunitySummary[]> {
+  const byStatus = cache.get(api) ?? new Map<string, Promise<OpportunitySummary[]>>();
+  cache.set(api, byStatus);
+  const cached = byStatus.get(status);
   if (cached) return cached;
   const promise = (async () => {
     const items: OpportunitySummary[] = [];
     for (let page = 1; page <= MAX_PAGES; page += 1) {
-      const result = await api.directory.list({ status: "open", page, limit: PAGE_SIZE });
+      const result = await api.directory.list({
+        status: status || undefined,
+        page,
+        limit: PAGE_SIZE,
+      });
       items.push(...result.items);
       if (page >= result.totalPages) break;
     }
     return items;
   })();
-  cache.set(api, promise);
-  promise.catch(() => cache.delete(api));
+  byStatus.set(status, promise);
+  promise.catch(() => byStatus.delete(status));
   return promise;
 }
 

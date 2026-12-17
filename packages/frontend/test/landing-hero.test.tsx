@@ -203,3 +203,18 @@ describe("the landing hero", () => {
     });
   });
 });
+
+describe("the hero's category filter", () => {
+  it("sends the chosen categories along with the search", async () => {
+    mount([
+      listing({ id: "a:1", categories: ["PQ"] }),
+      listing({ id: "b:1", categories: ["PQAI"] }),
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Category" }));
+    fireEvent.click(await screen.findByRole("checkbox", { name: /^PQAI/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /^PQ ?1/ }));
+    fireEvent.change(screen.getByLabelText("Search the directory"), { target: { value: "zk" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(navigation.push).toHaveBeenLastCalledWith("/directory?q=zk&category=PQAI%2CPQ");
+  });
+});

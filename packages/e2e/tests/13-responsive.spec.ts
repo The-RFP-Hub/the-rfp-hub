@@ -127,7 +127,6 @@ async function expectAdvancedFilterComposition(page: Page, viewport: Viewport): 
     "directory-type",
     "directory-status",
     "directory-ecosystem",
-    "directory-category",
     "directory-organization",
     "directory-order",
     "directory-min-award",
@@ -166,7 +165,7 @@ async function expectAdvancedFilterComposition(page: Page, viewport: Viewport): 
     // `Status` moved into a three-column group — so the panel is taller by exactly one row pitch,
     // and that pitch is measured off the page rather than folded into a bigger constant. The
     // headroom over the old budget is therefore unchanged: anything ELSE that grows still trips it.
-    const addedRow = control("directory-category").y - control("directory-ecosystem").y;
+    const addedRow = control("directory-organization").y - control("directory-ecosystem").y;
     expect(
       Math.max(award.y + award.height, deadline.y + deadline.height) - details.y,
       `${viewport.name}: advanced filters must stay intentionally dense`,
@@ -185,8 +184,8 @@ async function expectAdvancedFilterComposition(page: Page, viewport: Viewport): 
   }
 
   if (viewport.width > 640) {
-    // FIVE CONTROLS IN A THREE-COLUMN GRID: type, status and ecosystem take the first row, category
-    // and organization the second. `Funding type` and `Status` joined this group when the type pills
+    // FOUR CONTROLS IN A THREE-COLUMN GRID: type, status and ecosystem take the first row and
+    // organization the second. `Funding type` and `Status` joined this group when the type pills
     // took the top of the filter bar, so the second row is deliberate rather than a wrap, and the
     // break between the rows is asserted alongside the rows themselves.
     expectAligned(
@@ -199,13 +198,8 @@ async function expectAdvancedFilterComposition(page: Page, viewport: Viewport): 
       control("directory-ecosystem").y,
       `${viewport.name}: listing detail controls, first row`,
     );
-    expectAligned(
-      control("directory-category").y,
-      control("directory-organization").y,
-      `${viewport.name}: listing detail controls, second row`,
-    );
     expect(
-      control("directory-category").y,
+      control("directory-organization").y,
       `${viewport.name}: the second row of listing details must follow the first`,
     ).toBeGreaterThan(control("directory-ecosystem").y);
     expectAligned(
@@ -222,8 +216,7 @@ async function expectAdvancedFilterComposition(page: Page, viewport: Viewport): 
     // A phone stacks fields within each group instead of preserving cramped desktop columns.
     expect(control("directory-status").y).toBeGreaterThan(control("directory-type").y);
     expect(control("directory-ecosystem").y).toBeGreaterThan(control("directory-status").y);
-    expect(control("directory-category").y).toBeGreaterThan(control("directory-ecosystem").y);
-    expect(control("directory-organization").y).toBeGreaterThan(control("directory-category").y);
+    expect(control("directory-organization").y).toBeGreaterThan(control("directory-ecosystem").y);
     expect(control("directory-max-award").y).toBeGreaterThan(control("directory-min-award").y);
     expect(control("directory-deadline-before").y).toBeGreaterThan(
       control("directory-deadline-after").y,

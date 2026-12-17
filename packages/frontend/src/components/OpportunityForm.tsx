@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryPicker } from "@/components/CategoryPicker";
 import { GuardedLink, useNavigationBlocker } from "@/components/NavigationBlocker";
 /**
  * The submit / replace form.
@@ -975,11 +976,11 @@ export function OpportunityForm({
             value={form.ecosystems}
             onChange={(value) => set("ecosystems", value)}
           />
-          <TextField
+          <CategoryPicker
             {...at("categories")}
             label="Categories"
             optional
-            hint="Comma-separated, free text."
+            hint="Pick from the ones listings already use, or create your own."
             value={form.categories}
             onChange={(value) => set("categories", value)}
           />

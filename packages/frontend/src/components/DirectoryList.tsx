@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryMenu } from "@/components/CategoryMenu";
 import { DecorativeIcon, IconLabel } from "@/components/IconLabel";
 import { FUNDING_TYPE_ICONS, TypePills } from "@/components/TypePills";
 /**
@@ -33,6 +34,7 @@ import { FUNDING_TYPE_ICONS, TypePills } from "@/components/TypePills";
 import { UntrustedText } from "@/components/UntrustedText";
 import { StatusBadge } from "@/components/badges";
 import { EmptyState, ResourceView, TechnicalDetails } from "@/components/states";
+import { categoryOptions, inCategories, parseCategories, selectedLabels } from "@/lib/categories";
 import {
   DEFAULT_SELECTION,
   type DirectorySelection,
@@ -53,7 +55,7 @@ import {
 import { describeDirectoryDeadline, formatCount, nextFixedDeadline } from "@/lib/format";
 import { cardAward, daysUntil } from "@/lib/landing";
 import { HOW_IT_WORKS } from "@/lib/links";
-import { countByType, loadOpenSet } from "@/lib/open-set";
+import { countByType, loadListings } from "@/lib/open-set";
 import {
   fundingTypeChipLabel,
   fundingTypeLabel,
@@ -76,7 +78,6 @@ import {
   GlobeAltIcon,
   MagnifyingGlassIcon,
   SignalIcon,
-  TagIcon,
 } from "@heroicons/react/20/solid";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -86,7 +87,6 @@ import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react
 function advancedFilterCount(selection: DirectorySelection): number {
   return [
     selection.ecosystem,
-    selection.category,
     selection.organization,
     selection.minAward,
     selection.maxAward,
@@ -102,7 +102,16 @@ function hasCustomSelection(selection: DirectorySelection): boolean {
     selection.q.trim() !== "" ||
     selection.fundingType !== DEFAULT_SELECTION.fundingType ||
     selection.status !== DEFAULT_SELECTION.status ||
+    selection.category.trim() !== "" ||
     advancedFilterCount(selection) > 0
+  );
+}
+
+/** Whether a filter the per-type and per-category counts cannot account for is on. */
+function countsWouldMislead(selection: DirectorySelection): boolean {
+  return (
+    selection.q.trim() !== "" ||
+    advancedFilterCount({ ...selection, ordering: DEFAULT_SELECTION.ordering }) > 0
   );
 }
 
@@ -130,10 +139,30 @@ export function DirectoryList() {
   const load = useCallback(() => api.directory.list(directoryQuery(applied)), [api, applied]);
   const { state, reload } = useResource(load);
 
-  // The per-type counts on the pills. A failure here costs the numbers, never the list.
-  const loadCounts = useCallback(() => loadOpenSet(api).then(countByType), [api]);
-  const countsState = useResource(loadCounts).state;
-  const counts = countsState.status === "ready" ? countsState.data : null;
+  // What the pill counts and the category menu are read from. A failure here costs those, never the
+  // list.
+  const loadSet = useCallback(() => loadListings(api, applied.status), [api, applied.status]);
+  const setResource = useResource(loadSet).state;
+  const listings = setResource.status === "ready" ? setResource.data : null;
+  const countable = !countsWouldMislead(applied);
+  const counts = useMemo(
+    () =>
+      listings && countable && applied.status === "open"
+        ? countByType(inCategories(listings, parseCategories(applied.category)))
+        : null,
+    [listings, countable, applied.status, applied.category],
+  );
+  const categories = useMemo(
+    () =>
+      listings
+        ? categoryOptions(
+            listings.filter(
+              (item) => applied.fundingType === "" || item.fundingType === applied.fundingType,
+            ),
+          )
+        : null,
+    [listings, applied.fundingType],
+  );
 
   /**
    * Commit a change. Every commit carries the ENTIRE draft, which is the fix for the discarded-text
@@ -142,19 +171,21 @@ export function DirectoryList() {
    * `push`, not `replace`, so each filtering step is a history entry a reader can walk back out of.
    */
   const commit = useCallback(
-    (patch: Partial<DirectorySelection>) => {
+    (patch: Partial<DirectorySelection>, options?: { scroll: boolean }) => {
       // Any change to a filter returns to page 1 — page 4 of the previous result is not page 4 of
       // this one. A page change passes `page` explicitly and overrides this.
       const next = { ...draft, ...patch, page: patch.page ?? 1 };
       setDraft(next);
-      router.push(selectionToHref(next));
+      router.push(selectionToHref(next), options);
     },
     [draft, router],
   );
 
   const search = (event: FormEvent) => {
     event.preventDefault();
-    commit({});
+    // A new search starts over from the categories: they were chosen for the previous question.
+    const q = draft.q.trim();
+    commit(q !== "" && q !== applied.q ? { category: "" } : {});
   };
 
   return (
@@ -180,6 +211,14 @@ export function DirectoryList() {
                 placeholder="Search by topic, org or city…"
               />
             </div>
+            <CategoryMenu
+              options={categories}
+              failed={setResource.status === "error"}
+              selected={parseCategories(draft.category)}
+              showCounts={countable}
+              // The menu stays open for a second choice, so the page must not jump to the top.
+              onChange={(selected) => commit({ category: selected.join(",") }, { scroll: false })}
+            />
             <button type="submit">
               <IconLabel icon={MagnifyingGlassIcon}>Search</IconLabel>
             </button>
@@ -194,7 +233,7 @@ export function DirectoryList() {
            */}
           <TypePills
             selected={applied.fundingType}
-            counts={applied.status === "open" ? counts : null}
+            counts={counts}
             onPick={(fundingType) => commit({ fundingType })}
           />
 
@@ -279,18 +318,6 @@ export function DirectoryList() {
                         <option key={name} value={name} />
                       ))}
                     </datalist>
-                  </div>
-
-                  <div className={`field${draft.category.trim() ? " is-set" : ""}`}>
-                    <label htmlFor="directory-category">
-                      <IconLabel icon={TagIcon}>Category</IconLabel>
-                    </label>
-                    <input
-                      id="directory-category"
-                      value={draft.category}
-                      onChange={(event) => setDraft({ ...draft, category: event.target.value })}
-                      placeholder="Any category"
-                    />
                   </div>
 
                   {/*
@@ -509,6 +536,7 @@ export function DirectoryList() {
             <>
               <ResultLine
                 applied={applied}
+                categories={selectedLabels(categories ?? [], parseCategories(applied.category))}
                 total={list.total}
                 page={list.page}
                 totalPages={list.totalPages}
@@ -642,12 +670,14 @@ function EmptyResult({ applied, page }: { applied: DirectorySelection; page: num
  */
 function ResultLine({
   applied,
+  categories,
   total,
   page,
   totalPages,
   stale,
 }: {
   applied: DirectorySelection;
+  categories: string[];
   total: number;
   page: number;
   totalPages: number;
@@ -670,6 +700,14 @@ function ResultLine({
           <>
             {" "}
             on <UntrustedText value={applied.ecosystem.trim()} />
+          </>
+        ) : null}
+        {categories.length > 3 ? (
+          ` in ${categories.length} categories`
+        ) : categories.length > 0 ? (
+          <>
+            {" "}
+            in <UntrustedText value={categories.join(" or ")} />
           </>
         ) : null}{" "}
         · {orderingLabel(applied.ordering)}
