@@ -250,7 +250,6 @@ describe("the public directory list", () => {
       ["directory-type", "Funding type"],
       ["directory-status", "Status"],
       ["directory-order", "Order by"],
-      ["directory-category", "Category"],
       ["directory-organization", "Organization"],
       ["directory-min-award", "Min award/budget"],
       ["directory-max-award", "Max award/budget"],
@@ -565,7 +564,6 @@ describe("the directory's filters", () => {
 
     const listingDetails = screen.getByRole("group", { name: "Listing details" });
     expect(within(listingDetails).getByLabelText("Ecosystem")).toBeTruthy();
-    expect(within(listingDetails).getByLabelText("Category")).toBeTruthy();
     const organization = within(listingDetails).getByLabelText("Organization");
     expect(organization.getAttribute("aria-describedby")).toBe("directory-organization-hint");
 
@@ -669,7 +667,7 @@ describe("the directory's filters", () => {
       deadlineAfter: "2026-09-01T00:00:00.000Z",
       deadlineBefore: "2026-12-31T23:59:59.999Z",
     });
-    expect((screen.getByLabelText("Category") as HTMLInputElement).value).toBe("infrastructure");
+    expect(screen.getByRole("button", { name: "Category: infrastructure" })).toBeTruthy();
     expect((screen.getByLabelText("Organization") as HTMLInputElement).value).toBe("acme");
     expect((screen.getByLabelText("Min award/budget") as HTMLInputElement).value).toBe("5000");
     expect((screen.getByLabelText("Max award/budget") as HTMLInputElement).value).toBe("50000");
@@ -813,7 +811,132 @@ describe("the directory's filters", () => {
       expect((screen.getByLabelText("Status") as HTMLSelectElement).value).toBe("closed"),
     );
     expect((screen.getByLabelText("Search") as HTMLInputElement).value).toBe("zk");
-    expect(list.mock.calls.at(-1)?.[0]).toMatchObject({ status: "closed", q: "zk" });
+    expect(list.mock.calls.map(([query]) => query)).toContainEqual(
+      expect.objectContaining({ status: "closed", q: "zk" }),
+    );
+  });
+});
+
+describe("the category filter", () => {
+  const tagged = (id: string, fundingType: string, categories: string[]) => ({
+    ...page.items[1],
+    id,
+    fundingType,
+    title: id,
+    categories,
+  });
+  const withCategories = async () =>
+    ({
+      ...page,
+      items: [
+        tagged("a:1", "grant", ["PQ"]),
+        tagged("b:1", "bounty", ["PQC", "Stablecoin"]),
+        tagged("c:1", "bounty", ["Stablecoins"]),
+      ],
+      total: 3,
+    }) as PaginatedOpportunities;
+
+  const open = async () => {
+    const toggle = await screen.findByRole("button", { name: /categor/i, expanded: false });
+    fireEvent.click(toggle);
+    return toggle;
+  };
+  const pushed = () => {
+    const href = String(navigation.push.mock.calls.at(-1)?.[0]);
+    return new URL(href, "https://example.com").searchParams;
+  };
+
+  beforeEach(() => {
+    navigation.params = new URLSearchParams();
+    navigation.push.mockClear();
+  });
+
+  it("offers what the listings carry, and applies several at once", async () => {
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    await open();
+
+    const names = screen
+      .getAllByRole("checkbox")
+      .map((box) => box.closest("label")?.textContent)
+      .filter((name) => !name?.includes("Include closed"));
+    expect(names).toEqual(["Stablecoin2", "PQ1", "PQC1"]);
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /^PQ 1|^PQ1/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /^PQC/ }));
+    expect(pushed().get("category")).toBe("PQ,PQC");
+    expect(navigation.push.mock.calls.at(-1)?.[1]).toEqual({ scroll: false });
+  });
+
+  it("sends every spelling behind one option", async () => {
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    await open();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Stablecoin/ }));
+    expect(pushed().get("category")).toBe("Stablecoin,Stablecoins");
+  });
+
+  it("narrows the options as the reader types, without submitting the search", async () => {
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    await open();
+    const find = screen.getByLabelText("Find a category");
+    fireEvent.change(find, { target: { value: "pq" } });
+    expect(screen.queryByRole("checkbox", { name: /Stablecoin/ })).toBeNull();
+    expect(screen.getByRole("checkbox", { name: /^PQC/ })).toBeTruthy();
+    expect(fireEvent.keyDown(find, { key: "Enter" })).toBe(false);
+  });
+
+  it("keeps a selected category no listing carries, so it can be turned off", async () => {
+    navigation.params = new URLSearchParams("category=Post-Quantum");
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    await open();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Post-Quantum/ }));
+    expect(pushed().has("category")).toBe(false);
+  });
+
+  it("a new search replaces the categories and keeps the funding type", async () => {
+    navigation.params = new URLSearchParams("category=PQ&type=bounty");
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    fireEvent.change(screen.getByLabelText("Search"), { target: { value: "zk" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(pushed().get("q")).toBe("zk");
+    expect(pushed().get("type")).toBe("bounty");
+    expect(pushed().has("category")).toBe(false);
+  });
+
+  it("submitting another field leaves the categories alone", async () => {
+    navigation.params = new URLSearchParams("q=zk&category=PQ");
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    fireEvent.change(screen.getByLabelText("Ecosystem"), { target: { value: "Base" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(pushed().get("category")).toBe("PQ");
+  });
+
+  it("recounts the type pills for the categories, and drops the counts under a search", async () => {
+    navigation.params = new URLSearchParams("category=PQC");
+    const view = mount(stub({ list: withCategories }).client, <DirectoryList />);
+    expect(await screen.findByRole("button", { name: /^All ?1$/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Grants ?0$/ })).toBeTruthy();
+    view.unmount();
+
+    navigation.params = new URLSearchParams("q=zk");
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    expect(screen.getByRole("button", { name: "Grants" })).toBeTruthy();
+  });
+
+  it("closes on Escape and hands focus back", async () => {
+    mount(stub({ list: withCategories }).client, <DirectoryList />);
+    await screen.findByText("a:1");
+    const toggle = await open();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(toggle);
   });
 });
 

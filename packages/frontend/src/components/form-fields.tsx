@@ -28,7 +28,7 @@ export function fieldId(path: string): string {
   return `f-${path.replace(/[^A-Za-z0-9]+/g, "-")}`;
 }
 
-interface FieldChromeBase {
+export interface FieldChromeBase {
   path: string;
   label: ReactNode;
   hint?: ReactNode;

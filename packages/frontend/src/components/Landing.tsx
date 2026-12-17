@@ -1,10 +1,12 @@
 "use client";
 
+import { CategoryMenu } from "@/components/CategoryMenu";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { TypePills } from "@/components/TypePills";
 import { UntrustedText } from "@/components/UntrustedText";
 import { ResourceView } from "@/components/states";
 import type { ApiClient } from "@/lib/api";
+import { categoryOptions } from "@/lib/categories";
 import { DEFAULT_SELECTION, selectionToHref } from "@/lib/directory";
 import { formatCount } from "@/lib/format";
 import {
@@ -93,11 +95,17 @@ async function verifiedSlugs(api: ApiClient): Promise<ReadonlySet<string>> {
 
 function Hero({ summary, loading }: { summary: LandingSummary | null; loading: boolean }) {
   const router = useRouter();
+  const api = useApi();
   const [q, setQ] = useState("");
+  const [categories, setCategories] = useState<string[]>([]);
+  const loadCategories = useCallback(() => loadOpenSet(api).then(categoryOptions), [api]);
+  const options = useResource(loadCategories).state;
 
   const search = (event: FormEvent) => {
     event.preventDefault();
-    router.push(selectionToHref({ ...DEFAULT_SELECTION, q: q.trim() }));
+    router.push(
+      selectionToHref({ ...DEFAULT_SELECTION, q: q.trim(), category: categories.join(",") }),
+    );
   };
 
   return (
@@ -121,6 +129,12 @@ function Hero({ summary, loading }: { summary: LandingSummary | null; loading: b
                 value={q}
                 onChange={(event) => setQ(event.target.value)}
                 placeholder="Search by topic, org or city…"
+              />
+              <CategoryMenu
+                options={options.status === "ready" ? options.data : null}
+                failed={options.status === "error"}
+                selected={categories}
+                onChange={setCategories}
               />
               <button type="submit" className="button-primary">
                 Search
