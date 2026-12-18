@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-18T09:50:04.068Z",
-  "count": 220,
+  "generatedAt": "2026-12-18T19:46:41.271Z",
+  "count": 222,
   "opportunities": [
     {
       "specVersion": "1.0.1",
@@ -21862,6 +21862,93 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "safe-foundation:bug-bounty",
+      "fundingType": "bounty",
+      "title": "Safe smart account bug bounty",
+      "description": "The Safe Foundation docs page checked on 15 Dec 2026 says the bug bounty is open for smart-contract vulnerabilities in Safe Smart Accounts and officially supported modules. Rewards go up to US$ 1 million, paid in USDC on Ethereum mainnet. The page does not publish a close date or a rolling-deadline policy, so this record has no deadline. The program covers Safe versions 1.1.1, 1.2.0, 1.3.0, 1.4.1 and 1.5.0, the Allowance Module v1.0.0, the 4337 Module v0.3.0, the Passkey Module v0.2.1, the Social Recovery Module v0.1.0, and the Safenet Beta staking contract v0.1.0. Wallet, web and mobile issues are out of scope and go to wallet-reports@safe.global. The documentation sets the three severity caps: high, described as direct theft, a permanent lock of funds, or a bug that needs an urgent redeploy, up to US$ 1,000,000; medium up to US$ 50,000; low up to US$ 10,000. Every submission must post a bond of 1337 SAFE in the BountyBond contract 0x24cd2c2B99E4028C1b983934c943112B3cd3cBb6 on Ethereum mainnet before the email is sent. The bond owner can claim the bond back after 30 days, counted from the block that includes the bond transaction. The report must be a new plain-text email to bounty@safefoundation.org sent from the email address linked to that bond, with the subject the bonding script prints, and no attachments. Anonymous submissions are allowed. The page does not ask for KYC. Safe employees, contractors, auditors and anyone paid by Safe are not eligible. The Safe Foundation post on 8 Dec 2026 at 14:01 UTC confirms the reopening, the overall cap and the bond. The three severity caps are from the documentation, not from that post.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Safe Foundation",
+          "slug": "safe-foundation",
+          "orgType": "foundation",
+          "website": "https://safefoundation.org/",
+          "ecosystems": [
+            "Ethereum"
+          ],
+          "socialLinks": [
+            {
+              "url": "https://x.com/safefndn",
+              "platform": "twitter"
+            },
+            {
+              "url": "https://github.com/safe-fndn/safe-bug-bounty",
+              "platform": "github"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "safe-foundation",
+        "submittedAt": "2026-12-18T11:29:25.989Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-18T11:29:26.366Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Safe Foundation",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "max": 1000000,
+              "model": "up_to"
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 50000,
+              "model": "up_to"
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "max": 10000,
+              "model": "up_to"
+            },
+            "severity": "low",
+            "assetType": "smart_contract"
+          }
+        ],
+        "severityScheme": "Safe Foundation bug bounty severity bands (docs.safefoundation.org, checked 9 Dec 2026)",
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Standing bug bounty for Safe smart-account contracts, up to US$ 1 million, paid in USDC. Each report needs a refundable 1337 SAFE bond on Ethereum mainnet before the email.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Bug Bounty",
+        "Security"
+      ],
+      "additionalReferences": "Announcement: https://x.com/safefndn/status/2130301687869177946 · Bond scripts: https://github.com/safe-fndn/safe-bug-bounty",
+      "applicationUrl": "https://docs.safefoundation.org/security/bug-bounty",
+      "website": "https://docs.safefoundation.org/security/bug-bounty",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 1000000
+      },
+      "postedAt": "2026-12-08T14:01:16.000Z",
+      "createdAt": "2026-12-18T11:29:25.986Z",
+      "updatedAt": "2026-12-18T11:29:25.989Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "shutter-dao:impact-pilot-round-2",
       "fundingType": "grant",
       "title": "Shutter DAO 0x36 Impact Pilot Program Round 2",
@@ -22072,6 +22159,103 @@
       "postedAt": "2026-09-15T00:00:00.000Z",
       "createdAt": "2026-10-01T12:40:59.248Z",
       "updatedAt": "2026-10-30T04:33:14.127Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "ticko:testnet-web-bug-bounty",
+      "fundingType": "bounty",
+      "title": "Ticko testnet web bug bounty",
+      "description": "The HackenProof program page checked on 15 Dec 2026 says Ticko Testnet Web is a new bug bounty, live and published on 9 Dec 2026. The in-scope target is only the web app at https://testnet.ticko.xyz. Out of scope on this listing: Ticko mainnet beta (app.ticko.xyz and the listed APIs), any other environment, mobile apps, nodes, smart contracts, and third-party wallet or login services. The page lists the bounty range as 0 to 200,000 USD: Critical 25,001 to 200,000, High 3,001 to 25,000, Medium 51 to 3,000, and Low 0 to 50. A proof of concept is required. The page shows a 1 USD submission fee and a 100-point reputation requirement. The program page does not show an end date. The HackenProof announcement the same day gives an end date of 28 Feb 2027 and no time of day, so this record uses 28 Feb 2027 at 23:59:59 UTC. Before testing, join the Ticko Discord at https://discord.gg/ticko and get an invite code from the Access Code channel, then sign in with a wallet you control. Ticko's own docs at https://docs.ticko.xyz/resources/ticko-bug-bounty, read on 9 Dec 2026, describe a separate email program to security@ticko.market with a maximum of 200,000 USDT and a wider scope, including Ticko Core. Those docs say a report sent through a third-party platform does not count unless Ticko announces otherwise. This record is only the HackenProof listing, limited to the testnet web app on that page. Ticko's homepage says the product is an app-specific chain and that Ethereum is the verification, settlement and data-availability layer.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Ticko",
+          "slug": "ticko",
+          "orgType": "company",
+          "website": "https://ticko.xyz/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "ticko",
+        "submittedAt": "2026-12-18T11:29:26.674Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-18T11:29:26.966Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "HackenProof",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "max": 200000,
+              "min": 25001,
+              "model": "range"
+            },
+            "severity": "critical",
+            "assetType": "websites_and_applications"
+          },
+          {
+            "payout": {
+              "max": 25000,
+              "min": 3001,
+              "model": "range"
+            },
+            "severity": "high",
+            "assetType": "websites_and_applications"
+          },
+          {
+            "payout": {
+              "max": 3000,
+              "min": 51,
+              "model": "range"
+            },
+            "severity": "medium",
+            "assetType": "websites_and_applications"
+          },
+          {
+            "payout": {
+              "max": 50,
+              "min": 0,
+              "model": "range"
+            },
+            "severity": "low",
+            "assetType": "websites_and_applications"
+          }
+        ],
+        "severityScheme": "HackenProof Ticko Testnet Web bands (page checked 9 Dec 2026)",
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "HackenProof bug bounty for the Ticko testnet web app, live since 9 Dec 2026, with a page maximum of 200,000 USD. Smart contracts are out of scope on this listing.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "HackenProof page: join the Ticko Discord at https://discord.gg/ticko and get an invite code from the Access Code channel before testing. A proof of concept is required, along with 100 reputation points and a 1 USD submission fee. Testing is limited to the listed testnet web app.",
+      "additionalReferences": "Docs email program, separate scope: https://docs.ticko.xyz/resources/ticko-bug-bounty · Announcement: https://x.com/HackenProof/status/2130648659788218589",
+      "applicationUrl": "https://hackenproof.com/programs/ticko-testnet-web",
+      "website": "https://ticko.xyz/",
+      "fundingInfo": {
+        "currency": "USD",
+        "minAward": 0,
+        "maxAward": 200000
+      },
+      "deadlines": [
+        {
+          "date": "2027-02-28T23:59:59.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-18T11:29:26.672Z",
+      "updatedAt": "2026-12-18T11:29:26.674Z"
     },
     {
       "specVersion": "1.0.1",
