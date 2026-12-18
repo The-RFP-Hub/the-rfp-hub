@@ -27,7 +27,7 @@ never silently ignored.
 
 | Param | Type | Notes |
 |---|---|---|
-| `q` | string | Free-text search over title, summary, and description. **This skill's scripts reject anything over 200 characters**, which is about where the API truncates it functionally |
+| `q` | string | Free-text search over title, summary, description, and categories. **This skill's scripts reject anything over 200 characters**, which is about where the API truncates it functionally |
 | `fundingType` | list | See "fundingType values" below. Comma-separate to OR values together. The API also accepts a repeated param, but **this skill's scripts reject a repeated flag** — pass `--fundingType grant,bounty` |
 | `status` | list | See "status values" below. Same comma-separate rule |
 | `ecosystem` | list | Open vocabulary, e.g. `Optimism`, `Base`, `Ethereum` — no fixed enum |
