@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-18T19:46:41.271Z",
-  "count": 222,
+  "generatedAt": "2026-12-19T09:24:39.491Z",
+  "count": 233,
   "opportunities": [
     {
       "specVersion": "1.0.1",
@@ -12011,6 +12011,385 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "derive:v3-bug-bounty",
+      "fundingType": "bounty",
+      "title": "Derive v3 bug bounty",
+      "description": "Derive v3 is a zk-proven derivatives exchange that settles on Ethereum, with custom LayerZero bridges and the DRV and stDRV tokens. Immunefi's program page, checked on 18 December 2026, says the bounty has been live since 17 December 2026 and was last updated the same day. Rewards are denominated in USD and paid in USDC on Ethereum. Smart-contract rewards are Critical 10% of funds directly affected, from 20,000 to 250,000 USD; High 10% of funds directly affected, from 2,000 to 20,000 USD; Medium a flat 2,000 USD; Low a flat 1,000 USD. A proof of concept is required at every severity, and KYC is required for payout. The program follows Primacy of Rules. No closing date is published.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Derive",
+          "slug": "derive",
+          "orgType": "protocol",
+          "website": "https://derive.xyz/",
+          "ecosystems": [
+            "Ethereum",
+            "Base",
+            "Arbitrum",
+            "Optimism"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "derive",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T19:47:08.257Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-19T01:05:55.990Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Immunefi",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "cap": 250000,
+              "basis": "value_at_risk",
+              "floor": 20000,
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "cap": 20000,
+              "basis": "value_at_risk",
+              "floor": 2000,
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "model": "fixed",
+              "amount": 2000
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "model": "fixed",
+              "amount": 1000
+            },
+            "severity": "low",
+            "assetType": "smart_contract"
+          }
+        ],
+        "severityScheme": "immunefi",
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Immunefi bug bounty for Derive v3, live since 17 December 2026. Critical smart-contract findings pay up to 250,000 USDC.",
+      "ecosystems": [
+        "Ethereum",
+        "Base",
+        "Arbitrum",
+        "Optimism"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to security researchers who submit through Immunefi. KYC is required for payout. Anyone testing on mainnet is disqualified.",
+      "prerequisites": "A proof of concept is required for every severity. Contract findings need a runnable proof of concept on a local fork of mainnet, never on mainnet. Findings in the closed-source zk program are tested as a black box on Derive's Ethereum Sepolia testnet under the program's testnet rules.",
+      "additionalReferences": "Immunefi announcement: https://x.com/immunefi/status/2133555899478446104",
+      "applicationUrl": "https://immunefi.com/bug-bounty/derive-v3/information/",
+      "website": "https://derive.xyz/",
+      "fundingInfo": {
+        "currency": "USDC",
+        "maxAward": 250000
+      },
+      "opensAt": "2026-12-17T00:00:00.000Z",
+      "deadlines": [
+        {
+          "label": "submission",
+          "deadlineType": "rolling"
+        }
+      ],
+      "postedAt": "2026-12-17T00:00:00.000Z",
+      "createdAt": "2026-12-18T19:47:08.255Z",
+      "updatedAt": "2026-12-18T20:19:12.935Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "eccc:digital-eccc-2027-deploy-cyber-11-dualuse",
+      "fundingType": "grant",
+      "title": "Dual-use technologies",
+      "description": "DIGITAL-ECCC-2027-DEPLOY-CYBER-11-DUALUSE is an open topic in the Digital Europe call Strengthening European Cybersecurity Technologies, Capacities and Preparedness. The Funding & Tenders Portal topic page says it supports dual-use working prototypes, ready-to-market products, and operational infrastructures. The same official topic text names quantum-safe cryptography and quantum-safe communication as domains of interest, alongside other cybersecurity domains. The topic is broader than post-quantum work. The category Post-Quantum is used because the official topic page itself names quantum-safe cryptography. It opened on 1 September 2026. The deadline is 14 January 2027 at 17:00 Brussels time. The topic budget is €10 million, with an indicative EU contribution of €3–5 million per project and about three grants. It is a simple grant.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "European Cybersecurity Competence Centre",
+          "slug": "eccc",
+          "orgType": "program",
+          "website": "https://cybersecurity-centre.europa.eu/"
+        }
+      ],
+      "source": {
+        "publisher": "eccc",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:21:33.133Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:06:01.396Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Open Digital Europe grants for dual-use cybersecurity technologies, including quantum-safe cryptography. €3–5 million per project, deadline 14 January 2027, 17:00 Brussels time.",
+      "sponsoringOrganizations": [
+        {
+          "name": "European Commission",
+          "slug": "european-commission",
+          "orgType": "other",
+          "website": "https://ec.europa.eu/"
+        }
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Post-Quantum"
+      ],
+      "eligibility": "Check the Funding & Tenders Portal for the eligible countries and the ownership-control rules that apply to this Digital Europe cybersecurity topic.",
+      "prerequisites": "Submit a single-stage proposal on the EU Funding & Tenders Portal before 14 January 2027, 17:00 Brussels time.",
+      "applicationUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-DUALUSE",
+      "website": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-DUALUSE",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 10000000,
+        "minAward": 3000000,
+        "maxAward": 5000000
+      },
+      "opensAt": "2026-09-01T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-14T16:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-09-01T00:00:00.000Z",
+      "createdAt": "2026-12-18T20:21:33.132Z",
+      "updatedAt": "2026-12-18T20:26:33.881Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "eccc:horizon-cl3-2027-02-cs-eccc-02",
+      "fundingType": "grant",
+      "title": "Secure Computing Continuum",
+      "description": "HORIZON-CL3-2027-02-CS-ECCC-02, Secure Computing Continuum (IoT, Edge, Cloud, Data spaces), is a forthcoming innovation topic in the same ECCC call as the post-quantum research topic. The work programme asks for security across distributed computing, including lightweight cryptography in combination with or based on post-quantum cryptography, and portable post-quantum cryptography acceleration through software and hardware co-design. The planned opening is 2 March 2027 and the deadline is 15 September 2027 at 17:00 Brussels time. The ECCC may shift the opening by up to one month and the deadline by up to two months. The indicative EU contribution is €3–4 million per project. The topic budget is €24 million. It is an Innovation Action with lump-sum costs. Applications are not open yet.",
+      "status": "upcoming",
+      "operatingOrganizations": [
+        {
+          "name": "European Cybersecurity Competence Centre",
+          "slug": "eccc",
+          "orgType": "program",
+          "website": "https://cybersecurity-centre.europa.eu/"
+        }
+      ],
+      "source": {
+        "publisher": "eccc",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:12:06.277Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:05:58.390Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Forthcoming Horizon Europe innovation grants for security across IoT, edge, cloud, and data spaces, including post-quantum cryptography. About €3–4 million per project.",
+      "sponsoringOrganizations": [
+        {
+          "name": "European Commission",
+          "slug": "european-commission",
+          "orgType": "other",
+          "website": "https://ec.europa.eu/"
+        }
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Post-Quantum"
+      ],
+      "eligibility": "Legal entities established in EU Member States or Horizon Europe Associated Countries. Entities controlled by a non-eligible country, or by an entity from one, cannot participate.",
+      "prerequisites": "Submit a single-stage proposal on the EU Funding & Tenders Portal after the call opens.",
+      "additionalReferences": "Work programme: https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-6-civil-security-for-society_horizon-2026-2027_en.pdf",
+      "applicationUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-02",
+      "website": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-02",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 24000000,
+        "minAward": 3000000,
+        "maxAward": 4000000
+      },
+      "opensAt": "2027-03-02T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-09-15T15:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-10-24T00:00:00.000Z",
+      "createdAt": "2026-12-18T20:12:06.274Z",
+      "updatedAt": "2026-12-18T20:19:01.088Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "eccc:horizon-cl3-2027-02-cs-eccc-03",
+      "fundingType": "grant",
+      "title": "Secure PQC implementations, Cryptanalysis and Post-quantum Digital Trust",
+      "description": "HORIZON-CL3-2027-02-CS-ECCC-03 is a forthcoming research and innovation topic in the Horizon Europe 2026-2027 Civil Security work programme, to be launched by the European Cybersecurity Competence Centre. The work programme says proposals should cover practical implementations of post-quantum cryptography that resist side-channel, fault, and combined attacks, tools to evaluate those implementations, cryptanalysis of post-quantum schemes, and quantum-resistant protocols for digital identity and trust. The planned opening is 2 March 2027 and the deadline is 15 September 2027 at 17:00 Brussels time. The ECCC may open the call up to one month before or after that date and may delay the deadline by up to two months. The indicative EU contribution is €3–4 million per project. The topic budget is €19 million. Participation is limited to legal entities established in EU Member States and Associated Countries, with an extra control rule for entities controlled from outside those countries. Applications are not open yet. The topic page on the Funding & Tenders Portal is the official record.",
+      "status": "upcoming",
+      "operatingOrganizations": [
+        {
+          "name": "European Cybersecurity Competence Centre",
+          "slug": "eccc",
+          "orgType": "program",
+          "website": "https://cybersecurity-centre.europa.eu/"
+        }
+      ],
+      "source": {
+        "publisher": "eccc",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:21:30.139Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:05:59.397Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Forthcoming Horizon Europe research grants for secure post-quantum cryptography implementations, cryptanalysis, and post-quantum digital trust. About €3–4 million per project.",
+      "sponsoringOrganizations": [
+        {
+          "name": "European Commission",
+          "slug": "european-commission",
+          "orgType": "other",
+          "website": "https://ec.europa.eu/"
+        }
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Post-Quantum"
+      ],
+      "eligibility": "Legal entities established in EU Member States or Horizon Europe Associated Countries. Entities controlled by a non-eligible country, or by an entity from one, cannot participate.",
+      "prerequisites": "Submit a single-stage proposal on the EU Funding & Tenders Portal after the call opens. Costs are a lump sum.",
+      "additionalReferences": "Work programme: https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-6-civil-security-for-society_horizon-2026-2027_en.pdf",
+      "applicationUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-03",
+      "website": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-03",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 19000000,
+        "minAward": 3000000,
+        "maxAward": 4000000
+      },
+      "opensAt": "2027-03-02T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-09-15T15:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-10-24T00:00:00.000Z",
+      "createdAt": "2026-12-18T20:21:30.137Z",
+      "updatedAt": "2026-12-18T20:26:39.114Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "eccc:horizon-cl3-2027-02-cs-eccc-04",
+      "fundingType": "grant",
+      "title": "Hybrid classical-quantum network primitives",
+      "description": "HORIZON-CL3-2027-02-CS-ECCC-04 funds research on new primitives and protocols beyond quantum key distribution for hybrid classical-quantum and quantum networks. The work programme includes protocols that combine cryptographic approaches, and it names post-quantum cryptography as one of those approaches. The estimated EU contribution is €4 million and the topic budget is €4 million, so one project is expected. The planned opening is 2 March 2027 and the deadline is 15 September 2027 at 17:00 Brussels time. The ECCC may shift the opening by up to one month and the deadline by up to two months. It is a Research and Innovation Action. Applications are not open yet.",
+      "status": "upcoming",
+      "operatingOrganizations": [
+        {
+          "name": "European Cybersecurity Competence Centre",
+          "slug": "eccc",
+          "orgType": "program",
+          "website": "https://cybersecurity-centre.europa.eu/"
+        }
+      ],
+      "source": {
+        "publisher": "eccc",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:21:31.679Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:06:00.387Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Forthcoming Horizon Europe research grant for new cryptographic primitives and protocols for hybrid classical-quantum networks, including post-quantum cryptography. €4 million.",
+      "sponsoringOrganizations": [
+        {
+          "name": "European Commission",
+          "slug": "european-commission",
+          "orgType": "other",
+          "website": "https://ec.europa.eu/"
+        }
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Post-Quantum"
+      ],
+      "eligibility": "Legal entities established in EU Member States or Horizon Europe Associated Countries. Entities controlled by a non-eligible country, or by an entity from one, cannot participate.",
+      "prerequisites": "Submit a single-stage proposal on the EU Funding & Tenders Portal after the call opens.",
+      "additionalReferences": "Work programme: https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-6-civil-security-for-society_horizon-2026-2027_en.pdf",
+      "applicationUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-04",
+      "website": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL3-2027-02-CS-ECCC-04",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 4000000,
+        "minAward": 4000000,
+        "maxAward": 4000000
+      },
+      "opensAt": "2027-03-02T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-09-15T15:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-10-24T00:00:00.000Z",
+      "createdAt": "2026-12-18T20:21:31.677Z",
+      "updatedAt": "2026-12-18T20:26:36.935Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "ethchiangmai:hackathon-2026",
       "fundingType": "hackathon",
       "title": "ETHChiangmai & Longevity Hackathon 2026",
@@ -19807,6 +20186,130 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "galaxy:bitcoin-quantum-readiness",
+      "fundingType": "grant",
+      "title": "Galaxy Bitcoin Quantum Readiness Initiative",
+      "description": "Galaxy announced the Bitcoin Quantum Readiness Initiative on 21 July 2026. The developer-grant pillar commits up to 5 million USD for post-quantum cryptographic work on Bitcoin. The newsroom page lists priority areas: implementation and review of quantum-resistant transaction proposals, post-quantum signature schemes for Bitcoin, wallet and custodian migration tooling, and formal security audits of proposed implementations. Grants are judged one by one and paid on milestones. The page says applications are accepted immediately by email to quantum@galaxy.com. It states no closing date. The same page also describes a research program and an advisory council, which are not separate grant calls.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Galaxy",
+          "slug": "galaxy",
+          "orgType": "company",
+          "website": "https://www.galaxy.com/"
+        }
+      ],
+      "source": {
+        "publisher": "galaxy",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:28:59.684Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-19T01:06:02.618Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Open developer grants, up to 5 million USD in total, for post-quantum work on Bitcoin. Apply by email.",
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Post-Quantum"
+      ],
+      "eligibility": "Developers and researchers working on post-quantum solutions for Bitcoin. The page does not publish a jurisdiction limit.",
+      "prerequisites": "Email quantum@galaxy.com. Grants are evaluated individually and paid against milestones.",
+      "applicationUrl": "https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative",
+      "website": "https://www.galaxy.com/newsroom/galaxy-launches-bitcoin-quantum-readiness-initiative",
+      "fundingInfo": {
+        "currency": "USD",
+        "budget": 5000000,
+        "maxAward": 5000000
+      },
+      "opensAt": "2026-07-21T00:00:00.000Z",
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "postedAt": "2026-07-21T00:00:00.000Z",
+      "createdAt": "2026-12-18T20:28:59.682Z",
+      "updatedAt": "2026-12-18T20:30:53.276Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "gem-coop:fellowship-2027",
+      "fundingType": "grant",
+      "title": "Gem Fellowship 2027",
+      "description": "The Gem Fellowship is a grant partnership between gem.coop and Contributed Systems, the company behind Sidekiq. The fellowship page says individual Ruby developers can apply during December 2026 for work on existing open-source projects, and that gem.coop members select proposals in January 2027. Awards are in increments of 2,500 USD. The maximum for one project is 20,000 USD, and at least five projects will be funded. The page says Contributed Systems has committed 100,000 USD in grants over three years. It does not publish a separate figure for the 2027 pool. Proposals should describe the work and a requested amount. Payment is a stipend after the work is substantially complete and publicly available. Any use of AI must be disclosed. Mike Perham's announcement that applications were open is dated 3 December 2026.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "gem.coop",
+          "slug": "gem-coop",
+          "orgType": "program",
+          "website": "https://gem.coop/"
+        }
+      ],
+      "source": {
+        "publisher": "gem-coop",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T19:47:12.577Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-19T01:05:57.829Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "fellowship",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Grants of 2,500 to 20,000 USD for individuals improving existing Ruby open-source projects. Applications are open through 31 December 2026.",
+      "sponsoringOrganizations": [
+        {
+          "name": "Contributed Systems",
+          "slug": "contributed-systems",
+          "orgType": "company",
+          "website": "https://contribsys.com/"
+        }
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Open Source",
+        "Grant"
+      ],
+      "eligibility": "Individuals. Awards are for existing open-source Ruby projects, not for starting a new project. Applicants outside the United States can apply if they can be paid. Someone who does not own the project should show that the project will mentor them or accept the work.",
+      "prerequisites": "Submit the 2027 application form by 31 December 2026. Describe the work and the requested amount. Disclose any use of AI.",
+      "additionalReferences": "Announcement: https://www.mikeperham.com/2026/12/03/2027-gem-fellowship-applications-are-open/",
+      "applicationUrl": "https://docs.google.com/forms/d/e/1FAIpQLSck5jZlrnTMrsKsnmdPBRBNhGKn1-BB3rbi1p-dPcrrsjRlTA/viewform",
+      "website": "https://gem.coop/fellowship/",
+      "fundingInfo": {
+        "currency": "USD",
+        "minAward": 2500,
+        "maxAward": 20000
+      },
+      "opensAt": "2026-12-01T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2026-12-31T23:59:59.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-12-03T00:00:00.000Z",
+      "createdAt": "2026-12-18T19:47:12.575Z",
+      "updatedAt": "2026-12-18T20:19:04.245Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "gensyn:delphi-evidence-mining",
       "fundingType": "hackathon",
       "title": "Agent Arena Competition: Evidence Mining",
@@ -19854,6 +20357,64 @@
       ],
       "createdAt": "2026-12-07T18:08:26.823Z",
       "updatedAt": "2026-12-07T18:08:26.824Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "graphql-foundation:2027-call-for-projects",
+      "fundingType": "grant",
+      "title": "GraphQL Foundation 2027 Call for Projects",
+      "description": "The GraphQL Foundation opened its 2027 Call for Projects on 17 December 2026. The call funds maintenance grants for ongoing open-source work (issue triage, dependency updates, releases, small fixes and documentation) and initiative grants for bounded pieces of work, including security, experimental features, and guides. Only individuals may apply. Projects must be open source and benefit the GraphQL community. The foundation's community-grant page, updated 17 December 2026, says applications are expected to be between 1,000 and 10,000 USD, paid in USD. The call's submission deadline is 15 January 2027. The foundation plans to review proposals and allocate budget by 30 January 2027. The program itself runs through 31 December 2027. Selected grantees sign a GraphQL grantee agreement. Code produced under a grant must be contributed to a public repository under an open-source license, generally MIT.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "GraphQL Foundation",
+          "slug": "graphql-foundation",
+          "orgType": "foundation",
+          "website": "https://graphql.org/"
+        }
+      ],
+      "source": {
+        "publisher": "graphql-foundation",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T19:47:11.134Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:05:56.772Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Maintenance and initiative grants for open-source work that benefits the GraphQL community. Announced 17 December 2026. Submissions are due 15 January 2027. Grants are expected to be 1,000 to 10,000 USD.",
+      "categories": [
+        "Funding Opportunity",
+        "Open Source",
+        "Grant"
+      ],
+      "eligibility": "Individuals only. The applicant must be able to receive a payment from a US-based organization. Organizations cannot apply. An applicant may have only one active grant at a time.",
+      "prerequisites": "Submit the GraphQL grant application. Describe work that can be finished in less than twelve months. If selected, the grantee signs the GraphQL Grantee Agreement.",
+      "additionalReferences": "Program terms: https://graphql.org/foundation/community-grant/ · Announcement: https://x.com/GraphQL/status/2133872296578498746",
+      "applicationUrl": "https://forms.gle/B5Hd7KtzoxbNJQFF7",
+      "website": "https://graphql.org/blog/2026-12-17-call-for-2027-projects/",
+      "fundingInfo": {
+        "currency": "USD",
+        "minAward": 1000,
+        "maxAward": 10000
+      },
+      "opensAt": "2026-12-17T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-15T23:59:59.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-12-17T00:00:00.000Z",
+      "createdAt": "2026-12-18T19:47:11.131Z",
+      "updatedAt": "2026-12-18T20:19:07.248Z"
     },
     {
       "specVersion": "1.0.1",
@@ -20663,6 +21224,100 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "mezzanine:bug-bounty",
+      "fundingType": "bounty",
+      "title": "Mezzanine bug bounty",
+      "description": "Mezzanine is a tranche-based yield protocol. Sherlock's program page, checked on 18 December 2026, says the bounty has been live since 14 December 2026 and was last updated on 15 December 2026. At launch the in-scope vault is Hastra Optimizer on Ethereum mainnet. The program is run by Handbird Inc., which develops Mezzanine under a service agreement with the Mezzanine Foundation. Rewards: Critical is 10% of funds directly affected, from 50,000 to 250,000 USD; High is 10% of funds directly affected, from 10,000 to 50,000 USD; Medium is a flat 2,000 USD. Total rewards over the life of the program will not exceed 250,000 USD across all vaults. Sherlock lists a 250 USDC deposit for Critical, High and Medium submissions. A coded proof of concept on a local fork is required. No closing date is published. The page's maximum is shown as 250,000 USDC.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Mezzanine",
+          "slug": "mezzanine",
+          "orgType": "protocol",
+          "website": "https://mezz.finance/",
+          "ecosystems": [
+            "Ethereum"
+          ]
+        }
+      ],
+      "source": {
+        "publisher": "mezzanine",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T19:47:09.766Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:05:56.351Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "Sherlock",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "payout": {
+              "cap": 250000,
+              "basis": "value_at_risk",
+              "floor": 50000,
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "critical",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "cap": 50000,
+              "basis": "value_at_risk",
+              "floor": 10000,
+              "model": "percentage",
+              "percent": 10
+            },
+            "severity": "high",
+            "assetType": "smart_contract"
+          },
+          {
+            "payout": {
+              "model": "fixed",
+              "amount": 2000
+            },
+            "severity": "medium",
+            "assetType": "smart_contract"
+          }
+        ],
+        "rewardPoolStatus": "unknown"
+      },
+      "summary": "Sherlock bug bounty for Mezzanine's Ethereum vault, tranche and strategy contracts, including Hastra Optimizer. Live since 14 December 2026, with a 250,000 USDC cap.",
+      "ecosystems": [
+        "Ethereum"
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Open to researchers who submit through Sherlock. Sanctioned persons, and anyone who worked for Handbird Inc. or the Mezzanine Foundation in the prior 12 months, are not eligible. Identity verification is required only where Sherlock or the law requires it.",
+      "prerequisites": "Submit on the Sherlock program page. A coded proof of concept that runs on a local fork is required. Sherlock lists a 250 USDC deposit for Critical, High and Medium submissions. Do not test on a live deployment.",
+      "additionalReferences": "Announcement: https://x.com/mezzanine_fi/status/2132837716605665722",
+      "applicationUrl": "https://app.sherlock.xyz/bug-bounties/53",
+      "website": "https://mezz.finance/",
+      "fundingInfo": {
+        "currency": "USDC",
+        "budget": 250000,
+        "maxAward": 250000
+      },
+      "opensAt": "2026-12-14T00:00:00.000Z",
+      "deadlines": [
+        {
+          "label": "submission",
+          "deadlineType": "rolling"
+        }
+      ],
+      "postedAt": "2026-12-14T00:00:00.000Z",
+      "createdAt": "2026-12-18T19:47:09.763Z",
+      "updatedAt": "2026-12-18T20:19:10.313Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "morph:payment-accelerator",
       "fundingType": "accelerator",
       "title": "Morph Payment Accelerator",
@@ -20719,6 +21374,61 @@
       ],
       "createdAt": "2026-12-07T15:30:32.189Z",
       "updatedAt": "2026-12-07T15:30:32.192Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "nsf:26-510-cryptography-post-quantum",
+      "fundingType": "grant",
+      "title": "NSF SBIR/STTR Phase I: cryptography, including post-quantum",
+      "description": "NSF solicitation 26-510 is the Small Business Innovation Research and Small Business Technology Transfer Phase I, Phase II, and Fast-Track program. The solicitation page states Phase I awards of up to $305,000. Full proposal deadlines are due by 5 p.m. local time of the submitting organization. The next deadline after 18 December 2026 is 4 March 2027, described as the first Thursday in March, annually thereafter. Earlier deadlines on that page are 27 July 2026 and 4 November 2026. Later ones are 7 July 2027. No single time zone is given, so this record does not store a UTC clock time for the deadline. The official subtopic page Cybersecurity and Authentication lists Cryptography, including Post-quantum Cryptography. Proposals are submitted through the NSF solicitation.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "U.S. National Science Foundation",
+          "slug": "nsf",
+          "orgType": "program",
+          "website": "https://www.nsf.gov/"
+        }
+      ],
+      "source": {
+        "publisher": "nsf",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:21:36.099Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:06:02.507Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "NSF solicitation 26-510 is open. Phase I awards are up to $305,000. The next full-proposal deadline is 4 March 2027 at 5 p.m. local time of the submitting organization. The cryptography subtopic names post-quantum cryptography.",
+      "sponsoringOrganizations": [
+        {
+          "name": "U.S. National Science Foundation",
+          "slug": "nsf",
+          "orgType": "program",
+          "website": "https://www.nsf.gov/"
+        }
+      ],
+      "categories": [
+        "Post-Quantum",
+        "Funding Opportunity",
+        "Grant"
+      ],
+      "prerequisites": "Submit a full proposal under NSF 26-510 by the next deadline, 4 March 2027, 5 p.m. local time of the submitting organization. The cryptography subtopic includes post-quantum cryptography.",
+      "additionalReferences": "Solicitation: https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510/solicitation",
+      "applicationUrl": "https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510/solicitation",
+      "website": "https://seedfund.nsf.gov/topics/cybersecurity-authentication/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 305000
+      },
+      "createdAt": "2026-12-18T20:21:36.096Z",
+      "updatedAt": "2026-12-18T20:26:28.737Z"
     },
     {
       "specVersion": "1.0.1",
@@ -22021,6 +22731,66 @@
       "postedAt": "2026-11-17T12:13:00.000Z",
       "createdAt": "2026-11-26T00:46:12.725Z",
       "updatedAt": "2026-11-26T00:46:12.727Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "sns-ju:horizon-ju-sns-2027-stream-d-06",
+      "fundingType": "grant",
+      "title": "Quantum Safe Security Project",
+      "description": "HORIZON-JU-SNS-2027-STREAM-D-06, Quantum Safe Security Project, is a topic in the Smart Networks and Services Joint Undertaking 2027 research and innovation work programme adopted on 15 December 2026. It asks for trials of quantum-safe security on 5G Advanced and 6G platforms, using post-quantum cryptography and quantum key distribution according to the use case. Expected work includes a cryptographic inventory, crypto-agility, post-quantum identity, and validation across radio, core, edge, and non-terrestrial networks. The work programme estimates an EU contribution of about €15 million per project and sets the topic budget at €15 million. It is an Innovation Action. The adopted work programme says the 2027 call opens mid to end January 2027 and the deadline is mid to end April 2027 at 17:00 Brussels time. It does not give a single calendar day, so no deadline instant is stored. The SNS JU announcement of 16 December 2026 says the call is expected to open on 14 January 2027 and remain open until 15 April 2027 at 17:00 CET. Those expected days are not stored as the deadline because the adopted work programme states a range. Funding is 100 percent for non-profit organisations and 70 percent for profit organisations. At least half of the project budget must go to the 6G Industry Association side of the joint undertaking.",
+      "status": "upcoming",
+      "operatingOrganizations": [
+        {
+          "name": "Smart Networks and Services Joint Undertaking",
+          "slug": "sns-ju",
+          "orgType": "program",
+          "website": "https://smart-networks.europa.eu/"
+        }
+      ],
+      "source": {
+        "publisher": "sns-ju",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T20:21:34.609Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-19T01:06:02.421Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Forthcoming SNS JU innovation project to trial post-quantum and quantum-safe security on 5G and 6G systems. Topic budget €15 million. Call window is a range, not a single day.",
+      "sponsoringOrganizations": [
+        {
+          "name": "European Commission",
+          "slug": "european-commission",
+          "orgType": "other",
+          "website": "https://ec.europa.eu/"
+        }
+      ],
+      "categories": [
+        "Funding Opportunity",
+        "Grant",
+        "Post-Quantum"
+      ],
+      "eligibility": "Participation is restricted under Article 22(5) of the Horizon Europe Regulation, including an ownership-control check. At least 50 percent of the project budget must be allocated to the SNS JU member other than the Union, its constituent entities, or its affiliates.",
+      "prerequisites": "Submit a single-stage proposal to call HORIZON-JU-SNS-2027 when the submission system opens. The work programme does not yet give the portal topic URL.",
+      "additionalReferences": "https://smart-networks.europa.eu/wp-content/uploads/2026/12/20261215_sns_ri_wp2027_final.pdf",
+      "applicationUrl": "https://smart-networks.europa.eu/wp-content/uploads/2026/12/20261215_sns_ri_wp2027_final.pdf",
+      "website": "https://smart-networks.europa.eu/",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 15000000,
+        "minAward": 15000000,
+        "maxAward": 15000000
+      },
+      "postedAt": "2026-12-15T00:00:00.000Z",
+      "createdAt": "2026-12-18T20:21:34.607Z",
+      "updatedAt": "2026-12-18T20:26:31.340Z"
     },
     {
       "specVersion": "1.0.1",
