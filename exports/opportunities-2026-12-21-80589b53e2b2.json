@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-20T19:20:26.267Z",
+  "generatedAt": "2026-12-21T10:51:04.094Z",
   "count": 233,
   "opportunities": [
     {
@@ -20578,7 +20578,7 @@
       "fundingType": "bounty",
       "title": "INTMAX V3 audit competition",
       "description": "The Immunefi page checked on 8 Dec 2026 says the competition is live. It started on 7 December 2026 at 10:00 UTC and ends on 20 December 2026 at 23:00 UTC. INTMAX V3 is a payment rollup on Ethereum. The reward pool is USD 21,000, paid in USDC on Ethereum: a primary pool of USD 14,700, an All Stars pool of USD 4,200 and a podium pool of USD 2,100. The page says critical, high and medium findings each take a portion of that pool and does not publish a dollar maximum for one report, so this file does not set a maximum award. The pool unlocks in full if at least one valid bug is found. If none is found, 15% of the pool (USD 3,150) unlocks under the Insight Rewards Formula. An Immunefi vault at 0x5b981D04C95dDDeFA85B84441769D934cb745876 showed about USD 20,995 available on this check. KYC is not required. A runnable proof of concept is required. The page says Immunefi may adjust the calendar dates. The dates of 30 December 2026, 31 December 2026, 4 January 2027, 13 January 2027 and 14 January 2027 on that page are resolution, dispute, results and payment dates, not the submission deadline.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "INTMAX",
