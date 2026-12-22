@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-21T22:38:35.360Z",
+  "generatedAt": "2026-12-22T10:27:38.843Z",
   "count": 233,
   "opportunities": [
     {
@@ -22663,7 +22663,7 @@
       "fundingType": "grant",
       "title": "Shutter DAO 0x36 Impact Pilot Program Round 2",
       "description": "Round 2 of the Shutter DAO 0x36 Impact Pilot Program rewards completed, verifiable contributions that materially advance Shutter's active product, deployment, revenue or ecosystem priorities. It does not fund future plans, generic outreach, activity alone, or work someone else already paid for.\n\nEligible work must advance at least one active workstream: private voting deployments and revenue (Snapshot, commit-reveal, real elections); Shutter API conversion toward a test, production deployment or commercial path; encrypted-mempool adoption (validators, EIPs, operators), without duplicating Brainbot, Ethereum Foundation, LUCID or client-team work; or Concorde and shared-agent deployments with a named operator and measurable results. Exceptional work outside these areas may qualify if it has a similar, evidenced link to a public Shutter priority.\n\nTimeline: Round 2 launched November 16, 2026. Completed work and evidence are due December 21, 2026. The DAO award vote is January 8, 2027 and payments are January 15, 2027. SEEDGov runs a public pass/fail submission check before the vote, and the DAO decides awards by Snapshot.\n\nThe organizer gives the date only, with no time or time zone. This listing uses the end of that day in UTC (23:59:59 UTC). Check the official page for the exact cut-off.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Shutter DAO 0x36",
