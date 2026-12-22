@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-22T10:27:38.843Z",
-  "count": 233,
+  "generatedAt": "2026-12-22T20:52:47.678Z",
+  "count": 239,
   "opportunities": [
     {
       "specVersion": "1.0.1",
@@ -1336,6 +1336,65 @@
       ],
       "createdAt": "2026-10-01T12:40:55.857Z",
       "updatedAt": "2026-12-07T20:43:34.600Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "bpifrance:technologies-cyber-critiques-volet-5",
+      "fundingType": "grant",
+      "title": "France 2030: critical innovative cyber technologies, round 5",
+      "description": "The Bpifrance call « Développement de technologies cyber innovantes critiques », volet 5, is open. The listing window is 7 December 2026 to 9 June 2027. Files are filed only on Picxel. The cahier des charges (media-file 2907321, marked November 2026) says the call is open and sets two cutoffs, both at 12:00 noon Paris time: 27 January 2027 and 9 June 2027. The Prime Minister can stop the call early. The first theme in the cahier is cryptographie post-quantique, covering HSMs, VPNs, PKI, encryptors, transition tooling, cloud PQC, embedded PQC and crypto-agility. Later themes cover data-centric security, homomorphic encryption and AI, and zero-knowledge proofs. A project is led by one company registered in France, or by a consortium with a company as lead. The work is R&D in France, not started before the complete file, from TRL 4 toward at least TRL 7. The cahier asks for total spend above 1,000,000 euros, or above 500,000 euros for an eligible young firm under SA.111728. The listing describes the aid as cofinancing. The cahier publishes a table of aid intensities by research category and firm size. It does not publish one program envelope or one per-project cash ceiling. Contact for the process is aap-france2030@bpifrance.fr. ANSSI published the call on 15 December 2026 and has a section titled Cryptographie post-quantique (PQC).",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Bpifrance",
+          "slug": "bpifrance",
+          "orgType": "program",
+          "website": "https://www.bpifrance.fr/"
+        }
+      ],
+      "source": {
+        "publisher": "bpifrance",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-22T14:30:26.196Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-22T14:30:27.015Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Bpifrance is taking applications for France 2030 round 5 on critical cyber technologies. The call document names post-quantum cryptography as its first theme. No per-project cash ceiling is published.",
+      "categories": [
+        "Post-Quantum",
+        "Funding Opportunity",
+        "Grant"
+      ],
+      "eligibility": "One company of any size registered in France (RCS), or a consortium led by a company. R&D is carried out in France. Work must not have started before the complete file. The cahier sets a starting TRL of at least 4 and an end TRL of at least 7, and a DNSH check.",
+      "prerequisites": "Deposit the file only at https://www.picxel.bpifrance.fr/accueil. Total project spend above 1,000,000 euros, or above 500,000 euros for an eligible young firm (SA.111728).",
+      "additionalReferences": "Cahier des charges: https://www.bpifrance.fr/download/media-file/2907321 · ANSSI announcement, 15 December 2026: https://cyber.gouv.fr/actualites/appel-a-projets-technologies-cyber-critiques/",
+      "applicationUrl": "https://www.picxel.bpifrance.fr/accueil",
+      "website": "https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-developpement-de-technologies-cyber-innovantes-critiques",
+      "opensAt": "2026-12-07T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-27T11:00:00.000Z",
+          "label": "submission",
+          "deadlineType": "fixed"
+        },
+        {
+          "date": "2027-06-09T10:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-12-15T00:00:00.000Z",
+      "createdAt": "2026-12-22T14:30:26.193Z",
+      "updatedAt": "2026-12-22T14:37:06.140Z"
     },
     {
       "specVersion": "1.0.1",
@@ -13002,6 +13061,66 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "eurohpc-ju:horizon-ju-eurohpc-2026-aifsw-15",
+      "fundingType": "grant",
+      "title": "EuroHPC AI Factories software stack",
+      "description": "HORIZON-JU-EUROHPC-2026-AIFSW-15 asks for one project to develop a complete open-source software platform for the EuroHPC Artificial Intelligence Factories. The Funding and Tenders topic record, read on 18 December 2026, lists the call as open, with a planned opening of 2 December 2026 and a deadline day of 6 April 2027. That record gives no clock, so the stored deadline uses the time on the EuroHPC JU call page: 6 April 2027 at 17:00 CEST, stored as 2027-04-06T15:00:00.000Z. The same call page says the opening date is 3 December 2026. The topic record says 2 December 2026, and that is the date stored. The press release of 8 December 2026 says the call opened on 2 December 2026 and the deadline is 17:00 CET. The CET clock is not stored. The topic budget table gives 20 million euro for 2026, one expected grant, and an EU contribution of 5 to 20 million euro. The CORDIS topic text says the software and its source code must be released through an EU-controlled repository under an open-source licence, preferably the European Union Public Licence, including source code, build instructions, dependency information, tests and deployment documentation. The opening day has no clock, so the stored opening is the start of 2 December 2026 UTC.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "European High Performance Computing Joint Undertaking",
+          "slug": "eurohpc-ju",
+          "orgType": "program",
+          "website": "https://www.eurohpc-ju.europa.eu/"
+        }
+      ],
+      "source": {
+        "publisher": "eurohpc-ju",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T21:32:24.933Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-18T21:34:52.246Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Open Horizon Europe grant to build a European open-source AI software platform for the EuroHPC AI Factories. Topic budget 20 million euro, about 5 to 20 million euro for one project. Deadline 6 April 2027 at 17:00 CEST.",
+      "categories": [
+        "Funding Opportunity",
+        "Open Source",
+        "Grant"
+      ],
+      "eligibility": "The CORDIS topic text asks for a consortium that combines EuroHPC AI Factories, represented by their hosting entities, industrial partners such as SMEs, start-ups or scale-ups with AI platform experience, and research institutions where relevant. Each participating AI Factory commits to deploy and use the resulting stack.",
+      "prerequisites": "Submit a single-stage proposal on the EU Funding and Tenders Portal for topic HORIZON-JU-EUROHPC-2026-AIFSW-15 by 6 April 2027 at 17:00 CEST. The proposal needs a reference architecture, a development and release plan, a business plan, and provisions for maintenance, governance and long-term sustainability.",
+      "additionalReferences": "Press release: https://www.eurohpc-ju.europa.eu/eurohpc-ju-launches-call-develop-sovereign-open-source-ai-software-platform-europes-ai-factories-2026-12-08_en Topic text: https://cordis.europa.eu/programme/id/HORIZON_HORIZON-JU-EUROHPC-2026-AIFSW-15",
+      "applicationUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-JU-EUROHPC-2026-AIFSW-15",
+      "website": "https://www.eurohpc-ju.europa.eu/development-artificial-intelligence-factories-software-stack_en",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 20000000,
+        "minAward": 5000000,
+        "maxAward": 20000000
+      },
+      "opensAt": "2026-12-02T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-04-06T15:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-12-02T00:00:00.000Z",
+      "createdAt": "2026-12-18T21:32:24.931Z",
+      "updatedAt": "2026-12-22T14:28:31.957Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "exactly:bug-bounty",
       "fundingType": "bounty",
       "title": "Exactly bug bounty",
@@ -21377,6 +21496,195 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "ncc-fr:soutien-solutions-cybersecurite",
+      "fundingType": "grant",
+      "title": "NCC-FR call for cybersecurity solutions and a more mature offer",
+      "description": "The national NCC-FR call « Soutien au développement de solutions de cybersécurité et à l'amélioration de la maturité de l'offre dans l'écosystème » is open on the Bpifrance listing from 12 October 2026 to 19 January 2028. Files are filed only on Picxel. Cutoffs are 17 February 2027 at 12:00 noon Paris time and 19 January 2028 at 12:00 noon Paris time. The listing asks for innovative cybersecurity R&D in France, not started before the cutoff, lasting about 8 to 10 months. Eligible costs (assiette) must be at least 30,000 euros and at most 100,000 euros. The maximum aid is 100,000 euros per project holder. The cahier (media-file 2573298) states 100 percent under the de minimis regime, and 45 percent for a small firm and 35 percent for a medium firm under the other regime it names. Theme 1 of the cahier is « Développement de produits PQC ». The same cahier says projects that implement quantum cryptography are not accepted. The project holder is one SME, in the European definition, registered in France. Only single-partner projects are eligible. Process questions go to aap-france2030@bpifrance.fr. Technical questions go to NCC-FR.ANSSI@ssi.gouv.fr. ANSSI published the call on 18 November 2026.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "NCC-FR",
+          "slug": "ncc-fr",
+          "orgType": "program",
+          "website": "https://cyber.gouv.fr/"
+        },
+        {
+          "name": "Bpifrance",
+          "slug": "bpifrance",
+          "orgType": "program",
+          "website": "https://www.bpifrance.fr/"
+        }
+      ],
+      "source": {
+        "publisher": "ncc-fr",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-22T14:30:28.052Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-22T14:30:28.730Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "NCC-FR and Bpifrance fund single-partner projects by French SMEs and startups. The call document names post-quantum products. Aid is capped at 100,000 euros per project holder.",
+      "categories": [
+        "Post-Quantum",
+        "Funding Opportunity",
+        "Grant"
+      ],
+      "eligibility": "One European-definition SME or startup registered in France (RCS). Single-partner projects only. Work is cybersecurity R&D in France, about 8 to 10 months, and must not have started before the relevant cutoff.",
+      "prerequisites": "Deposit the file only at https://www.picxel.bpifrance.fr/accueil. Eligible costs between 30,000 and 100,000 euros. Quantum-cryptography projects are not accepted.",
+      "additionalReferences": "Cahier des charges: https://www.bpifrance.fr/download/media-file/2573298 · ANSSI announcement, 18 November 2026: https://cyber.gouv.fr/actualites/appel-a-projets-national-du-ncc-fr-soutien-au-developpement-de-solutions-de-cybersecurite/",
+      "applicationUrl": "https://www.picxel.bpifrance.fr/accueil",
+      "website": "https://www.bpifrance.fr/nos-appels-a-projets-concours/appel-a-projets-soutien-au-developpement-de-solutions-de-cybersecurite-et-a-lamelioration-de-la-maturite-de-loffre-dans-lecosysteme",
+      "fundingInfo": {
+        "currency": "EUR",
+        "maxAward": 100000
+      },
+      "opensAt": "2026-10-12T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-02-17T11:00:00.000Z",
+          "label": "submission",
+          "deadlineType": "fixed"
+        },
+        {
+          "date": "2028-01-19T11:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-11-18T00:00:00.000Z",
+      "createdAt": "2026-12-22T14:30:28.050Z",
+      "updatedAt": "2026-12-22T14:37:07.369Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "nlnet:codesupply-2027-01-03",
+      "fundingType": "grant",
+      "title": "NLnet CodeSupply, call closing 3 January 2027",
+      "description": "CodeSupply is an NLnet Foundation programme that publishes open software-package metadata for supply-chain security, licensing, and vulnerability data. The programme page says 400,000 euro of its budget is reserved for open calls that fund auxiliary free and open source work aligned with that goal. The second call opened on 3 November 2026 and the deadline is 3 January 2027 at 12:00 CET (noon), stored as 2027-01-03T11:00:00.000Z. A proposal asks for 5,000 to 50,000 euro. Results must be released under a recognised free or open source licence. Applications go through the NLnet proposal form. The European Commission funds the programme through Horizon Europe grant agreement 101298846.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "NLnet Foundation",
+          "slug": "nlnet",
+          "orgType": "foundation",
+          "website": "https://nlnet.nl/"
+        }
+      ],
+      "source": {
+        "publisher": "nlnet",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T21:29:55.388Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-18T21:29:55.942Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Open grants of 5,000 to 50,000 euro for free and open source work on software supply-chain metadata. The open-call reserve is 400,000 euro. Deadline 3 January 2027 at 12:00 CET.",
+      "categories": [
+        "Funding Opportunity",
+        "Open Source",
+        "Grant"
+      ],
+      "eligibility": "Independent researchers, developers, and organisations. No company is required. EU-supported funds require a strong European dimension. The NLnet proposal page says applicants should mostly be from Horizon Europe-eligible countries.",
+      "prerequisites": "Submit the NLnet proposal form before 3 January 2027 at 12:00 CET. Validate the email address before submitting. Write the proposal in English, in plain text. The work must be free and open source and must contribute to CodeSupply's software supply-chain metadata goals.",
+      "additionalReferences": "Call note: https://nlnet.nl/news/2026/20261103-call.html Guide: https://nlnet.nl/codesupply/guideforapplicants",
+      "applicationUrl": "https://nlnet.nl/propose/",
+      "website": "https://nlnet.nl/codesupply/",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 400000,
+        "minAward": 5000,
+        "maxAward": 50000
+      },
+      "opensAt": "2026-11-03T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-03T11:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-11-03T00:00:00.000Z",
+      "createdAt": "2026-12-18T21:29:55.386Z",
+      "updatedAt": "2026-12-22T14:28:34.682Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "nlnet:restack-2027-01-03",
+      "fundingType": "grant",
+      "title": "NLnet Restack, call closing 3 January 2027",
+      "description": "Restack is an NLnet Foundation grant programme for free and open source research and development that builds an open internet stack. The programme page says the second call opened on 3 November 2026 and the deadline is 3 January 2027 at 12:00 CET (noon), stored as 2027-01-03T11:00:00.000Z. Between now and 2030 the programme will award 7 million euro. A proposal asks for 5,000 to 50,000 euro, with a later scale-up if the work shows potential. Software and hardware must be released under a recognised free or open source licence. The page says generative-AI projects are out of scope unless the system already has more than 1 million active human users and is directly relevant to the stack. Other automation, such as proofs, fuzzing, or non-generative machine learning, can be in scope. Applications go through the NLnet proposal form. The European Commission funds the programme through Horizon Europe grant agreement 101299072.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "NLnet Foundation",
+          "slug": "nlnet",
+          "orgType": "foundation",
+          "website": "https://nlnet.nl/"
+        }
+      ],
+      "source": {
+        "publisher": "nlnet",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-18T21:29:52.459Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-18T21:29:53.107Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Open R&D grants of 5,000 to 50,000 euro for free and open source work on an open internet stack. Deadline 3 January 2027 at 12:00 CET.",
+      "categories": [
+        "Funding Opportunity",
+        "Open Source",
+        "Grant"
+      ],
+      "eligibility": "Individuals and organisations. No company is required. EU-supported funds require a strong European dimension. The usual way to meet that is a team in Horizon Europe-eligible countries receiving at least 60 percent of the funds. A proposal from outside that area can be considered when it is of exceptional quality and the proposer has unique technical expertise. Someone under the age of legal consent in their country may apply. Generative-AI projects are out of scope unless already widely used and relevant to the stack.",
+      "prerequisites": "Submit the NLnet proposal form before 3 January 2027 at 12:00 CET. Validate the email address before submitting. Write the proposal in English, in plain text. The primary objective must be research and development, and the results must be released under a recognised free or open source licence.",
+      "additionalReferences": "Call note: https://nlnet.nl/news/2026/20261103-call.html Guide: https://nlnet.nl/restack/guideforapplicants Eligibility: https://nlnet.nl/restack/eligibility",
+      "applicationUrl": "https://nlnet.nl/propose/",
+      "website": "https://nlnet.nl/restack/",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 7000000,
+        "minAward": 5000,
+        "maxAward": 50000
+      },
+      "opensAt": "2026-11-03T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-03T11:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "postedAt": "2026-11-03T00:00:00.000Z",
+      "createdAt": "2026-12-18T21:29:52.458Z",
+      "updatedAt": "2026-12-22T14:28:37.064Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "nsf:26-510-cryptography-post-quantum",
       "fundingType": "grant",
       "title": "NSF SBIR/STTR Phase I: cryptography, including post-quantum",
@@ -21870,6 +22178,76 @@
       "postedAt": "2026-08-12T19:13:00.000Z",
       "createdAt": "2026-10-01T12:40:57.240Z",
       "updatedAt": "2026-10-30T04:33:14.127Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "qlabs:mythos-challenge",
+      "fundingType": "bounty",
+      "title": "Mythos Challenge",
+      "description": "The Mythos Challenge is a public security test by Quantum Labs Foundation (qLABS), a foundation registered in Panama, with 01 Quantum. The page https://qvault.xyz/mythos-challenge/ publishes the challenge wallet 0xC27fe54639F6868e91b36339088b8Cca8c750Aa1 on HyperEVM and lets anyone reveal that wallet's elliptic-curve private key. The qONE in the qVAULT also needs a Falcon (FN-DSA) signature that qLABS keeps. The terms say the locked qONE was worth 100,000 USD when it was locked, about 24 hours before the challenge opened, and that the market value changes. The terms say the qONE is the reward: a participant who moves any of it out during the challenge keeps it, and may instead agree a stablecoin amount with qLABS before selling. A real bug that does not move funds is paid in stablecoins at qLABS' discretion. Reports go to mythos@qlabs.tech. The terms say the 30-day window is announced on X at @qlabsofficial. On 21 December 2026 the official account said to move the funds before 15 January 2027 and keep them, and that 25 days were left. The posts opened this run do not give a clock time, so the deadline is recorded as the end of that UTC date. Anyone 18 or older may take part. Staff of qLABS, its technology partners, and the Fairyproof and TechSlayers auditors are excluded from rewards. Testing that stays inside the terms is treated by qLABS as authorized.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Quantum Labs Foundation",
+          "slug": "qlabs",
+          "orgType": "foundation",
+          "website": "https://www.qlabs.tech/"
+        }
+      ],
+      "source": {
+        "publisher": "qlabs",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-22T14:30:29.614Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-22T14:30:30.094Z"
+      },
+      "fundingDetails": {
+        "fundingType": "bounty",
+        "platform": "qVAULT",
+        "bountyKind": "security",
+        "rewardTiers": [
+          {
+            "label": "Move locked qONE out of the vault and keep it",
+            "payout": {
+              "model": "discretionary"
+            }
+          },
+          {
+            "label": "Return the qONE for a stablecoin amount agreed with qLABS",
+            "payout": {
+              "model": "discretionary"
+            }
+          },
+          {
+            "label": "A real vulnerability that does not move funds",
+            "payout": {
+              "model": "discretionary"
+            }
+          }
+        ],
+        "rewardPoolStatus": "funded"
+      },
+      "summary": "qLABS published the private key of a HyperEVM wallet whose qONE sits behind a second Falcon lock. A participant who moves the tokens keeps them. No fixed cash prize is published.",
+      "categories": [
+        "Post-Quantum",
+        "Bug Bounty",
+        "Security"
+      ],
+      "eligibility": "Any person 18 or older, or the age of majority where they live, who is not barred from this kind of challenge. Employees, contractors, advisors and auditors of qLABS or its technology partners, and their immediate families, cannot receive a reward. That exclusion names Fairyproof and TechSlayers staff who worked on the qVAULT audits.",
+      "prerequisites": "No signup and no deposit. A successful move is reported by email to mythos@qlabs.tech, and the transaction hash is posted on X with #MythosChallenge and @qlabsofficial. A finding that does not move funds is emailed to the same address. The method stays unpublished until qLABS has fixed it, or for 90 days, whichever comes first.",
+      "additionalReferences": "Terms: https://qvault.xyz/mythos-challenge/terms · Official post, 21 December 2026: https://x.com/qlabsofficial/status/2135080362715881546",
+      "applicationUrl": "https://qvault.xyz/mythos-challenge/",
+      "website": "https://qvault.xyz/mythos-challenge/",
+      "deadlines": [
+        {
+          "date": "2027-01-15T23:59:59.000Z",
+          "label": "event end",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-22T14:30:29.612Z",
+      "updatedAt": "2026-12-22T14:37:08.769Z"
     },
     {
       "specVersion": "1.0.1",
