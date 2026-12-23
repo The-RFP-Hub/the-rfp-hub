@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-23T10:23:20.916Z",
-  "count": 239,
+  "generatedAt": "2026-12-23T20:40:41.130Z",
+  "count": 241,
   "opportunities": [
     {
       "specVersion": "1.0.1",
@@ -881,6 +881,64 @@
       ],
       "createdAt": "2026-12-07T18:08:25.651Z",
       "updatedAt": "2026-12-07T18:08:25.653Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "base:creator-grant-program",
+      "fundingType": "grant",
+      "title": "Base Creator Grant Program",
+      "description": "The Base documentation page Creators says Base backs independent creators with up to 4,000 USD who are already making content about Base. The listed work is writing (including deep dives, memes, analysis and threads), streaming and live shows, a recurring podcast or show, independent video, and education about Base in the creator's own language. The page says to fill out the application to be included in the next cohort. It publishes no close date and no opening date. The apply control goes to a Google Form. On 14 December 2026 the Base account said a weekly Creator of the Week receives 500 USD and that someone who already received a Creator Grant can apply for a second one. The documentation page checked does not publish that weekly figure, so this record uses only the 4,000 USD ceiling printed on the page.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Base",
+          "slug": "base",
+          "orgType": "protocol",
+          "website": "https://www.base.org/"
+        }
+      ],
+      "source": {
+        "publisher": "base",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-22T14:30:31.177Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-22T14:30:31.917Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Base is taking applications for the next cohort of creator grants, up to 4,000 USD, for people already making content about Base. The page publishes no close date.",
+      "ecosystems": [
+        "Base",
+        "Ethereum"
+      ],
+      "categories": [
+        "Grant",
+        "Creators"
+      ],
+      "eligibility": "Independent creators already making content about Base: writers, streamers and live-show hosts, podcast or show hosts, video creators, and educators covering Base in their own language.",
+      "prerequisites": "Submit the Google Form linked from the Creators page to be included in the next cohort.",
+      "additionalReferences": "Base post, 14 December 2026: https://x.com/base/status/2132485122020479256",
+      "applicationUrl": "https://forms.gle/sZ5cBADdXLfbbe1R8",
+      "website": "https://docs.base.org/get-started/creators",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 4000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-22T14:30:31.175Z",
+      "updatedAt": "2026-12-23T19:16:33.261Z"
     },
     {
       "specVersion": "1.0.1",
@@ -22178,6 +22236,87 @@
       "postedAt": "2026-08-12T19:13:00.000Z",
       "createdAt": "2026-10-01T12:40:57.240Z",
       "updatedAt": "2026-10-30T04:33:14.127Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "procur3:procur3-audit-grant",
+      "fundingType": "grant",
+      "title": "Procur3 Audit Grant",
+      "description": "The Procur3 Audit Grant is a $100,000 pool funded by Procur3, the Web3 security procurement marketplace.\n\nHow it works: post your scope on Procur3, compare quotes from 70+ vetted security firms, and award a smart contract audit or pen test by 7 Jan 2027. The work can start after that date.\n\nGrant size: 10% of the engagement from $1,000 to $10,000; 5% from $10,000 to $100,000; up to $5,000 per engagement.\n\nPayout: paid back to the team, or taken off the final invoice at report handover.\n\nNo application, no equity, no lock-in to a single firm. Full terms at procur3.io/grants.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Procur3",
+          "slug": "procur3",
+          "orgType": "company",
+          "website": "https://procur3.io"
+        }
+      ],
+      "source": {
+        "publisher": "procur3",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-16T10:31:04.910Z",
+        "ingestedVia": "submission",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-16T10:33:27.038Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "Security subsidy",
+        "milestoneBased": false,
+        "fundingMechanisms": [
+          "other"
+        ]
+      },
+      "summary": "$100K pool: Procur3 covers 10% of audits and pen tests from $1K to $10K and 5% from $10K to $100K (max $5,000) for teams that award on Procur3 by 7 Jan 2027.",
+      "ecosystems": [
+        "Ethereum",
+        "Solana",
+        "Base",
+        "BNB Chain",
+        "Arbitrum",
+        "Optimism",
+        "Robinhood Chain",
+        "Canton",
+        "Monad",
+        "Arc",
+        "Stellar",
+        "Hyperliquid"
+      ],
+      "categories": [
+        "Security",
+        "Smart contract audit",
+        "Penetration testing"
+      ],
+      "eligibility": "Any Web3 team that posts a request on Procur3 and awards a smart contract audit or pen test to a firm on the platform by 7 Jan 2027. Engagements from $1,000 to $100,000.",
+      "prerequisites": "No proposal needed. Post your scope on Procur3 (business email), compare quotes, and award a firm by 7 Jan 2027.",
+      "additionalReferences": "Announcement: https://procur3.io/blog/procur3-100k-audit-grants\nFAQ and terms: https://procur3.io/grants",
+      "applicationUrl": "https://procur3.io/grants",
+      "website": "https://procur3.io",
+      "bannerUrl": "https://procur3.io/images/og/audit-grants-og.png",
+      "socialLinks": [
+        {
+          "url": "https://x.com/procur3",
+          "platform": "twitter"
+        }
+      ],
+      "fundingInfo": {
+        "currency": "USD",
+        "budget": 100000,
+        "minAward": 100,
+        "maxAward": 5000
+      },
+      "opensAt": "2026-12-15T13:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-07T19:59:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-16T10:31:04.907Z",
+      "updatedAt": "2026-12-23T18:44:11.231Z"
     },
     {
       "specVersion": "1.0.1",
