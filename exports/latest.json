@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-22T20:52:47.678Z",
+  "generatedAt": "2026-12-23T10:23:20.916Z",
   "count": 239,
   "opportunities": [
     {
@@ -1358,7 +1358,7 @@
         "submittedAt": "2026-12-22T14:30:26.196Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-22T14:30:27.015Z"
+        "verifiedAt": "2026-12-23T01:06:03.500Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -13080,7 +13080,7 @@
         "submittedAt": "2026-12-18T21:32:24.933Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-18T21:34:52.246Z"
+        "verifiedAt": "2026-12-23T01:06:02.776Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -21521,7 +21521,7 @@
         "submittedAt": "2026-12-22T14:30:28.052Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-22T14:30:28.730Z"
+        "verifiedAt": "2026-12-23T01:06:04.444Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -21584,7 +21584,7 @@
         "submittedAt": "2026-12-18T21:29:55.388Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-18T21:29:55.942Z"
+        "verifiedAt": "2026-12-23T01:06:02.213Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -21644,7 +21644,7 @@
         "submittedAt": "2026-12-18T21:29:52.459Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-18T21:29:53.107Z"
+        "verifiedAt": "2026-12-23T01:06:01.242Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -22200,7 +22200,7 @@
         "submittedAt": "2026-12-22T14:30:29.614Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-22T14:30:30.094Z"
+        "verifiedAt": "2026-12-23T01:06:04.910Z"
       },
       "fundingDetails": {
         "fundingType": "bounty",
