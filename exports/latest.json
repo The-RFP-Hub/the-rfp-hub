@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-23T20:40:41.130Z",
+  "generatedAt": "2026-12-24T10:38:32.798Z",
   "count": 241,
   "opportunities": [
     {
@@ -903,7 +903,7 @@
         "submittedAt": "2026-12-22T14:30:31.177Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-12-22T14:30:31.917Z"
+        "verifiedAt": "2026-12-24T01:06:02.401Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -22258,7 +22258,7 @@
         "submittedAt": "2026-12-16T10:31:04.910Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-16T10:33:27.038Z"
+        "verifiedAt": "2026-12-24T01:06:00.890Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
