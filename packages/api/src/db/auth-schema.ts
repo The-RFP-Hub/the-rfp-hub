@@ -6,7 +6,7 @@
  * `drizzleAdapter(db,{provider:"pg"})`, the `auth_*` `modelName`s below) and then HAND-CORRECTED
  * against the schema the installed `better-auth` runtime actually builds
  * (`@better-auth/core/db/get-tables.mjs`, via `buildAuthTables`). It was last re-read against
- * `1.7.14`.
+ * `1.7.16`.
  *
  * ACCOUNT IDENTITY IS `(providerId, accountId)` AGAIN. `1.7.0`–`1.7.2` (this file was first cut
  * against `1.7.1`) scoped account identity by a synthetic, required `issuer` column and a unique
