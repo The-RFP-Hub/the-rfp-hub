@@ -1,14 +1,14 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "runId": "e5ebfa9bb2a1ffac3a310ba5802e60a1",
-  "generatedAt": "2026-12-25T10:46:36.806Z",
+  "runId": "9f28451b8c5617e4b4472f28eb1dca95",
+  "generatedAt": "2026-12-25T20:33:49.368Z",
   "count": 241,
   "artifacts": [
     {
       "format": "json",
-      "href": "opportunities-2026-12-25-bf3d38afabf4.json",
-      "sha256": "bf3d38afabf40027d333311fed20f4cea00cc9e995aace861536c8de8d5c06d4",
+      "href": "opportunities-2026-12-25-9a0b21b6a124.json",
+      "sha256": "9a0b21b6a1244cbd70a8c4949b1f1e5f7fbaae293220f213b4d6ffafc0c749a0",
       "count": 241
     },
     {
