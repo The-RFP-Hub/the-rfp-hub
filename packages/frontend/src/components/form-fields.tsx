@@ -96,7 +96,12 @@ export function Field({
       <div className={styles.labelRow}>
         <label htmlFor={id}>
           {label}
-          {optional ? <span className="muted"> — optional</span> : null}
+          {optional ? (
+            <>
+              {" "}
+              <span className="muted">— optional</span>
+            </>
+          ) : null}
         </label>
         {required ? (
           <span className={styles.requiredMark} aria-hidden="true">
@@ -414,7 +419,12 @@ export function CheckList({
     <fieldset className="field" data-field-path={path}>
       <legend>
         {legend}
-        {optional ? <span className="muted"> — optional</span> : null}
+        {optional ? (
+          <>
+            {" "}
+            <span className="muted">— optional</span>
+          </>
+        ) : null}
       </legend>
       {hint ? <p className="hint">{hint}</p> : null}
       <div className={styles.checks}>
