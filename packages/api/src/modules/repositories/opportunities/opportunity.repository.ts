@@ -768,6 +768,7 @@ export class OpportunityRepository {
         ilike(opportunities.title, like),
         ilike(opportunities.summary, like),
         ilike(opportunities.description, like),
+        sql`exists (select 1 from unnest(${opportunities.categories}) as category where category ilike ${like})`,
       );
       if (text) where.push(text);
     }
