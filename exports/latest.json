@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-26T19:25:22.740Z",
+  "generatedAt": "2026-12-27T10:29:54.810Z",
   "count": 241,
   "opportunities": [
     {
@@ -12826,7 +12826,7 @@
         "submittedAt": "2026-11-26T18:15:13.348Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T18:15:13.803Z"
+        "verifiedAt": "2026-12-27T01:05:58.001Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -12906,7 +12906,7 @@
         "submittedAt": "2026-11-26T18:15:14.510Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T18:15:15.070Z"
+        "verifiedAt": "2026-12-27T01:05:59.045Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -12986,7 +12986,7 @@
         "submittedAt": "2026-11-26T18:15:15.649Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T18:15:15.995Z"
+        "verifiedAt": "2026-12-27T01:05:59.684Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -13066,7 +13066,7 @@
         "submittedAt": "2026-11-26T18:15:16.776Z",
         "ingestedVia": "submission",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T18:15:17.365Z"
+        "verifiedAt": "2026-12-27T01:06:00.710Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -13470,7 +13470,7 @@
         "ingestedVia": "import",
         "originalId": "1021",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T01:05:58.295Z"
+        "verifiedAt": "2026-12-27T01:05:56.111Z"
       },
       "fundingDetails": {
         "fundingType": "grant"
@@ -13856,7 +13856,7 @@
         "ingestedVia": "import",
         "originalId": "1059",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T01:05:57.656Z"
+        "verifiedAt": "2026-12-27T01:05:55.344Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -19083,7 +19083,7 @@
         "ingestedVia": "import",
         "originalId": "1491",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-11-27T01:05:54.383Z"
+        "verifiedAt": "2026-12-27T01:06:04.432Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -19160,7 +19160,7 @@
         "ingestedVia": "import",
         "originalId": "1493",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-11-27T01:05:52.094Z"
+        "verifiedAt": "2026-12-27T01:06:02.011Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -19233,7 +19233,7 @@
         "ingestedVia": "import",
         "originalId": "1494",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-11-27T01:05:53.251Z"
+        "verifiedAt": "2026-12-27T01:06:03.259Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -19313,7 +19313,7 @@
         "ingestedVia": "import",
         "originalId": "1496",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-11-26T01:06:00.296Z"
+        "verifiedAt": "2026-12-27T01:05:57.382Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -19819,8 +19819,8 @@
         "publisher": "scroll",
         "ingestedVia": "import",
         "originalId": "969",
-        "verifiedAgainstSource": true,
-        "verifiedAt": "2026-11-26T01:05:58.896Z"
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-27T01:05:56.217Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -20304,7 +20304,7 @@
         "ingestedVia": "import",
         "originalId": "996",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-11-26T01:05:57.971Z"
+        "verifiedAt": "2026-12-27T01:05:55.774Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
