@@ -1,8 +1,8 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-29T11:17:24.360Z",
-  "count": 241,
+  "generatedAt": "2026-12-29T21:50:06.924Z",
+  "count": 245,
   "opportunities": [
     {
       "specVersion": "1.0.1",
@@ -12507,6 +12507,62 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "epsrc:open-source-semiconductor-security",
+      "fundingType": "grant",
+      "title": "Open-source semiconductor security",
+      "description": "UK Research and Innovation's funding finder lists this Engineering and Physical Sciences Research Council grant for development of new secure-by-design hardware security technologies, methods and tools. Applicants use the open-source Secure Hardware Lab platform and feed research outputs back into that platform. Only organisations with standard EPSRC eligibility, based in the UK, can apply. International project partners cannot be included. Each person may submit one application as project lead. The full economic cost can be up to 300,000 GBP. EPSRC funds 80 percent of full economic cost, up to 240,000 GBP. The page lists a total fund of 2,400,000 GBP and an award of 240,000 GBP. Projects run for 12 months from a fixed start of 1 April 2027 to 31 March 2028. Published 9 November 2026. Opened 19 November 2026 at 9:00am UK time. Closes 14 January 2027 at 4:00pm UK time. Last updated 30 November 2026. UK time in this window is GMT.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Engineering and Physical Sciences Research Council",
+          "slug": "epsrc",
+          "orgType": "program",
+          "website": "https://www.ukri.org/"
+        }
+      ],
+      "source": {
+        "publisher": "epsrc",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-24T10:21:47.956Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-24T10:21:48.552Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": false,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "EPSRC is funding 12-month awards for open-source hardware security research at UK organisations. The total fund is 2,400,000 GBP and the award shown on the page is 240,000 GBP. Applications close 14 January 2027 at 16:00 UK time.",
+      "categories": [
+        "Grant",
+        "Open Source"
+      ],
+      "eligibility": "UK research organisations eligible for EPSRC funding. Each individual may submit one application as project lead. International project partners are not allowed.",
+      "prerequisites": "Apply on the UKRI Funding Service. Name existing staff. Projects must use the Secure Hardware Lab open-source platform.",
+      "applicationUrl": "https://funding-service.ukri.org/OPP1322/apply/1351",
+      "website": "https://www.ukri.org/opportunity/open-source-semiconductor-security-platform-development",
+      "fundingInfo": {
+        "currency": "GBP",
+        "budget": 2400000,
+        "maxAward": 240000
+      },
+      "opensAt": "2026-11-19T09:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2027-01-14T16:00:00.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-24T10:21:47.954Z",
+      "updatedAt": "2026-12-29T13:11:10.314Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "ethchiangmai:hackathon-2026",
       "fundingType": "hackathon",
       "title": "ETHChiangmai & Longevity Hackathon 2026",
@@ -20595,6 +20651,55 @@
     },
     {
       "specVersion": "1.0.1",
+      "id": "guardian:security-fund-audit-grants",
+      "fundingType": "grant",
+      "title": "Guardian Security Fund audit grants",
+      "description": "The Guardian Security Fund page says Guardian is allocating 1,000,000 USD in security audit grants so teams can ship with smart-contract audit coverage. An applicant describes the protocol, timeline, codebase and what needs scrutiny. Guardian selects grantees in batches and the selected team receives a Guardian audit with two competing teams and an invariant suite. The FAQ says the grant covers Guardian audit work, including automated review, fuzzing and auditor oversight, and that the fund is audit coverage rather than a general cash disbursement. The application starts on the same page with an email or Telegram contact, the company or project name, and a website, then continues to codebase questions and a review call. The page publishes no opening date, no deadline and no per-team cash amount. It says the work covers 35 or more blockchain networks and does not name one chain the applicant must build on.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Guardian",
+          "slug": "guardian",
+          "orgType": "company",
+          "website": "https://guardian.security/"
+        }
+      ],
+      "source": {
+        "publisher": "guardian",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-24T10:21:53.094Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": true,
+        "verifiedAt": "2026-12-24T10:21:53.581Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "Guardian is taking applications for audit-grant coverage from a 1,000,000 USD security fund. Selected teams receive Guardian audit work. The page says this is not a general cash award and publishes no deadline.",
+      "categories": [
+        "Grant",
+        "Security",
+        "Funding Opportunity"
+      ],
+      "eligibility": "Teams preparing launches, upgrades, integrations or deployments that would benefit from Guardian audit coverage.",
+      "prerequisites": "Apply on the Security Fund page with a contact, the project website, and a description of the codebase and timeline.",
+      "additionalReferences": "Guardian post, 22 December 2026: https://x.com/GuardianAudits/status/2135468879665365020",
+      "applicationUrl": "https://guardian.security/grants/",
+      "website": "https://guardian.security/grants/",
+      "fundingInfo": {
+        "currency": "USD",
+        "budget": 1000000
+      },
+      "createdAt": "2026-12-24T10:21:53.092Z",
+      "updatedAt": "2026-12-29T13:11:12.816Z"
+    },
+    {
+      "specVersion": "1.0.1",
       "id": "hastra:bug-bounty",
       "fundingType": "bounty",
       "title": "Hastra bug bounty",
@@ -20688,6 +20793,59 @@
       ],
       "createdAt": "2026-12-07T15:30:29.304Z",
       "updatedAt": "2026-12-07T15:30:29.306Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "hrf:ai-for-individual-rights-fund",
+      "fundingType": "grant",
+      "title": "AI for Individual Rights Fund",
+      "description": "The Human Rights Foundation AI for Individual Rights Fund supports projects that advance individual rights, including open-source and privacy-enhancing AI tools, research into how authoritarian regimes use AI, and work by human rights defenders and educators. The fund page says applications are accepted on a rolling basis. Applicants use the form on the AI Grants page, which embeds an Airtable form. Questions go to grants@hrf.org. The FAQ says the fund is interested in open-source and privacy-enhancing software, that closed-source tools are hard to verify and may pose risks, and that HRF does not fund AI tools that are closed-source or that lack a clear human rights application. Funding is assessed case by case, can be as small as a minor travel grant, and will typically not exceed 200,000 USD. That figure is a typical ceiling, not a published total budget. The form includes a project-type option for Bitcoin and AI. The program does not name a chain that work must run on.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "Human Rights Foundation",
+          "slug": "hrf",
+          "orgType": "foundation",
+          "website": "https://hrf.org/"
+        }
+      ],
+      "source": {
+        "publisher": "hrf",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-24T10:21:50.559Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-24T10:21:54.542Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "The Human Rights Foundation accepts rolling applications for AI work that advances individual rights. It funds open-source and privacy-protecting tools and does not fund closed-source AI tools. Awards are decided case by case and typically do not exceed 200,000 USD.",
+      "categories": [
+        "Grant",
+        "Open Source"
+      ],
+      "eligibility": "AI developers, human rights defenders, activists and educators. Closed-source AI tools are not funded.",
+      "prerequisites": "Submit the online form with a project description and an explanation of the funding request. Two references are requested.",
+      "applicationUrl": "https://airtable.com/embed/apphkk1AtkOUhTKGn/pagdOAhBeccD4Bqz8/form",
+      "website": "https://hrf.org/program/ai-for-individual-rights/ai-for-individual-rights-fund/",
+      "fundingInfo": {
+        "currency": "USD",
+        "maxAward": 200000
+      },
+      "deadlines": [
+        {
+          "label": "application",
+          "deadlineType": "rolling"
+        }
+      ],
+      "createdAt": "2026-12-24T10:21:50.557Z",
+      "updatedAt": "2026-12-29T13:11:11.641Z"
     },
     {
       "specVersion": "1.0.1",
@@ -23543,6 +23701,63 @@
       ],
       "createdAt": "2026-12-18T11:29:26.672Z",
       "updatedAt": "2026-12-18T11:29:26.674Z"
+    },
+    {
+      "specVersion": "1.0.1",
+      "id": "typo3-association:community-budget-2027-round-1",
+      "fundingType": "grant",
+      "title": "TYPO3 Community Budget 2027, first call",
+      "description": "The TYPO3 Association news post of 9 December 2026 opens the first Community Budget round of 2027. Anyone in the TYPO3 community can propose a project. Association members vote, and the four ideas with the most votes are funded. Applicants choose one fixed amount: 3,000, 5,000 or 7,500 EUR. The round's maximum total is 30,000 EUR. A company may take part only once in a round. The idea should not directly generate funds for the applicant. Ideas are submitted on the Google Form linked from the article. The timeline on the page is: announcement 4 December 2026, submission deadline 31 December 2026, ideas published and voting from 5 January 2027, voting ends 20 January 2027, successful applicants announced 25 January 2027, implementation from 1 February to 30 April 2027. Further rounds in 2027 are announced separately.",
+      "status": "open",
+      "operatingOrganizations": [
+        {
+          "name": "TYPO3 Association",
+          "slug": "typo3-association",
+          "orgType": "foundation",
+          "website": "https://typo3.org/"
+        }
+      ],
+      "source": {
+        "publisher": "typo3-association",
+        "submittedBy": "community",
+        "submittedAt": "2026-12-24T10:21:45.115Z",
+        "ingestedVia": "publisher_api",
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2026-12-24T10:21:46.216Z"
+      },
+      "fundingDetails": {
+        "fundingType": "grant",
+        "recurring": true,
+        "programModel": "grant",
+        "fundingMechanisms": [
+          "proactive"
+        ]
+      },
+      "summary": "The TYPO3 Association is taking community ideas until 31 December 2026. Members vote, and the four ideas with the most votes receive 3,000, 5,000 or 7,500 EUR, up to 30,000 EUR for the round.",
+      "categories": [
+        "Grant",
+        "Open Source"
+      ],
+      "eligibility": "Individuals and groups in the TYPO3 community. A company may participate only once in this round.",
+      "prerequisites": "Submit the Idea Submission form for T3A Budget 2027, first round, and name the company that will later issue the invoice.",
+      "applicationUrl": "https://forms.gle/2TV7PzDHBMr3GZKL9",
+      "website": "https://news.typo3.com/article/community-budget-2027-first-call-for-ideas-now-open",
+      "fundingInfo": {
+        "currency": "EUR",
+        "budget": 30000,
+        "minAward": 3000,
+        "maxAward": 7500
+      },
+      "opensAt": "2026-12-04T00:00:00.000Z",
+      "deadlines": [
+        {
+          "date": "2026-12-31T23:59:59.000Z",
+          "label": "application",
+          "deadlineType": "fixed"
+        }
+      ],
+      "createdAt": "2026-12-24T10:21:45.113Z",
+      "updatedAt": "2026-12-29T13:11:08.997Z"
     },
     {
       "specVersion": "1.0.1",
