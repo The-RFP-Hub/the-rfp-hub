@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-29T21:50:06.924Z",
+  "generatedAt": "2026-12-30T10:55:54.734Z",
   "count": 245,
   "opportunities": [
     {
@@ -12526,7 +12526,7 @@
         "submittedAt": "2026-12-24T10:21:47.956Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-24T10:21:48.552Z"
+        "verifiedAt": "2026-12-30T01:06:02.949Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -17591,7 +17591,7 @@
       "fundingType": "grant",
       "title": "Prezenti Anchor Pool",
       "description": "The Anchor Pool is the open-application pool of Prezenti, Celo's community-run direct grants programme.\n\n**Open for Season 3 (checked 2026-08-13).** prezenti.xyz/grants publishes the current window as \"Season 3: Anchor Round Open 12th Aug 2026 - 29th Dec 2026\" and states \"The current round is open until 29th Dec 2026\", with grants \"offered on a rolling basis until funds have been disbursed\" and an estimate of \"~2–4\" Anchor grants for the round. The form at anchor.prezenti.xyz serves a live, submittable \"Prezenti: Anchor Grant Form\" headed \"For Season 3, we're prioritizing projects that align with the following Celo wide goals: - Grow daily transactions on Celo - Grow TVL on Celo - Leverage MiniPay's distribution to scale - Increase Celo revenue\", and gates entry on \"AT LEAST 5,000 DAILY TRANSACTIONS\".\n\n**A correction to this record's earlier reading.** Until 2026-08-13 this record carried `status: closed` and asserted that the form \"now returns 'This form is now closed — the form can't receive new submissions at this moment' (checked 2026-08-11)\". That reading was correct on the date it was taken — the Season 2 round had closed on 30 June 2026 — and the Season 3 round opened on 12 August 2026, the day after. It is corrected here rather than left as post-snapshot drift on the record's most clickable link. Note for anyone re-checking by grepping the page source: the strings \"This form is now closed\" and \"The form can't receive new submissions at this moment\" are still present in the form platform's own bundled interface dictionary on a live form, so they are not on their own evidence of a closed form.\n\n**Season 2 (closed).** The Season 2 Anchor Open Round ran 25 February 2026 – 30 June 2026.\n\n**Outcome.** Anchor received 24 applications and funded 2 teams (BitGifty and TrenchVerse), each at $25,000, holding the traction bar rather than diluting criteria. $40,000 was reallocated out of Anchor mid-season on 5 May 2026 to capitalise a new Frontier pool for AI/agent-economy infrastructure, reducing Anchor's budget from $220,000 to $180,000; $130,015 was left uncommitted at season close and has been redeployed into Season 3.\n\n**Grant terms.** One-off grants paid in USDm (the USD-pegged stablecoin Prezenti holds, obtained by converting its CELO disbursement through Mento), split 20% at project onset and 80% after agreed delivery, with KYC and a signed contract with Prezenti, and four months from contract signature to delivery. Applications moved from Charmverse to Tally Forms in May 2026 after Charmverse ceased trading; old Charmverse links are inactive.\n\n**Stage-based grant sizes.** Stage 2 (Valora apps, Mini apps; 10K–100K est. daily transactions) ~$25k; Stage 3 (seed-stage or scaled products with traction; 100k–500k) ~$50k; Stage 4 (mature ecosystem apps; 500k+) case-by-case.\n\n**Decision process.** The Prezenti review team scores proposals against a published rubric (alignment, open-source commitment, demo quality, team, metrics/KPIs, correct stage, demand understanding, financial plan, plus a discretionary factor) and reaches a final decision by internal consensus vote. Outcomes are typically returned around 4 weeks from submission, on a rolling basis, notified first by email to the lead applicant. 100% of rejected Season 2 applicants received tailored, rubric-tied feedback.\n\n**Season 3.** A Season 3 plan was posted to the Celo governance forum on 23 July 2026, continuing Anchor alongside Boost and Frontier and funded by redeploying held funds rather than a new treasury draw. The round opened on 12 August 2026 and runs to 29 December 2026.\n\n**No Season 3 envelope is recorded.** prezenti.xyz/grants publishes the round's window, its stage-based grant sizes and an estimated grant count, but no Season 3 Anchor budget and no allocated-to-date figure. The `budget` of $180,000 and `allocated` of $50,000 this record used to carry were Season 2 figures and would have misdescribed the open round, so they have been removed; both remain in the Season 2 prose above. The award range is kept because the live page still publishes it.\n\n**Announcement.** `postedAt` is 28 January 2026, the creation date of Prezenti's *Season 2 Funding Request: Direct Grants* topic on forum.celo.org — the first public statement of this pool and its $220,000, listed there as \"Anchor | $220,000 (new) | Open applications\".",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Prezenti",
@@ -20670,7 +20670,7 @@
         "submittedAt": "2026-12-24T10:21:53.094Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-12-24T10:21:53.581Z"
+        "verifiedAt": "2026-12-30T01:06:03.274Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -20815,7 +20815,7 @@
         "submittedAt": "2026-12-24T10:21:50.559Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-24T10:21:54.542Z"
+        "verifiedAt": "2026-12-30T01:06:03.443Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -22309,7 +22309,7 @@
       "fundingType": "grant",
       "title": "Prezenti Frontier Pool (Season 3)",
       "description": "The Frontier Pool is one of three funding paths in Season 3 of Prezenti, Celo's community-run direct grants programme, and is dedicated specifically to \"AI and agent economy infrastructure deployed on Celo\" — distinct from the Anchor Pool's focus on scaling already-proven, high-transaction Celo products, and from the referral-only Boost Pool. Season 3's application window runs August 12 through December 29, 2026.\n\nPrezenti is interested in projects strengthening Celo's position as infrastructure for the emerging agent economy, specifically: agent identity and discovery (on-chain registries, reputation systems, discovery protocols that help agents find, assess and verify one another); agent-to-agent transaction infrastructure (payment channels, escrow systems, micropayment rails, settlement mechanisms for autonomous operation); AI-native developer tooling (SDKs, frameworks, middleware and operational tooling for building, deploying and managing agents on Celo); verification and trust infrastructure (systems for verifying agent outputs, enforcing accountability, proving actions occurred as claimed); and interoperability infrastructure (bridges, adapters and protocol translators connecting Celo-based agents with other networks and off-chain AI systems). In Prezenti's own words: \"We are not prescribing a particular technology stack. We are looking for teams that understand the problem space deeply and are building infrastructure that other agents, developers or projects would depend on. A standalone application does not become infrastructure simply by being described as 'agentic.'\"\n\nFrontier applicants must show: a working deployment on Celo mainnet; verifiable on-chain activity associated with the deployed infrastructure; a credible technical architecture; a clear activation path for the first 10 to 100 agents or users; a realistic, evidenced distribution strategy; a meaningful contribution to Celo's capabilities as an AI/agent platform; public technical documentation or open-source code wherever possible; ERC-8004 registration for agent projects (waived for projects that are clearly AI infrastructure rather than an agent); and use of, or a committed integration with, Self Protocol's Agent ID for sybil-resistant agent identity. The application form itself (hosted at frontier.prezenti.xyz) requires product/team details, website, X handle, KarmaGAP profile, GitHub, a project description, a distribution/activation plan, disclosure of prior Celo-ecosystem relationships, and — for grant delivery — KYC information (lead applicant name, email, country of company registration) and a Celo L2 payout address.\n\nNo grant amount, award range or programme budget is published for the Frontier Pool specifically (unlike the Anchor Pool, which states $25,000–$50,000 per award); this appears to be a deliberate omission on Prezenti's part rather than a gap in our research, so no funding figure is recorded here.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "Prezenti",
@@ -23723,7 +23723,7 @@
         "submittedAt": "2026-12-24T10:21:45.115Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-24T10:21:46.216Z"
+        "verifiedAt": "2026-12-30T01:06:02.186Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
