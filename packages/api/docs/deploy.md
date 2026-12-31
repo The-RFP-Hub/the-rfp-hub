@@ -543,6 +543,7 @@ into the graph under `better-auth`'s node — a real `dependencies` entry of bot
 | `@esbuild-kit/core-utils>esbuild` | `>=0.28.1` | GHSA-67mh-4wv8-2f99, GHSA-g7r4-m6w7-qqqr | `better-auth` (prod) → peer `drizzle-kit` → legacy `@esbuild-kit` loader → its own `esbuild` | `drizzle-kit` drops `@esbuild-kit` (its changelog has promised to). Verify by deletion: remove the line, `pnpm install`, `pnpm audit --prod` — clean means gone for good |
 | `vite>esbuild` | `>=0.28.1` | same pair | `better-auth` (prod) → peer `vitest` → `vite` → its bundled `esbuild` | `vite` ships `esbuild >=0.28.1` in its own range. Same verify-by-deletion |
 | `@node-minify/terser>terser` | `^5.51.4` | GHSA-6jpm-p5cq-9q44 | `@opennextjs/cloudflare 1.20.20` pins `@opennextjs/aws 4.2.2` → `@node-minify/terser`, which brings `terser` into the frontend build graph; that copy also satisfies `vite`'s optional peer under `better-auth` (prod) → peer `vitest` → `vite` | `@node-minify/terser` ships a release whose own `terser` dependency is `>=5.51.3` — today that means `>=11.0.1` (`11.0.0` still pins `5.51.2`, and the 11.x line needs Node `>=22`) — or `@opennextjs/aws` moves to a release line that does. Verify by deletion from a fresh resolution: remove the line, `rm -rf pnpm-lock.yaml node_modules packages/*/node_modules && pnpm install --lockfile-only`, then `pnpm audit --prod`, or use a clean clone. To cross-check the graph, run a full fresh `pnpm install` (or use the clean clone) and confirm `pnpm -r why terser` shows no copy below `5.51.3`; omit `--prod`, because the vulnerable copy reaches the graph through a frontend devDependency. A plain `pnpm install` — or a lockfile-only reinstall with `node_modules` still present — keeps or reuses the stale fixed copy and can report a false clean |
+| `@fastify/static>glob` | `15.0.14` | GHSA-c2rc-mfgr-7g6v, GHSA-ph72-6qx5-m2gq, GHSA-w4g8-mp59-hhc3 | `@fastify/swagger-ui` (prod) → `@fastify/static` → `glob`; Swagger UI registers `static` with the default `wildcard: true`, so the production-audit edge is real even though the `wildcard: false` glob walk is not the serving path Swagger UI uses here | `@fastify/static` ships a stable release whose own `glob` range admits `>=15.0.14` — today none does: the 12.x release-candidate line does, but stable 10.x/11.x still declare `^14.0.0`. Verify by deletion: remove the line, `pnpm install`, `pnpm audit --prod` — clean means gone for good |
 
 The two esbuild entries both pin `>=0.28.1`, not the advisory's stated `>=0.25.0` floor:
 `>=0.25.0` re-resolved to `0.27.x`, which a second, lower-severity esbuild advisory also covers;
@@ -555,6 +556,14 @@ The `terser` exposure is audit-only today: `@opennextjs/cloudflare`'s build disa
 (`options.minify = false` in its `dist/cli/build/build.js`), and OpenNext's `minifyJS` does not pass
 `sourceMap.content`, the input shape GHSA-6jpm-p5cq-9q44 requires. The override therefore exists to
 keep the production audit clean; `cf:build` does not execute the fixed `terser` copy.
+
+The `glob` entry is scoped to `@fastify/static` because that is the production-audit path. The v15
+breaking changes do not reach this call: `@fastify/static` uses the promise-returning
+`glob('**/**', { cwd, absolute, follow, nodir, dot, ignore })` API, not the removed stream APIs,
+`withFileTypes` results, or the reworked iterator internals. Its Node floor (`20 || >=22`) is inside
+the repository's `>=20.19` engine range. The lockfile can still carry a 14.x `glob` copy for the
+frontend-only `@opennextjs/cloudflare` build dependency; development-only dependencies are outside
+the production audit, so do not add a second override just for that copy.
 
 **Retired entries, and why** (recorded so a red weekly audit has its history in one place): the
 empirical remove-all-and-re-resolve check showed upstream caught up on `brace-expansion`,
