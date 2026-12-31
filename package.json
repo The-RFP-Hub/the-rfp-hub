@@ -29,7 +29,8 @@
     "overrides": {
       "@esbuild-kit/core-utils>esbuild": ">=0.28.1",
       "vite>esbuild": ">=0.28.1",
-      "@node-minify/terser>terser": "^5.51.4"
+      "@node-minify/terser>terser": "^5.51.4",
+      "miniflare>ws": "8.23.4"
     }
   },
   "devDependencies": {
