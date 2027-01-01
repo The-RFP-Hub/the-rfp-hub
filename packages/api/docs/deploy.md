@@ -559,11 +559,11 @@ The `terser` exposure is audit-only today: `@opennextjs/cloudflare`'s build disa
 keep the production audit clean; `cf:build` does not execute the fixed `terser` copy.
 
 The `miniflare` entry is scoped because only that package pins the vulnerable `ws` copy exactly.
-`jsdom` declares `ws` as `^8.18.0` and `workerd` uses a compatible range, so both re-resolve to
-8.23.4 without an override. A clean resolution without the scoped entry splits the graph: the
-production-audit path keeps fixed `ws` 8.23.4 while `miniflare` reinstalls vulnerable 8.23.1.
-The pin therefore makes the lockfile fix reproducible rather than relying on a one-time shared
-resolution, without broadening it to every `ws` consumer.
+`jsdom` declares `ws` as `^8.18.0` and re-resolves to 8.23.4 without an override; `workerd`
+1.20261207.1 does not depend on `ws`. A clean resolution without the scoped entry splits the
+graph: the production-audit path keeps fixed `ws` 8.23.4 while `miniflare` reinstalls vulnerable
+8.23.1. The pin therefore makes the lockfile fix reproducible rather than relying on a one-time
+shared resolution, without broadening it to every `ws` consumer.
 
 **Retired entries, and why** (recorded so a red weekly audit has its history in one place): the
 empirical remove-all-and-re-resolve check showed upstream caught up on `brace-expansion`,
