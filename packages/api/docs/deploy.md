@@ -526,11 +526,12 @@ Rotation is step 1 for a reason: every later step is worthless while the old val
 ## 8. `pnpm.overrides` — the inventory, and how to retire an entry
 
 The root `package.json`'s `pnpm.overrides` block exists to keep `pnpm audit --prod --audit-level
-moderate` — the gate `.github/workflows/security-audit.yml` runs weekly — clean. **Every entry is
-debt**: it pins a fact about somebody else's dependency graph, and the graph moves. The block is
-kept to the entries an empirical check still proves load-bearing — *delete the override, `pnpm
-install`, `pnpm audit --prod`*: if the advisory does not come back, the entry was dead weight and
-stays out.
+moderate` — the gate `.github/workflows/security-audit.yml` runs weekly — clean, and to keep the
+resolution behind that result reproducible. **Every entry is debt**: it pins a fact about somebody
+else's dependency graph, and the graph moves. The block is kept to the entries an empirical check
+still proves load-bearing — delete the override, re-resolve from a clean tree, then run the audit or
+lockfile inspection named in the entry's row: if the weakness does not come back, the entry was dead
+weight and stays out.
 
 Why any of this is audit-visible at all: `better-auth` declares `vitest` and `drizzle-kit` as PEER
 dependencies, this workspace's own devDependencies satisfy them, and pnpm wires the satisfied peers
@@ -543,6 +544,7 @@ into the graph under `better-auth`'s node — a real `dependencies` entry of bot
 | `@esbuild-kit/core-utils>esbuild` | `>=0.28.1` | GHSA-67mh-4wv8-2f99, GHSA-g7r4-m6w7-qqqr | `better-auth` (prod) → peer `drizzle-kit` → legacy `@esbuild-kit` loader → its own `esbuild` | `drizzle-kit` drops `@esbuild-kit` (its changelog has promised to). Verify by deletion: remove the line, `pnpm install`, `pnpm audit --prod` — clean means gone for good |
 | `vite>esbuild` | `>=0.28.1` | same pair | `better-auth` (prod) → peer `vitest` → `vite` → its bundled `esbuild` | `vite` ships `esbuild >=0.28.1` in its own range. Same verify-by-deletion |
 | `@node-minify/terser>terser` | `^5.51.4` | GHSA-6jpm-p5cq-9q44 | `@opennextjs/cloudflare 1.20.20` pins `@opennextjs/aws 4.2.2` → `@node-minify/terser`, which brings `terser` into the frontend build graph; that copy also satisfies `vite`'s optional peer under `better-auth` (prod) → peer `vitest` → `vite` | `@node-minify/terser` ships a release whose own `terser` dependency is `>=5.51.3` — today that means `>=11.0.1` (`11.0.0` still pins `5.51.2`, and the 11.x line needs Node `>=22`) — or `@opennextjs/aws` moves to a release line that does. Verify by deletion from a fresh resolution: remove the line, `rm -rf pnpm-lock.yaml node_modules packages/*/node_modules && pnpm install --lockfile-only`, then `pnpm audit --prod`, or use a clean clone. To cross-check the graph, run a full fresh `pnpm install` (or use the clean clone) and confirm `pnpm -r why terser` shows no copy below `5.51.3`; omit `--prod`, because the vulnerable copy reaches the graph through a frontend devDependency. A plain `pnpm install` — or a lockfile-only reinstall with `node_modules` still present — keeps or reuses the stale fixed copy and can report a false clean |
+| `miniflare>ws` | `8.23.4` | GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525 | `wrangler` (frontend dev) pins `miniflare`, and `miniflare` pins its own `ws` exactly; once `jsdom` resolves its own fixed copy, this exact-pin copy is outside `--prod` audit reach but would still reintroduce the vulnerable package into the workspace lockfile | `miniflare` ships a stable release whose own `ws` dependency is `>=8.23.4` — today even `5.20261217.1` still pins `8.23.1`, so moving `wrangler` to the current stable `4.177.0` would not retire this entry. Verify by deletion from a fresh resolution: remove the line, `rm -rf pnpm-lock.yaml node_modules packages/*/node_modules && pnpm install --lockfile-only`, then confirm the new lockfile has no `ws` below 8.23.4, or use a clean clone; `pnpm audit --prod` alone cannot prove this entry because the split Miniflare copy is development-only, and a plain reinstall can preserve the previously deduplicated fixed copy |
 
 The two esbuild entries both pin `>=0.28.1`, not the advisory's stated `>=0.25.0` floor:
 `>=0.25.0` re-resolved to `0.27.x`, which a second, lower-severity esbuild advisory also covers;
@@ -555,6 +557,13 @@ The `terser` exposure is audit-only today: `@opennextjs/cloudflare`'s build disa
 (`options.minify = false` in its `dist/cli/build/build.js`), and OpenNext's `minifyJS` does not pass
 `sourceMap.content`, the input shape GHSA-6jpm-p5cq-9q44 requires. The override therefore exists to
 keep the production audit clean; `cf:build` does not execute the fixed `terser` copy.
+
+The `miniflare` entry is scoped because only that package pins the vulnerable `ws` copy exactly.
+`jsdom` declares `ws` as `^8.18.0` and re-resolves to 8.23.4 without an override; `workerd`
+1.20261207.1 does not depend on `ws`. A clean resolution without the scoped entry splits the
+graph: the production-audit path keeps fixed `ws` 8.23.4 while `miniflare` reinstalls vulnerable
+8.23.1. The pin therefore makes the lockfile fix reproducible rather than relying on a one-time
+shared resolution, without broadening it to every `ws` consumer.
 
 **Retired entries, and why** (recorded so a red weekly audit has its history in one place): the
 empirical remove-all-and-re-resolve check showed upstream caught up on `brace-expansion`,
