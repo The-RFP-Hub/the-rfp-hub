@@ -105,7 +105,7 @@ export function SeriesView({
               aria-pressed={metric === key}
               onClick={() => onMetric(key)}
             >
-              <span className="tile-value">{formatCount(series.totals[key])}</span>
+              <span className="tile-value">{formatCount(series.totals[key])}</span>{" "}
               <span className="tile-label">{METRIC_LABELS[key]}</span>
             </button>
           </li>

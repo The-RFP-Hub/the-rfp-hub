@@ -72,6 +72,7 @@ export function CategoryMenu({
         className="category-menu-toggle"
         aria-expanded={open}
         aria-controls={`${id}-panel`}
+        aria-label={labels.length === 1 ? `Category: ${labels[0]}` : undefined}
         onClick={() => {
           setFind("");
           setOpen(!open);
@@ -80,10 +81,7 @@ export function CategoryMenu({
         <DecorativeIcon icon={TagIcon} />
         <span className="category-menu-label">
           {labels.length === 1 ? (
-            <>
-              <span className="visually-hidden">Category: </span>
-              <UntrustedText value={labels[0] ?? ""} />
-            </>
+            <UntrustedText value={labels[0] ?? ""} />
           ) : labels.length > 1 ? (
             `${labels.length} categories`
           ) : (
