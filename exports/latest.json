@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0.1",
   "license": "CC0-1.0",
-  "generatedAt": "2026-12-31T21:23:46.427Z",
+  "generatedAt": "2027-01-01T11:22:56.763Z",
   "count": 245,
   "opportunities": [
     {
@@ -1598,7 +1598,7 @@
         "submittedAt": "2026-10-01T12:40:55.181Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-01T01:05:57.955Z"
+        "verifiedAt": "2027-01-01T01:05:55.013Z"
       },
       "fundingDetails": {
         "fundingType": "hackathon",
@@ -6512,7 +6512,7 @@
       "source": {
         "ingestedVia": "import",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-01T01:06:06.189Z"
+        "verifiedAt": "2027-01-01T01:06:00.827Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -20480,7 +20480,7 @@
       "fundingType": "grant",
       "title": "Gem Fellowship 2027",
       "description": "The Gem Fellowship is a grant partnership between gem.coop and Contributed Systems, the company behind Sidekiq. The fellowship page says individual Ruby developers can apply during December 2026 for work on existing open-source projects, and that gem.coop members select proposals in January 2027. Awards are in increments of 2,500 USD. The maximum for one project is 20,000 USD, and at least five projects will be funded. The page says Contributed Systems has committed 100,000 USD in grants over three years. It does not publish a separate figure for the 2027 pool. Proposals should describe the work and a requested amount. Payment is a stipend after the work is substantially complete and publicly available. Any use of AI must be disclosed. Mike Perham's announcement that applications were open is dated 3 December 2026.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "gem.coop",
@@ -22358,8 +22358,8 @@
         "publisher": "prezenti",
         "submittedAt": "2026-10-01T12:40:57.242Z",
         "ingestedVia": "publisher_api",
-        "verifiedAgainstSource": true,
-        "verifiedAt": "2026-12-01T01:05:59.191Z"
+        "verifiedAgainstSource": false,
+        "verifiedAt": "2027-01-01T01:05:55.835Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -22851,7 +22851,7 @@
         "submittedAt": "2026-10-01T12:40:57.885Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-01T01:06:01.098Z"
+        "verifiedAt": "2027-01-01T01:05:56.888Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -23051,7 +23051,7 @@
         "submittedAt": "2026-10-01T12:40:58.596Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-01T01:06:02.448Z"
+        "verifiedAt": "2027-01-01T01:05:57.520Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -23566,7 +23566,7 @@
         "submittedAt": "2026-10-01T12:40:59.250Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-01T01:06:03.870Z"
+        "verifiedAt": "2027-01-01T01:05:58.734Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -23708,7 +23708,7 @@
       "fundingType": "grant",
       "title": "TYPO3 Community Budget 2027, first call",
       "description": "The TYPO3 Association news post of 9 December 2026 opens the first Community Budget round of 2027. Anyone in the TYPO3 community can propose a project. Association members vote, and the four ideas with the most votes are funded. Applicants choose one fixed amount: 3,000, 5,000 or 7,500 EUR. The round's maximum total is 30,000 EUR. A company may take part only once in a round. The idea should not directly generate funds for the applicant. Ideas are submitted on the Google Form linked from the article. The timeline on the page is: announcement 4 December 2026, submission deadline 31 December 2026, ideas published and voting from 5 January 2027, voting ends 20 January 2027, successful applicants announced 25 January 2027, implementation from 1 February to 30 April 2027. Further rounds in 2027 are announced separately.",
-      "status": "open",
+      "status": "closed",
       "operatingOrganizations": [
         {
           "name": "TYPO3 Association",
@@ -23797,7 +23797,7 @@
         "submittedAt": "2026-10-06T19:12:41.095Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": false,
-        "verifiedAt": "2026-12-01T01:06:06.391Z"
+        "verifiedAt": "2027-01-01T01:06:00.918Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
@@ -23891,7 +23891,7 @@
         "submittedAt": "2026-10-01T12:40:59.895Z",
         "ingestedVia": "publisher_api",
         "verifiedAgainstSource": true,
-        "verifiedAt": "2026-12-01T01:06:05.027Z"
+        "verifiedAt": "2027-01-01T01:05:59.677Z"
       },
       "fundingDetails": {
         "fundingType": "grant",
