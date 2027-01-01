@@ -29,7 +29,8 @@
     "overrides": {
       "@esbuild-kit/core-utils>esbuild": ">=0.28.1",
       "vite>esbuild": ">=0.28.1",
-      "@node-minify/terser>terser": "^5.51.4"
+      "@node-minify/terser>terser": "^5.51.4",
+      "@fastify/static>glob": "15.0.14"
     }
   },
   "devDependencies": {
