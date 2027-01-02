@@ -181,7 +181,10 @@ export const listQuerySchema = {
       format: "date-time",
       description: `Only opportunities whose nextDeadlineAt (earliest upcoming fixed deadline) is at or before this RFC 3339 instant. ${ROLLING_NOTE}`,
     },
-    q: { type: "string", description: "Full-text-ish search over title, summary and description" },
+    q: {
+      type: "string",
+      description: "Full-text-ish search over title, summary, description and categories",
+    },
     sort: {
       type: "string",
       enum: SORT_FIELDS,

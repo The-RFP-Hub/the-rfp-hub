@@ -225,6 +225,11 @@ run("/v1/opportunities filters, sort & pagination", () => {
     expect((await query("q=hackathon")).ids).toEqual(new Set(["ftest:b"]));
   });
 
+  it("q search also matches a category the text never names", async () => {
+    expect((await query("q=gaming")).ids).toEqual(new Set(["ftest:b"]));
+    expect((await query("q=GAMING")).ids).toEqual(new Set(["ftest:b"]));
+  });
+
   it("minAward matches rows via max/budget/min fallbacks", async () => {
     // a(max 5000), b(budget 200000) qualify; c(min 50), d(max 10), e(no funding) do not
     expect((await query("minAward=1000")).ids).toEqual(new Set(["ftest:a", "ftest:b"]));

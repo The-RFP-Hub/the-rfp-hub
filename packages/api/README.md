@@ -791,7 +791,7 @@ temporary migration debt in `test/unit/data-access-boundary.test.ts`; see
 - **DB**: Drizzle ORM over node-postgres; schema in `src/db/schema.ts`, migrations in
   `src/db/migrations`. The schema is the **M2 subset** of the full design in
   [`docs/data-model.md`](./docs/data-model.md) (which tags what's deferred to M3/M4).
-- **Search**: `ILIKE` over title/summary/description (the generated `tsvector` column is deferred).
+- **Search**: `ILIKE` over title/summary/description and each category (the generated `tsvector` column is deferred).
 - **Validation/types**: reuses [`@the-rfp-hub/standard`](../standard) (schema + types) and
   [`rfphub-validate`](../validate). **The seed loader validates every document against the schema
   before anything reaches the database** (`gateForSeed` in `scripts/seed.ts`), printing each

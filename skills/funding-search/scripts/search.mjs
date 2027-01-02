@@ -35,7 +35,7 @@ Search open Ethereum-ecosystem funding opportunities via the RFPSear.ch public A
   node search.mjs [options]
 
 Options map 1:1 to GET /v1/opportunities query params:
-  --q <text>                Free-text search over title/summary/description
+  --q <text>                Free-text search over title/summary/description/categories
   --fundingType <list>      grant,hackathon,bounty,accelerator,vc_fund,rfp
   --status <list>           upcoming,open,closed,archived — DEFAULTS TO "open" when omitted
   --ecosystem <list>        e.g. Optimism,Base
